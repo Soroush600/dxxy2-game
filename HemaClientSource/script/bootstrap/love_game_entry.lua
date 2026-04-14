@@ -1843,6 +1843,14 @@ local function _buildMapMovePath(state, targetX, targetY)
     if #normalizedPath == 0 then
         return nil
     end
+    if #normalizedPath > 1 then
+        local first = normalizedPath[1]
+        if type(first) == "table"
+            and first.x == startGridX * 20
+            and first.y == startGridY * 20 then
+            table.remove(normalizedPath, 1)
+        end
+    end
     -- 路径简化: 去除可直线到达的中间节点，消除锯齿引起的高频方向切换
     local simplifiedPath = _simplifyMovePath(state, normalizedPath)
     return simplifiedPath
