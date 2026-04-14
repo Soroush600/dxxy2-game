@@ -468,6 +468,10 @@ local function 过滤单机内丹数据(内丹列表)
 end
 
 local function 创建角色战斗数据(角色)
+  local 角色最大气血 = math.max(1, tonumber(角色.最大气血 or 100) or 100)
+  local 角色当前气血 = math.max(0, math.min(角色最大气血, tonumber(角色.气血 or 100) or 100))
+  local 角色最大魔法 = math.max(0, tonumber(角色.最大魔法 or 100) or 100)
+  local 角色当前魔法 = math.max(0, math.min(角色最大魔法, tonumber(角色.魔法 or 100) or 100))
   return {
     名称 = 角色.名称 or "少侠",
     模型 = 角色.模型 or 角色.造型 or "逍遥生",
@@ -475,10 +479,10 @@ local function 创建角色战斗数据(角色)
     门派 = 角色.门派 or "渔村",
     转生 = 角色.转生 or 0,
     飞升 = 角色.飞升,
-    气血 = 角色.气血 or 100,
-    最大气血 = 角色.最大气血 or 100,
-    魔法 = 角色.魔法 or 100,
-    最大魔法 = 角色.最大魔法 or 100,
+    气血 = 角色当前气血,
+    最大气血 = 角色最大气血,
+    魔法 = 角色当前魔法,
+    最大魔法 = 角色最大魔法,
     队伍 = 1,
     id = 角色.数字id or 1,
     位置 = 1,
@@ -1054,6 +1058,24 @@ local function 取单机战斗存活单位序号(战斗, 队伍)
   return 结果
 end
 
+local function 取单机战斗命令单位序号(战斗, 队伍)
+  local 结果 = {}
+  local 单位组 = type(战斗) == "table" and 战斗.单位组 or nil
+  if type(单位组) ~= "table" then
+    return 结果
+  end
+  for i = 1, #单位组 do
+    local 单位 = 单位组[i]
+    if type(单位) == "table" and 单位.队伍 == 队伍 and 单位.离场 ~= true then
+      local 气血 = tonumber(单位.气血 or 0) or 0
+      if 气血 > 0 or 单位.来源 == "角色" then
+        结果[#结果 + 1] = i
+      end
+    end
+  end
+  return 结果
+end
+
 local function 取单机战斗首个存活单位(战斗, 队伍, 优先来源)
   local 单位组 = type(战斗) == "table" and 战斗.单位组 or nil
   if type(单位组) ~= "table" then
@@ -1484,7 +1506,7 @@ local function 取单机战斗当前命令单位序号(战斗)
   if type(战斗) == "table" and type(战斗.当前命令单位) == "table" and #战斗.当前命令单位 > 0 then
     return 深拷贝数据(战斗.当前命令单位)
   end
-  return 取单机战斗存活单位序号(战斗, 1)
+  return 取单机战斗命令单位序号(战斗, 1)
 end
 
 local function 单机战斗队伍是否全灭(战斗, 队伍)
@@ -3235,7 +3257,7 @@ local function 创建单机战斗上下文(角色, 敌方战斗数据, 基础数
   end
   上下文.单位组 = 单位组
   上下文.回合数 = 0
-  上下文.当前命令单位 = 取单机战斗存活单位序号(上下文, 1)
+  上下文.当前命令单位 = 取单机战斗命令单位序号(上下文, 1)
   上下文.行动顺序 = {}
   上下文.最近流程 = {}
   上下文.待处理结果 = nil
@@ -3858,7 +3880,7 @@ function 本地战斗服务:处理提交指令(内容)
     战斗.待处理结果 = "失败"
   end
   战斗.最近流程 = 深拷贝数据(流程组)
-  战斗.当前命令单位 = 取单机战斗存活单位序号(战斗, 1)
+  战斗.当前命令单位 = 取单机战斗命令单位序号(战斗, 1)
   self.状态:设置单机战斗(战斗)
   if not 有效指令 or #流程组 <= 0 then
     if 战斗.待处理结果 ~= nil then
