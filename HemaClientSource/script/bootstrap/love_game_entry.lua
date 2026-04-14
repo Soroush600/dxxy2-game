@@ -2642,7 +2642,7 @@ local function drawAssistBox(x, y, w, h, title, accent)
     love.graphics.setColor(0.05, 0.08, 0.13, 0.62)
     love.graphics.rectangle("fill", x, y, w, h, 6, 6)
     love.graphics.setColor(r, g, b, 0.92)
-    love.graphics.rectangle("line", x, y, w, h, 6, 6)
+    --love.graphics.rectangle("line", x, y, w, h, 6, 6)
     if title and title ~= "" then
         love.graphics.setColor(r, g, b, 1)
         love.graphics.print(title, x + 10, y + 7)
@@ -2653,14 +2653,29 @@ local function drawAssistButton(x, y, w, h, label, active, accent)
     local fill = active and {0.16, 0.34, 0.64, 0.82} or {0.08, 0.12, 0.2, 0.72}
     local edge = accent or (active and {0.98, 0.9, 0.48} or {0.72, 0.78, 0.9})
     love.graphics.setColor(fill)
-    love.graphics.rectangle("fill", x, y, w, h, 4, 4)
+    --love.graphics.rectangle("fill", x, y, w, h, 4, 4)
     love.graphics.setColor(edge[1], edge[2], edge[3], 0.95)
-    love.graphics.rectangle("line", x, y, w, h, 4, 4)
-    local font = love.graphics.getFont()
+    --love.graphics.rectangle("line", x, y, w, h, 4, 4)
+    local prevFont = love.graphics.getFont()
+    if not love_game_entry._assistButtonFontSmall then
+        local fontPath = "wdf/font/AlibabaPuHuiTi-3-55-Regular.ttf"
+        if love.filesystem.getInfo(fontPath) then
+            love_game_entry._assistButtonFontSmall = love.graphics.newFont(fontPath, 16)
+        else
+            love_game_entry._assistButtonFontSmall = love.graphics.newFont(16)
+        end
+    end
+    local font = love_game_entry._assistButtonFontSmall or prevFont
+    if font then
+        love.graphics.setFont(font)
+    end
     local tw = font and font:getWidth(label) or 0
     local th = font and font:getHeight() or 14
-    love.graphics.setColor(1, 1, 1, 0.96)
+    love.graphics.setColor(0.95, 0.78, 0.16, 1.0)
     love.graphics.print(label, x + (w - tw) / 2, y + (h - th) / 2)
+    if prevFont then
+        love.graphics.setFont(prevFont)
+    end
 end
 
 local function drawAssistTag(x, y, text, accent)
@@ -2679,8 +2694,8 @@ local function drawBattleCommandAssist(battle)
     if type(command) ~= "table" or command.命令版面 ~= true then
         return
     end
-    local roleLabels = {"法术", "道具", "防御", "保护", "召唤", "召还", "捕捉", "逃跑", "自动"}
-    local petLabels = {"法术", "道具", "防御", "保护", "自动"}
+    local roleLabels = {"法术", "道具", "防御", "保护", "召唤", "召还", "捕捉", "逃跑"}
+    local petLabels = {"法术", "道具", "防御", "保护"}
     local currentType = "人物"
     if type(command.参战单位) == "table" and type(command.单位编号) == "table" and command.操作对象 ~= nil then
         local unitIndex = command.单位编号[command.操作对象]
@@ -2692,8 +2707,8 @@ local function drawBattleCommandAssist(battle)
     end
     local labels = currentType == "召唤兽" and petLabels or roleLabels
     local panelX, panelY = 战斗界面布局.取命令面板坐标()
-    drawAssistBox(panelX - 42, panelY - 18, 114, 32 + #labels * 25, "战斗指令", {0.98, 0.88, 0.45})
-    drawAssistTag(panelX - 34, panelY - 12, currentType, {0.72, 0.92, 1})
+    --drawAssistBox(panelX - 42, panelY - 18, 114, 32 + #labels * 25, "战斗指令", {0.98, 0.88, 0.45})
+    --drawAssistTag(panelX - 34, panelY - 12, currentType, {0.72, 0.92, 1})
     for i = 1, #labels do
         local bx, by = 战斗界面布局.取命令按钮坐标(currentType, i)
         local label = labels[i]
@@ -2854,7 +2869,7 @@ local function drawClassicBattleAssist()
     if font then
         love.graphics.setFont(font)
     end
-    drawBattleCommandAssist(battle)
+    drawBattleCommandAssist(battle) -- M25: 原始命令栏已足够清晰，且与 LOVE overlay 切换时位置不固定，暂不重复绘制
     drawBattleAutoAssist(battle)
     if type(battle.战斗指令) == "table" then
         drawBattleSkillAssist(battle.战斗指令)
