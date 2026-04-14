@@ -1,0 +1,40 @@
+﻿[Module] engine
+.\gge引擎.lua:130:_base:Engine_Create()
+.\gge引擎.lua:131:引擎.标题 = 标题 or "Galaxy2D Game Engine"
+.\Main.lua:4:引擎 = 引擎 or require("engine")
+.\Core\Game\ggecommon.lua:201:引擎 = require("engine")
+.\Core\Game\ggemain.lua:6:引擎.创建("Galaxy2D Game Engine For Lua 0.85",800,600,60)
+.\Core\Game\ggeui.lua:23:local 引擎 = require("engine")
+.\Core\Game\gge引擎.lua:134:_base:Engine_Create()
+.\Core\Game\gge引擎.lua:135:引擎.标题 = 标题 or "Galaxy2D Game Engine"
+.\Core\Game\gge引擎类.lua:108:GGE.Base:Engine_Create()
+.\Core\Game\gge引擎类.lua:110:GGE.Base:System_SetStateChar(0,标题 or "Galaxy2D Game Engine")
+.\Core\Game\丰富文本类.lua:22:self.画线 		= require("engine").画线
+.\Core\Game\新输入类.lua:2:local 引擎 	 = require("engine")
+.\Core\Game\gge\gge引擎.lua:114:_base:Engine_Create()
+.\Core\Game\gge\gge引擎.lua:115:引擎.标题 = 标题 or "Galaxy2D Game Engine"
+.\Core\Game\ggeui\加载类.lua:7:local 引擎 	 = require("engine")
+.\Core\Game\ggeui\多列表类.lua:2:local 引擎 	 		= require("engine")
+.\Core\Game\ggeui\树形类.lua:1:local 引擎 	 = require("engine")
+.\Core\Game\ggeui\输入类.lua:2:local 引擎 	 = require("engine")
+.\Core\Game\ggeui\输入类1.lua:2:local 引擎 	 = require("engine")
+.\Core\Game\ggeui\输入类2.lua:2:local 引擎 	 = require("engine")
+.\Core\Game\ggeui\输入类55.lua:2:local 引擎 	 = require("engine")
+.\Core\Game\gge界面\加载类.lua:7:--local 引擎 	 		= require("engine")
+.\Core\Game\gge界面\多列表类.lua:2:local 引擎        = require("engine")
+.\Core\Game\gge界面\树形类.lua:1:local 引擎     = require("engine")
+.\Core\Game\gge界面\输入类.lua:7:local 引擎     = require("engine")
+.\Core\Server\丰富文本类.lua:22:self.画线 		= require("engine").画线
+.\Main\main.lua:206:开发态引擎 = 设置兼容全局("引擎", require("engine"))
+.\script\global\global_config.lua:2:引擎 = 引擎 or require("engine")
+.\script\system_class\新文本类.lua:65:self.画线 		= require("engine").画线
+.\script\system_special\丰富文本类.lua:23:self.画线 		= require("engine").画线
+.\script\system_special\对话框文本类.lua:23:self.画线 		= require("engine").画线
+
+[Module] script/network/data_exchange
+.\script\network\hp.lua:16:local 回调 = require("script/network/data_exchange")
+.\script\singleplayer\service_entry.lua:196:local 网络回调 = require("script/network/data_exchange")
+
+[Module] script/attribute_control/team_memory
+.\script\global\主控.lua:79:self._队伍 = require("script/attribute_control/team_memory")
+

@@ -1,0 +1,18 @@
+* text=auto
+
+*.lua text eol=crlf
+*.txt text eol=crlf
+*.ini text eol=crlf
+*.md text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.ico binary
+*.mp3 binary
+*.wav binary
+*.wdf binary
+*.map binary
+*.dll binary
+*.sqlite3 binary

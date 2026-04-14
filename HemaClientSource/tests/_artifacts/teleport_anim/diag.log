@@ -1,0 +1,12 @@
+love.load:start
+window-ready
+loader-required
+loader-created
+error:...de/10/HemaClientSource/script/resources/loader_class.lua:111: attempt to index field 'wdf' (a nil value)
+love.load:quit
+love.load:start
+window-ready
+loader-required
+loader-created
+error:...de/10/HemaClientSource/script/resources/loader_class.lua:111: attempt to index field 'wdf' (a nil value)
+love.load:quit

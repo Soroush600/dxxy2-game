@@ -1,0 +1,23 @@
+galaxy2d.log
+codex_runtime_probe.txt
+codex_unpacked_probe.txt
+codex_breadcrumb.txt
+codex_error_trace.txt
+summon_window_probe.txt
+test_thread_probe.lua
+_git_commit.bat
+_git_result.txt
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Large binary assets (tracked separately if needed)
+wdf/
+image/
+*.dll
+*.exe
+*.exp
+
+# Local runtime saves and mutable config
+data/
+config.ini

@@ -1,0 +1,2423 @@
+﻿[Chinese Paths]
+.\Core\Game\ffi函数 (2).lua
+.\Core\Game\ffi函数.lua
+.\Core\Game\ffi函数2.lua
+.\Core\Game\gge\gge引擎.lua
+.\Core\Game\gge\控制基类.lua
+.\Core\Game\gge\通用基类.lua
+.\Core\Game\gge\引用基类.lua
+.\Core\Game\ggebuf - 副本.lua
+.\Core\Game\ggeui\按钮类.lua
+.\Core\Game\ggeui\多列表类.lua
+.\Core\Game\ggeui\多输入类.lua
+.\Core\Game\ggeui\丰富文本.lua
+.\Core\Game\ggeui\滑块类.lua
+.\Core\Game\ggeui\基类.lua
+.\Core\Game\ggeui\加载类.lua
+.\Core\Game\ggeui\进度类.lua
+.\Core\Game\ggeui\控件类.lua
+.\Core\Game\ggeui\列表类.lua
+.\Core\Game\ggeui\输入类.lua
+.\Core\Game\ggeui\输入类1.lua
+.\Core\Game\ggeui\输入类2.lua
+.\Core\Game\ggeui\输入类55.lua
+.\Core\Game\ggeui\树形类.lua
+.\Core\Game\ggeui\网格类.lua
+.\Core\Game\ggeui\自适应类.lua
+.\Core\Game\ggexml类.lua
+.\Core\Game\gge包围盒.lua
+.\Core\Game\gge动画类.lua
+.\Core\Game\gge轨迹带.lua
+.\Core\Game\gge函数.lua
+.\Core\Game\gge基类\控制.lua
+.\Core\Game\gge基类\通用.lua
+.\Core\Game\gge基类\引用.lua
+.\Core\Game\gge界面\按钮类.lua
+.\Core\Game\gge界面\多列表类.lua
+.\Core\Game\gge界面\多输入类.lua
+.\Core\Game\gge界面\丰富文本.lua
+.\Core\Game\gge界面\滑块类.lua
+.\Core\Game\gge界面\基类.lua
+.\Core\Game\gge界面\加载类.lua
+.\Core\Game\gge界面\进度类.lua
+.\Core\Game\gge界面\控件类.lua
+.\Core\Game\gge界面\列表类.lua
+.\Core\Game\gge界面\输入类.lua
+.\Core\Game\gge界面\树形类.lua
+.\Core\Game\gge界面\网格类.lua
+.\Core\Game\gge界面\自适应类.lua
+.\Core\Game\gge精灵类.lua
+.\Core\Game\gge粒子类.lua
+.\Core\Game\gge图像类.lua
+.\Core\Game\gge图像类1.lua
+.\Core\Game\gge文字类.lua
+.\Core\Game\gge文字类1.lua
+.\Core\Game\gge纹理类.lua
+.\Core\Game\gge线程类.lua
+.\Core\Game\gge音效类.lua
+.\Core\Game\gge引擎.lua
+.\Core\Game\gge引擎类.lua
+.\Core\Game\gge着色类.lua
+.\Core\Game\gge资源类.lua
+.\Core\Game\gge坐标类.lua
+.\Core\Game\gge坐标类2.lua
+.\Core\Game\gui\管理器.lua
+.\Core\Game\gui\加载类.lua
+.\Core\Game\gui\控件类.lua
+.\Core\Game\gui管理器.lua
+.\Core\Game\gui加载类.lua
+.\Core\Game\gui控件类.lua
+.\Core\Game\丰富文本类.lua
+.\Core\Game\封包加密.lua
+.\Core\Game\文本XOR加密.lua
+.\Core\Game\文件类.lua
+.\Core\Game\新输入类.lua
+.\Core\Game\字节集类.lua
+.\Core\Server\ffi函数.lua
+.\Core\Server\ffi函数2.lua
+.\Core\Server\ggebuf老版.txt
+.\Core\Server\gge包围盒.lua
+.\Core\Server\gge引擎.lua
+.\Core\Server\gge坐标类.lua
+.\Core\Server\丰富文本类.lua
+.\Core\Server\封包加密.lua
+.\Core\Server\文本XOR加密.lua
+.\Core\Server\字节集类.lua
+.\data\_legacy_text_backup\meta\1008611\充值记录.txt
+.\data\_legacy_text_backup\meta\1008611\信息.txt
+.\data\_legacy_text_backup\meta\1008611\账号信息.txt
+.\data\_legacy_text_backup\meta\1008612\充值记录.txt
+.\data\_legacy_text_backup\meta\1008612\信息.txt
+.\data\_legacy_text_backup\meta\1008612\账号信息.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\道具.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\孩子.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\角色.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\卡册.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\玉符.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\召唤兽.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\召唤兽仓库.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100001\坐骑.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\道具.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\孩子.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\角色.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\卡册.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\玉符.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\召唤兽.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\召唤兽仓库.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100002\坐骑.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\道具.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\孩子.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\角色.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\卡册.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\玉符.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\召唤兽.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\召唤兽仓库.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100003\坐骑.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\道具.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\孩子.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\角色.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\卡册.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\玉符.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\召唤兽.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\召唤兽仓库.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1008612\100004\坐骑.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1514\1511\记录.txt
+.\data\_legacy_text_backup\roles\2026-03-28\1514\1512\记录.txt
+.\docs\中文英文化全项目收尾Plan.md
+.\gge引擎.lua
+.\script\activity\拜师事件.lua
+.\script\activity\保卫长安事件.lua
+.\script\activity\敌人.lua
+.\script\activity\对话事件.lua
+.\script\activity\副本剧情解析.lua
+.\script\activity\副本事件.lua
+.\script\activity\活动事件.lua
+.\script\activity\奖励设置.lua
+.\script\activity\门派大闯关事件.lua
+.\script\activity\强盗事件.lua
+.\script\activity\抢劫系统.lua
+.\script\activity\十二生肖事件.lua
+.\script\activity\四季事件.lua
+.\script\activity\战斗数据.lua
+.\script\activity\智能AI战斗.lua
+.\script\activity\主线剧情解析.lua
+.\script\activity\抓鬼事件.lua
+.\script\attribute_control\宝宝.lua
+.\script\attribute_control\队伍.lua
+.\script\battle\孩子动画类.lua
+.\script\battle\战斗动画类.lua
+.\script\battle\战斗类.lua
+.\script\battle\战斗类1.lua
+.\script\battle\战斗命令类.lua
+.\script\battle\战斗命令类1.lua
+.\script\battle\战斗自动栏.lua
+.\script\battle\战斗自动栏1.lua
+.\script\bootstrap\标题.lua
+.\script\bootstrap\创建.lua
+.\script\bootstrap\登陆.lua
+.\script\bootstrap\分区.lua
+.\script\bootstrap\公告.lua
+.\script\bootstrap\缓冲.lua
+.\script\bootstrap\启动界面适配.lua
+.\script\bootstrap\退出.lua
+.\script\bootstrap\选择角色.lua
+.\script\bootstrap\选择角色动画.lua
+.\script\bootstrap\游戏更新说明.lua
+.\script\bootstrap\注册.lua
+.\script\bootstrap_legacy\标题.lua
+.\script\bootstrap_legacy\创建.lua
+.\script\bootstrap_legacy\登陆.lua
+.\script\bootstrap_legacy\分区.lua
+.\script\bootstrap_legacy\公告.lua
+.\script\bootstrap_legacy\缓冲.lua
+.\script\bootstrap_legacy\退出.lua
+.\script\bootstrap_legacy\选择角色.lua
+.\script\bootstrap_legacy\选择角色动画.lua
+.\script\bootstrap_legacy\游戏更新说明.lua
+.\script\bootstrap_legacy\注册.lua
+.\script\core_base\按钮类.lua
+.\script\core_base\包围盒类.lua
+.\script\core_base\遮罩类.lua
+.\script\data_center\变身卡.lua
+.\script\data_center\场景.lua
+.\script\data_center\场景NPC.lua
+.\script\data_center\场景等级.lua
+.\script\data_center\场景名称.lua
+.\script\data_center\传送表.lua
+.\script\data_center\点库.lua
+.\script\data_center\技能库.lua
+.\script\data_center\普通模型库.lua
+.\script\data_center\染色.lua
+.\script\data_center\特效.lua
+.\script\data_center\特效库.lua
+.\script\data_center\头像库.lua
+.\script\data_center\物品.lua
+.\script\data_center\物品库.lua
+.\script\data_center\战斗模型库.lua
+.\script\data_center\自动寻路表.lua
+.\script\dialog_multi\任务对话.lua
+.\script\dialog_multi\任务事件.lua
+.\script\display\喊话.lua
+.\script\display\喊话1.lua
+.\script\display\技能.lua
+.\script\display\技能_格子.lua
+.\script\display\鼠标.lua
+.\script\display\提示类.lua
+.\script\display\提示类1.lua
+.\script\display\文本栏.lua
+.\script\display\文本栏1.lua
+.\script\display\物品.lua
+.\script\display\物品_格子.lua
+.\script\display\游戏公告类.lua
+.\script\display\游戏提示类.lua
+.\script\display\召唤兽提示类.lua
+.\script\display\召唤兽提示类1.lua
+.\script\game_battle\战斗单位类.lua
+.\script\game_battle\战斗道具栏.lua
+.\script\game_battle\战斗技能栏.lua
+.\script\game_battle\战斗人物抗性.lua
+.\script\game_battle\战斗人物栏.lua
+.\script\game_battle\战斗召唤栏.lua
+.\script\game_battle\召唤兽.lua
+.\script\game_battle\召唤兽技能.lua
+.\script\game_battle\召唤兽抗性.lua
+.\script\game_battle_legacy\战斗单位类.lua
+.\script\game_battle_legacy\战斗道具栏.lua
+.\script\game_battle_legacy\战斗技能栏.lua
+.\script\game_battle_legacy\战斗人物抗性.lua
+.\script\game_battle_legacy\战斗人物栏.lua
+.\script\game_battle_legacy\战斗召唤栏.lua
+.\script\game_battle_legacy\召唤兽.lua
+.\script\game_battle_legacy\召唤兽技能.lua
+.\script\game_battle_legacy\召唤兽抗性.lua
+.\script\game_data_center\变身卡属性库.lua
+.\script\game_data_center\表情数据库.lua
+.\script\game_data_center\兑换数据库.lua
+.\script\game_data_center\经验库.lua
+.\script\game_data_center\内丹库.lua
+.\script\game_data_center\商城商品库.lua
+.\script\game_data_center\商店数据库.lua
+.\script\game_data_center\时装特效库.lua
+.\script\game_data_center\套装数据库.lua
+.\script\game_data_center\王元宝商店.lua
+.\script\game_data_center\物品数据库.lua
+.\script\game_data_center\音效库.lua
+.\script\game_map\gge精灵类.lua
+.\script\game_map\地图类.lua
+.\script\game_map\路径类.lua
+.\script\game_map\屏幕.lua
+.\script\global\变量1.lua
+.\script\global\变量2.lua
+.\script\global\假人.lua
+.\script\global\假人控制.lua
+.\script\global\人物.lua
+.\script\global\天涯.lua
+.\script\global\玩家.lua
+.\script\global\主控.lua
+.\script\global\主显.lua
+.\script\global\自动日常.lua
+.\script\global\自己_专用.LUA
+.\script\HMCJ\底框图.lua
+.\script\HMCJ\对话栏.lua
+.\script\HMCJ\快捷技能栏.lua
+.\script\HMCJ\聊天框.lua
+.\script\HMCJ\聊天框外部.lua
+.\script\HMCJ\切换元素.lua
+.\script\HMCJ\人物框.lua
+.\script\HMCJ\任务追踪栏.lua
+.\script\HMCJ\时辰.lua
+.\script\HMCJ\世界大地图.lua
+.\script\HMCJ\小地图.lua
+.\script\HMCJ\月卡.lua
+.\script\HMUI\帮派.lua
+.\script\HMUI\帮派修正宗旨.lua
+.\script\HMUI\宝宝技能栏.lua
+.\script\HMUI\宝宝抗性栏.lua
+.\script\HMUI\宝宝装备打造.lua
+.\script\HMUI\宝宝装备重铸.lua
+.\script\HMUI\宝石处理.lua
+.\script\HMUI\变身卡商店.lua
+.\script\HMUI\表情窗口.lua
+.\script\HMUI\查找好友.lua
+.\script\HMUI\拆分.lua
+.\script\HMUI\称谓.lua
+.\script\HMUI\存款.lua
+.\script\HMUI\打造界面.lua
+.\script\HMUI\当铺.lua
+.\script\HMUI\道具行囊.lua
+.\script\HMUI\地煞星.lua
+.\script\HMUI\队伍栏.lua
+.\script\HMUI\队伍申请列表类.lua
+.\script\HMUI\兑换商店.lua
+.\script\HMUI\飞行驭器.lua
+.\script\HMUI\给予.lua
+.\script\HMUI\孩子技能.lua
+.\script\HMUI\孩子界面.lua
+.\script\HMUI\好友查看.lua
+.\script\HMUI\好友列表.lua
+.\script\HMUI\好友信息.lua
+.\script\HMUI\皇宫挑战.lua
+.\script\HMUI\交易类.lua
+.\script\HMUI\今世来生.lua
+.\script\HMUI\抗性栏.lua
+.\script\HMUI\快捷积分.lua
+.\script\HMUI\快捷日常.lua
+.\script\HMUI\累充界面.lua
+.\script\HMUI\炼化结果面板.lua
+.\script\HMUI\炼妖.lua
+.\script\HMUI\灵宝.lua
+.\script\HMUI\内丹.lua
+.\script\HMUI\排行.lua
+.\script\HMUI\排行榜.lua
+.\script\HMUI\屏蔽频道.lua
+.\script\HMUI\七十二变.lua
+.\script\HMUI\取款.lua
+.\script\HMUI\确认购买.lua
+.\script\HMUI\人物技能栏.lua
+.\script\HMUI\人物状态栏.lua
+.\script\HMUI\任务栏.lua
+.\script\HMUI\日历.lua
+.\script\HMUI\商城.lua
+.\script\HMUI\商店.lua
+.\script\HMUI\烧香界面.lua
+.\script\HMUI\设置.lua
+.\script\HMUI\设置攻略提示.lua
+.\script\HMUI\设置修改名称.lua
+.\script\HMUI\申请入帮.lua
+.\script\HMUI\输入栏.lua
+.\script\HMUI\输入栏2.lua
+.\script\HMUI\摊位出售类.lua
+.\script\HMUI\摊位购买类.lua
+.\script\HMUI\特技通知栏.lua
+.\script\HMUI\提示确认.lua
+.\script\HMUI\退出游戏.lua
+.\script\HMUI\王元宝商店.lua
+.\script\HMUI\仙器炼化.lua
+.\script\HMUI\星符重铸.lua
+.\script\HMUI\星芒兑换.lua
+.\script\HMUI\一键召唤.lua
+.\script\HMUI\瀹濆疂鎶€鑳芥爮.lua
+.\script\HMUI\召唤兽仓库.lua
+.\script\HMUI\召唤兽染色.lua
+.\script\HMUI\召唤兽属性栏.lua
+.\script\HMUI\召唤兽提示类.lua
+.\script\HMUI\召唤兽物品栏.lua
+.\script\HMUI\召唤炫彩染色.lua
+.\script\HMUI\支援列表.lua
+.\script\HMUI\指定队长通知.lua
+.\script\HMUI\转生界面.lua
+.\script\HMUI\装备镶嵌.lua
+.\script\HMUI\作坊.lua
+.\script\HMUI\作坊总管.lua
+.\script\HMUI\坐骑.lua
+.\script\HMUI\坐骑技能.lua
+.\script\item_library\物品数据库_加载变身卡.lua
+.\script\item_library\物品数据库_加载道具.lua
+.\script\item_library\物品数据库_加载装备.lua
+.\script\network\HPClient类.lua
+.\script\network\封包加密.lua
+.\script\network\数据交换.lua
+.\script\resources\Astart类.lua
+.\script\resources\Fmod类.lua
+.\script\resources\Fmod类5.lua
+.\script\resources\gge精灵类.lua
+.\script\resources\gge纹理类.lua
+.\script\resources\gge资源类.lua
+.\script\resources\Glow\MAP类.lua
+.\script\resources\MAP类.lua
+.\script\resources\地图类.lua
+.\script\resources\动画类.lua
+.\script\resources\加载类.lua
+.\script\resources\锦衣wdf.lua
+.\script\resources\路径类.lua
+.\script\resources\文件类.lua
+.\script\resources\资源类.lua
+.\script\role_handler\离线角色工具.lua
+.\script\scene\充值界面.lua
+.\script\scene\传送点.lua
+.\script\scene\第二场景.lua
+.\script\scene\点卡交易.lua
+.\script\scene\剧情处理器.lua
+.\script\scene\事件.lua
+.\script\scene\自由事件.lua
+.\script\scene\组合输入框.lua
+.\script\scene\组合输入框1.lua
+.\script\system_class\按钮.lua
+.\script\system_class\超链接文本.lua
+.\script\system_class\队伍_格子.lua
+.\script\system_class\队伍_格子1.lua
+.\script\system_class\丰富文本.lua
+.\script\system_class\滑块.lua
+.\script\system_class\列表.lua
+.\script\system_class\小型选项栏.lua
+.\script\system_class\新文本类.lua
+.\script\system_class\招募_格子.lua
+.\script\system_special\ffi函数.lua
+.\script\system_special\gge包围盒.lua
+.\script\system_special\gge包围盒2.lua
+.\script\system_special\gge精灵类.lua
+.\script\system_special\gge精灵类D.lua
+.\script\system_special\gge文字类.lua
+.\script\system_special\gge纹理类.lua
+.\script\system_special\gge坐标类.lua
+.\script\system_special\按钮.lua
+.\script\system_special\对话框文本类.lua
+.\script\system_special\丰富文本.lua
+.\script\system_special\丰富文本类.lua
+.\script\system_special\丰富文本内部.lua
+.\script\system_special\滑块.lua
+.\script\system_special\列表.lua
+.\script\system_special\文件类.lua
+.\script\ui\假人备份.lua
+.\script\ui\角色查看.lua
+.\script\ui\聊天框外部.lua
+.\script\ui\梦幻指引.lua
+.\script\ui\天梯.lua
+.\script\ui\玩法介绍.lua
+.\tp信息记录.lua
+.\配置.ini
+.\配置文件.ini
+.\启动_未打包客户端.bat
+.\需求文档forAI.md
+
+[Chinese Content]
+.\Core\Game\gge\gge引擎.lua:1:-- @浣滆€? baidwwy
+.\Core\Game\gge\gge引擎.lua:2:-- @閭:  313738139@qq.com
+.\Core\Game\gge\gge引擎.lua:3:-- @鍒涘缓鏃堕棿:   2015-01-27 03:51:34
+.\Core\Game\gge\gge引擎.lua:4:-- @鏈€鍚庝慨鏀规潵鑷? baidwwy
+.\Core\Game\gge\gge引擎.lua:6:--@琛?寮曟搸
+.\Core\Game\gge\gge引擎.lua:7:local 寮曟搸 = {}
+.\Core\Game\gge\gge引擎.lua:11:local _榧犳爣鍑芥暟
+.\Core\Game\gge\gge引擎.lua:12:local _杈撳叆鍑芥暟
+.\Core\Game\gge\gge引擎.lua:13:local _娑堟伅鍑芥暟
+.\Core\Game\gge\gge引擎.lua:14:-- local 鏇存柊鍑芥暟
+.\Core\Game\gge\gge引擎.lua:15:-- local 娓叉煋鍑芥暟
+.\Core\Game\gge\gge引擎.lua:16:local _澶卞幓鐒︾偣
+.\Core\Game\gge\gge引擎.lua:17:local _鑾峰緱鐒︾偣
+.\Core\Game\gge\gge引擎.lua:18:local _閫€鍑哄嚱鏁?
+.\Core\Game\gge\gge引擎.lua:19:local _鏂版爣棰?
+.\Core\Game\gge\gge引擎.lua:22:	if(鏇存柊鍑芥暟)then
+.\Core\Game\gge\gge引擎.lua:23:		if __gge.safecall(鏇存柊鍑芥暟,d,x,y) then
+.\Core\Game\gge\gge引擎.lua:27:	if(娓叉煋鍑芥暟)then
+.\Core\Game\gge\gge引擎.lua:28:		if __gge.safecall(娓叉煋鍑芥暟,x,y) then
+.\Core\Game\gge\gge引擎.lua:32:	if _鏂版爣棰?then
+.\Core\Game\gge\gge引擎.lua:33:	    _base:System_SetStateChar(0,_鏂版爣棰?
+.\Core\Game\gge\gge引擎.lua:34:	    寮曟搸.鏍囬,_鏂版爣棰?= _鏂版爣棰?nil
+.\Core\Game\gge\gge引擎.lua:54:		if _榧犳爣鍑芥暟 then __gge.safecall(_榧犳爣鍑芥暟,UMSG)end
+.\Core\Game\gge\gge引擎.lua:59:		if _杈撳叆鍑芥暟 then __gge.safecall(_杈撳叆鍑芥暟,UMSG,string.char(bit.rshift(WPARAM,8),bit.band(WPARAM,255)),WPARAM)end
+.\Core\Game\gge\gge引擎.lua:62:		if _杈撳叆鍑芥暟 then __gge.safecall(_杈撳叆鍑芥暟,UMSG,string.char(WPARAM),WPARAM) end
+.\Core\Game\gge\gge引擎.lua:70:	if _娑堟伅鍑芥暟 then __gge.safecall(_娑堟伅鍑芥暟 )end
+.\Core\Game\gge\gge引擎.lua:71:	-- if UMSG == 0x010F then--杈撳叆娉曞€欓€?
+.\Core\Game\gge\gge引擎.lua:75:	-- 	    --娴嬭瘯(HWND)
+.\Core\Game\gge\gge引擎.lua:81:	if _澶卞幓鐒︾偣 then
+.\Core\Game\gge\gge引擎.lua:82:	    return __gge.safecall(_澶卞幓鐒︾偣 )
+.\Core\Game\gge\gge引擎.lua:87:	if _鑾峰緱鐒︾偣 then
+.\Core\Game\gge\gge引擎.lua:88:	    return __gge.safecall(_鑾峰緱鐒︾偣 )
+.\Core\Game\gge\gge引擎.lua:93:	if _閫€鍑哄嚱鏁?then
+.\Core\Game\gge\gge引擎.lua:94:	    return __gge.safecall(_閫€鍑哄嚱鏁?
+.\Core\Game\gge\gge引擎.lua:101:--寮曟搸
+.\Core\Game\gge\gge引擎.lua:105:--@璇存槑 鍒涘缓寮曟搸
+.\Core\Game\gge\gge引擎.lua:106:--@鍙傛暟 绐楀彛鏍囬
+.\Core\Game\gge\gge引擎.lua:107:--@鍙傛暟 绐楀彛瀹藉害
+.\Core\Game\gge\gge引擎.lua:108:--@鍙傛暟 绐楀彛楂樺害
+.\Core\Game\gge\gge引擎.lua:109:--@鍙傛暟 鍒锋柊甯х巼
+.\Core\Game\gge\gge引擎.lua:110:--@鍙傛暟 鏄惁鏄剧ず榧犳爣
+.\Core\Game\gge\gge引擎.lua:112:function 寮曟搸.鍒涘缓(鏍囬,瀹藉害,楂樺害,甯х巼,榧犳爣)
+.\Core\Game\gge\gge引擎.lua:115:	寮曟搸.鏍囬 = 鏍囬 or "Galaxy2D Game Engine"
+.\Core\Game\gge\gge引擎.lua:116:	寮曟搸.鍘熷鏍囬 = 寮曟搸.鏍囬
+.\Core\Game\gge\gge引擎.lua:117:	_base:System_SetStateChar(0,寮曟搸.鏍囬)
+.\Core\Game\gge\gge引擎.lua:119:	_base:System_SetStateInt(0,104)--鍥炬爣鍙?
+.\Core\Game\gge\gge引擎.lua:120:	_base:System_SetStateInt(1,甯х巼 or 60)
+.\Core\Game\gge\gge引擎.lua:121:	_base:System_SetStateInt(2,瀹藉害 or 800)
+.\Core\Game\gge\gge引擎.lua:122:	_base:System_SetStateInt(3,楂樺害 or 600)
+.\Core\Game\gge\gge引擎.lua:123:	_base:System_SetStateBool(1,1) -- 闅愯棌榧犳爣
+.\Core\Game\gge\gge引擎.lua:125:	_base:System_SetStateBool(4,false)--Z缂撳啿
+.\Core\Game\gge\gge引擎.lua:126:	_base:System_SetStateBool(8,true)-- 鏄惁淇濇寔娴偣绮惧害
+.\Core\Game\gge\gge引擎.lua:127:	--_base:System_SetStateBool(10,true)--鏃犺竟妗?
+.\Core\Game\gge\gge引擎.lua:134:	寮曟搸.瀹藉害 	= 瀹藉害
+.\Core\Game\gge\gge引擎.lua:135:	寮曟搸.楂樺害 	= 楂樺害
+.\Core\Game\gge\gge引擎.lua:136:	寮曟搸.瀹藉害2 	= 瀹藉害/2
+.\Core\Game\gge\gge引擎.lua:137:	寮曟搸.楂樺害2 	= 楂樺害/2
+.\Core\Game\gge\gge引擎.lua:139:	寮曟搸.鏄惁鍏ㄥ睆 = false
+.\Core\Game\gge\gge引擎.lua:140:	if 寮曟搸鍒涘缓瀹屾垚 then 寮曟搸鍒涘缓瀹屾垚() end
+.\Core\Game\gge\gge引擎.lua:141:	return 寮曟搸
+.\Core\Game\gge\gge引擎.lua:143:setmetatable(寮曟搸,{__call = function (t, ... )
+.\Core\Game\gge\gge引擎.lua:144:	return t.鍒涘缓(...)
+.\Core\Game\gge\gge引擎.lua:147:function 寮曟搸.鍏抽棴()
+.\Core\Game\gge\gge引擎.lua:148:	if _閫€鍑哄嚱鏁?then
+.\Core\Game\gge\gge引擎.lua:149:	    __gge.safecall(_閫€鍑哄嚱鏁?)
+.\Core\Game\gge\gge引擎.lua:153:function 寮曟搸.鏄惁杩愯()
+.\Core\Game\gge\gge引擎.lua:157:--@璇存槑 娓叉煋寮€濮?
+.\Core\Game\gge\gge引擎.lua:158:--@鍙傛暟 鑻ヨ绾圭悊涓烘覆鏌撶洰鏍囩汗鐞嗭紝鍒欐覆鏌撳埌璇ョ汗鐞嗭紝鍚﹀垯娓叉煋鍒伴粯璁ゆ覆鏌撶洰鏍噟鍒涘缓鏂规硶 绾圭悊():娓叉煋鐩爣(...)
+.\Core\Game\gge\gge引擎.lua:159:function 寮曟搸.娓叉煋寮€濮?tex)
+.\Core\Game\gge\gge引擎.lua:160:	if(_isrun)then _base:Graph_BeginScene(tex and tex:鍙栨寚閽?) or 0) end
+.\Core\Game\gge\gge引擎.lua:162:--@璇存槑 娓叉煋缁撴潫
+.\Core\Game\gge\gge引擎.lua:163:function 寮曟搸.娓叉煋缁撴潫()
+.\Core\Game\gge\gge引擎.lua:166:--@璇存槑 浠ユ寚瀹氶鑹叉竻闄ゅ睆骞?
+.\Core\Game\gge\gge引擎.lua:167:--@鍙傛暟 灞忓箷棰滆壊
+.\Core\Game\gge\gge引擎.lua:168:function 寮曟搸.娓叉煋娓呴櫎(v)
+.\Core\Game\gge\gge引擎.lua:172:function 寮曟搸.缃爣棰?v)
+.\Core\Game\gge\gge引擎.lua:173:	_鏂版爣棰?= v
+.\Core\Game\gge\gge引擎.lua:175:--@璇存槑 鍒囨崲绐楀彛涓哄叏灞忥紝鍐嶆璋冪敤杩斿洖绐楀彛
+.\Core\Game\gge\gge引擎.lua:176:--@鍙傛暟 bool
+.\Core\Game\gge\gge引擎.lua:177:function 寮曟搸.缃叏灞?)
+.\Core\Game\gge\gge引擎.lua:179:		寮曟搸.鏄惁鍏ㄥ睆 = not 寮曟搸.鏄惁鍏ㄥ睆
+.\Core\Game\gge\gge引擎.lua:180:		_base:System_SetStateBool(0,寮曟搸.鏄惁鍏ㄥ睆)
+.\Core\Game\gge\gge引擎.lua:183:function 寮曟搸.缃搴?v)
+.\Core\Game\gge\gge引擎.lua:186:function 寮曟搸.缃珮搴?v)
+.\Core\Game\gge\gge引擎.lua:189:function 寮曟搸.缃楂?k,g)
+.\Core\Game\gge\gge引擎.lua:193:function 寮曟搸.缃汗鐞嗚繃婊?v)
+.\Core\Game\gge\gge引擎.lua:196:--@璇存槑 鍒囨崲绐楀彛涓烘棤妗嗘ā寮忥紝鍐嶆璋冪敤杩斿洖姝ｅ父
+.\Core\Game\gge\gge引擎.lua:197:--@鍙傛暟 bool
+.\Core\Game\gge\gge引擎.lua:198:function 寮曟搸.缃棤妗?)
+.\Core\Game\gge\gge引擎.lua:201:--@璇存槑 寮哄埗鍨傜洿鍚屾
+.\Core\Game\gge\gge引擎.lua:202:--@鍙傛暟 bool
+.\Core\Game\gge\gge引擎.lua:203:function 寮曟搸.鍨傜洿鍚屾(v)
+.\Core\Game\gge\gge引擎.lua:205:	return 寮曟搸
+.\Core\Game\gge\gge引擎.lua:207:--@璇存槑 淇敼绐楀彛鍥炬爣
+.\Core\Game\gge\gge引擎.lua:208:--@鍙傛暟 exe璧勬簮鍙?
+.\Core\Game\gge\gge引擎.lua:209:function 寮曟搸.缃浘鏍?v)
+.\Core\Game\gge\gge引擎.lua:212:--@璇存槑 娓告垙鍏抽棴鏃剁殑鍥炶皟鍑芥暟
+.\Core\Game\gge\gge引擎.lua:213:--@鍙傛暟 function瀵硅薄
+.\Core\Game\gge\gge引擎.lua:214:function 寮曟搸.缃洿鏂板嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:216:		_鏇存柊鍑芥暟 = v
+.\Core\Game\gge\gge引擎.lua:219:function 寮曟搸.缃覆鏌撳嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:221:		_娓叉煋鍑芥暟 = v
+.\Core\Game\gge\gge引擎.lua:224:function 寮曟搸.缃€€鍑哄嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:227:		_閫€鍑哄嚱鏁?= v
+.\Core\Game\gge\gge引擎.lua:230:--@璇存槑 绐楀彛_澶卞幓鐒︾偣鏃剁殑鍥炶皟鍑芥暟
+.\Core\Game\gge\gge引擎.lua:231:--@鍙傛暟 function瀵硅薄
+.\Core\Game\gge\gge引擎.lua:232:function 寮曟搸.缃け鍘荤劍鐐瑰嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:235:		_澶卞幓鐒︾偣 = v
+.\Core\Game\gge\gge引擎.lua:238:--@璇存槑 绐楀彛_鑾峰緱鐒︾偣鏃剁殑鍥炶皟鍑芥暟
+.\Core\Game\gge\gge引擎.lua:239:--@鍙傛暟 function瀵硅薄
+.\Core\Game\gge\gge引擎.lua:240:function 寮曟搸.缃幏寰楃劍鐐瑰嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:243:		_鑾峰緱鐒︾偣 = v
+.\Core\Game\gge\gge引擎.lua:246:--@璇存槑  绐楀彛娑堟伅鍥炶皟鍑芥暟
+.\Core\Game\gge\gge引擎.lua:247:--@鍙傛暟 function瀵硅薄
+.\Core\Game\gge\gge引擎.lua:248:function 寮曟搸.缃秷鎭嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:250:		_娑堟伅鍑芥暟 = v
+.\Core\Game\gge\gge引擎.lua:253:--@璇存槑 閿洏杈撳叆鍥炶皟鍑芥暟
+.\Core\Game\gge\gge引擎.lua:254:--@鍙傛暟 function瀵硅薄
+.\Core\Game\gge\gge引擎.lua:255:function 寮曟搸.缃緭鍏ュ嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:256:	_杈撳叆鍑芥暟 = v
+.\Core\Game\gge\gge引擎.lua:258:function 寮曟搸.缃紶鏍囧嚱鏁?v)
+.\Core\Game\gge\gge引擎.lua:259:	_榧犳爣鍑芥暟 = v
+.\Core\Game\gge\gge引擎.lua:261:--@璇存槑 鍙栫獥鍙ｅ彞鏌?
+.\Core\Game\gge\gge引擎.lua:262:--@杩斿洖 绐楀彛鍙ユ焺
+.\Core\Game\gge\gge引擎.lua:263:function 寮曟搸.鍙栫獥鍙ｅ彞鏌?)
+.\Core\Game\gge\gge引擎.lua:267:--杩斿洖鏄惧崱鍙垱寤虹汗鐞嗘渶澶у昂瀵?
+.\Core\Game\gge\gge引擎.lua:268:function 寮曟搸.鍙栫汗鐞嗘瀬闄?)
+.\Core\Game\gge\gge引擎.lua:272:--@璇存槑 杩愯澶栭儴鍙墽琛屾枃浠舵垨鎵撳紑URL
+.\Core\Game\gge\gge引擎.lua:273:--@鍙傛暟 鏂囦欢璺緞
+.\Core\Game\gge\gge引擎.lua:274:--@杩斿洖 鎴愬姛杩斿洖true
+.\Core\Game\gge\gge引擎.lua:275:function 寮曟搸.杩愯(v)
+.\Core\Game\gge\gge引擎.lua:279:--@璇存槑 鍚憀og鏂囦欢鍐欏嚭淇℃伅(闇€瑕佽寮曟搸鍒涘缓鏃舵寚瀹歀OG鏂囦欢璺緞)
+.\Core\Game\gge\gge引擎.lua:280:--@鍙傛暟 鏂囨湰
+.\Core\Game\gge\gge引擎.lua:281:function 寮曟搸.鍐欐棩蹇?t)
+.\Core\Game\gge\gge引擎.lua:287:--@璇存槑 璁剧疆鐢ㄤ簬鎿嶄綔鐨刬ni鏂囦欢锛屽鏋滈厤缃枃浠跺湪浣嗗墠鐩綍涓嬭鍦ㄦ枃浠跺悕鍓嶅姞"./"锛屼緥濡傦細Ini_SetFile("./cfg.ini")
+.\Core\Game\gge\gge引擎.lua:288:--@鍙傛暟 鏂囦欢璺緞
+.\Core\Game\gge\gge引擎.lua:289:function 寮曟搸.缃甶ni(v)
+.\Core\Game\gge\gge引擎.lua:292:	return 寮曟搸
+.\Core\Game\gge\gge引擎.lua:294:--@璇存槑 鍐欓厤缃枃浠?
+.\Core\Game\gge\gge引擎.lua:295:--@鍙傛暟 鑺傜偣鍚?
+.\Core\Game\gge\gge引擎.lua:296:--@鍙傛暟 閰嶇疆鍚?
+.\Core\Game\gge\gge引擎.lua:297:--@鍙傛暟 鍐呭
+.\Core\Game\gge\gge引擎.lua:298:function 寮曟搸.鍐檌ni(a,b,c)
+.\Core\Game\gge\gge引擎.lua:301:--@璇存槑 璇婚厤缃枃浠?
+.\Core\Game\gge\gge引擎.lua:302:--@鍙傛暟 鑺傜偣鍚?
+.\Core\Game\gge\gge引擎.lua:303:--@鍙傛暟 閰嶇疆鍚?
+.\Core\Game\gge\gge引擎.lua:304:function 寮曟搸.璇籭ni(a,b)
+.\Core\Game\gge\gge引擎.lua:306:		local 缁撴灉 = _base:Ini_GetString(a,b,"")
+.\Core\Game\gge\gge引擎.lua:307:		return (缁撴灉~="" and 缁撴灉 or nil)
+.\Core\Game\gge\gge引擎.lua:311:function 寮曟搸.璇婚厤缃」(f,...)
+.\Core\Game\gge\gge引擎.lua:312:	寮曟搸.缃甶ni(f)
+.\Core\Game\gge\gge引擎.lua:313:	return 寮曟搸.璇籭ni(...)
+.\Core\Game\gge\gge引擎.lua:315:function 寮曟搸.鍐欓厤缃」(f,...)
+.\Core\Game\gge\gge引擎.lua:316:	寮曟搸.缃甶ni(f)
+.\Core\Game\gge\gge引擎.lua:317:	return 寮曟搸.鍐檌ni(...)
+.\Core\Game\gge\gge引擎.lua:320:--瑙嗛
+.\Core\Game\gge\gge引擎.lua:322:--@璇存槑 杞藉叆瑙嗛鏂囦欢锛屽凡鐭ユ敮鎸?avi
+.\Core\Game\gge\gge引擎.lua:323:--@鍙傛暟 鏂囦欢璺緞
+.\Core\Game\gge\gge引擎.lua:324:--@杩斿洖 鎴愬姛杩斿洖true
+.\Core\Game\gge\gge引擎.lua:325:function 寮曟搸.杞藉叆瑙嗛(v)
+.\Core\Game\gge\gge引擎.lua:329:function 寮曟搸.鎾斁瑙嗛()
+.\Core\Game\gge\gge引擎.lua:332:function 寮曟搸.鏆傚仠瑙嗛()
+.\Core\Game\gge\gge引擎.lua:335:function 寮曟搸.鍋滄瑙嗛()
+.\Core\Game\gge\gge引擎.lua:338:function 寮曟搸.鏄剧ず瑙嗛()
+.\Core\Game\gge\gge引擎.lua:341:function 寮曟搸.鏄剧ず瑙嗛_楂樼骇(x,y,width,height)
+.\Core\Game\gge\gge引擎.lua:344:function 寮曟搸.瑙嗛鏄惁鎾斁()
+.\Core\Game\gge\gge引擎.lua:347:function 寮曟搸.鍙栬棰戞椂闂?)
+.\Core\Game\gge\gge引擎.lua:350:--@鍙傛暟 0-100
+.\Core\Game\gge\gge引擎.lua:351:function 寮曟搸.缃棰戦煶閲?v)
+.\Core\Game\gge\gge引擎.lua:355:--鏃堕棿
+.\Core\Game\gge\gge引擎.lua:357:--@杩斿洖 娓告垙杩愯鏃堕棿闀?
+.\Core\Game\gge\gge引擎.lua:358:function 寮曟搸.鍙栨父鎴忔椂闂?)
+.\Core\Game\gge\gge引擎.lua:362:--@杩斿洖 绯荤粺鏃堕棿
+.\Core\Game\gge\gge引擎.lua:363:function 寮曟搸.鍙栨椂闂存埑() --绯荤粺鏃堕棿
+.\Core\Game\gge\gge引擎.lua:367:--@杩斿洖 涓€甯ф墍鐢ㄦ椂闂?
+.\Core\Game\gge\gge引擎.lua:368:function 寮曟搸.鍙栧抚鏃堕棿()
+.\Core\Game\gge\gge引擎.lua:372:--@杩斿洖 FPS
+.\Core\Game\gge\gge引擎.lua:373:function 寮曟搸.鍙朏PS()
+.\Core\Game\gge\gge引擎.lua:378:--闅忔満
+.\Core\Game\gge\gge引擎.lua:380:--@鍙傛暟 鏁板€?
+.\Core\Game\gge\gge引擎.lua:381:function 寮曟搸.缃殢鏈虹瀛?v)
+.\Core\Game\gge\gge引擎.lua:384:--@鍙傛暟 鏈€灏忔暣鏁?鏈€澶ф暣鏁?
+.\Core\Game\gge\gge引擎.lua:385:--@杩斿洖 闅忔満缁撴灉
+.\Core\Game\gge\gge引擎.lua:386:function 寮曟搸.鍙栭殢鏈烘暣鏁?a,b)
+.\Core\Game\gge\gge引擎.lua:390:--@鍙傛暟 鏈€灏忓皬鏁?鏈€澶у皬鏁?
+.\Core\Game\gge\gge引擎.lua:391:--@杩斿洖 闅忔満缁撴灉
+.\Core\Game\gge\gge引擎.lua:392:function 寮曟搸.鍙栭殢鏈哄皬鏁?a,b)
+.\Core\Game\gge\gge引擎.lua:397:--娓叉煋
+.\Core\Game\gge\gge引擎.lua:399:--@鍙傛暟 璧风偣xy,缁堢偣xy,棰滆壊(鍙┖)
+.\Core\Game\gge\gge引擎.lua:400:function 寮曟搸.鐢荤嚎(x1,y1,x2,y2,color)
+.\Core\Game\gge\gge引擎.lua:405:--@鍙傛暟 璧风偣xy,缁堢偣xy,棰滆壊(鍙┖)
+.\Core\Game\gge\gge引擎.lua:406:function 寮曟搸.鐢荤煩褰?x1,y1,x2,y2,color)
+.\Core\Game\gge\gge引擎.lua:409:--@鍙傛暟 璧风偣xy,缁堢偣xy
+.\Core\Game\gge\gge引擎.lua:410:function 寮曟搸.缃尯鍩?x1,y1,x2,y2)
+.\Core\Game\gge\gge引擎.lua:413:--@鍙傛暟
+.\Core\Game\gge\gge引擎.lua:414:function 寮曟搸.缃彉鎹㈢煩闃?x,y,dx,dy,rot,hscale,vscale)
+.\Core\Game\gge\gge引擎.lua:418:	-- /// 鍥惧厓绫诲瀷
+.\Core\Game\gge\gge引擎.lua:421:	-- 	PRIM_POINTS			= 1, ///< 鐢荤偣
+.\Core\Game\gge\gge引擎.lua:422:	-- 	PRIM_LINES			= 2, ///< 鐢荤嚎
+.\Core\Game\gge\gge引擎.lua:423:	-- 	PRIM_TRIPLES		= 3, ///< 鐢讳笁瑙掑舰
+.\Core\Game\gge\gge引擎.lua:424:	-- 	PRIM_QUADS			= 4, ///< 鐢荤煩褰?
+.\Core\Game\gge\gge引擎.lua:425:	-- 	PRIM_LINESTRIP		= 5, ///< 鐢荤嚎甯?
+.\Core\Game\gge\gge引擎.lua:426:	-- 	PRIM_TRIANGLESTRIP	= 6, ///< 鐢讳笁瑙掑甫
+.\Core\Game\gge\gge引擎.lua:427:	-- 	PRIM_TRIANGLEFAN	= 7, ///< 鐢绘墖褰?
+.\Core\Game\gge\gge引擎.lua:430:	-- /// 椤剁偣瀹氫箟
+.\Core\Game\gge\gge引擎.lua:433:	-- 	float	x, y;		///< 灞忓箷鍧愭爣
+.\Core\Game\gge\gge引擎.lua:434:	-- 	float	z;			///< Z缂撳啿(0~1)
+.\Core\Game\gge\gge引擎.lua:435:	-- 	gUInt	color;		///< 椤剁偣棰滆壊
+.\Core\Game\gge\gge引擎.lua:436:	-- 	float	tx, ty;		///< 绾圭悊鍧愭爣
+.\Core\Game\gge\gge引擎.lua:438:-- function 寮曟搸.娓叉煋鍥惧厓(绫诲瀷,鍥惧厓,鏁伴噺,绾圭悊,娣峰悎,杩囨护)
+.\Core\Game\gge\gge引擎.lua:439:-- 	if(_isrun)then _base:Graph_RenderBatch(绫诲瀷,鍥惧厓,鏁伴噺,绾圭悊 or 0,娣峰悎 or 0,杩囨护 or false) end
+.\Core\Game\gge\gge引擎.lua:441:-- /// 灞忓箷鎴浘鏍煎紡
+.\Core\Game\gge\gge引擎.lua:444:-- 	IMAGE_JPG, ///< jpg鏂囦欢
+.\Core\Game\gge\gge引擎.lua:445:-- 	IMAGE_PNG, ///< png鏂囦欢
+.\Core\Game\gge\gge引擎.lua:446:-- 	IMAGE_BMP, ///< bmp鏂囦欢
+.\Core\Game\gge\gge引擎.lua:447:-- 	IMAGE_TGA, ///< tga鏂囦欢
+.\Core\Game\gge\gge引擎.lua:448:-- 	IMAGE_DXT1,///< dds鏂囦欢
+.\Core\Game\gge\gge引擎.lua:449:-- 	IMAGE_DXT3,///< dds鏂囦欢
+.\Core\Game\gge\gge引擎.lua:450:-- 	IMAGE_DXT5,///< dds鏂囦欢
+.\Core\Game\gge\gge引擎.lua:453:--@鍙傛暟 鏂囦欢璺緞
+.\Core\Game\gge\gge引擎.lua:454:function 寮曟搸.鎴浘(file,鏍煎紡)
+.\Core\Game\gge\gge引擎.lua:455:	if(_isrun)then _base:Graph_Snapshot(file,鏍煎紡 or 3) end
+.\Core\Game\gge\gge引擎.lua:457:function 寮曟搸.鎴浘鍒扮汗鐞?text)--蹇呴』鏄覆鏌撶洰鏍囩汗鐞?
+.\Core\Game\gge\gge引擎.lua:458:	if(_isrun)then _base:Graph_GetRenderTarget(text:鍙栨寚閽?)) end
+.\Core\Game\gge\gge引擎.lua:460:function 寮曟搸.缃甋hader(text)--蹇呴』鏄覆鏌撶洰鏍囩汗鐞?
+.\Core\Game\gge\gge引擎.lua:461:	if(_isrun)then _base:Graph_SetCurrentShader(text and text:鍙栨寚閽?) or 0);return text end
+.\Core\Game\gge\gge引擎.lua:463:-- function 寮曟搸.鍙朣hader()
+.\Core\Game\gge\gge引擎.lua:467:--杈撳叆
+.\Core\Game\gge\gge引擎.lua:469:--@杩斿洖 x,y
+.\Core\Game\gge\gge引擎.lua:470:function 寮曟搸.鍙栭紶鏍囧潗鏍?绫?
+.\Core\Game\gge\gge引擎.lua:472:		if 绫?then
+.\Core\Game\gge\gge引擎.lua:478:--@杩斿洖 婊氬姩鍊?
+.\Core\Game\gge\gge引擎.lua:479:function 寮曟搸.鍙栭紶鏍囨粴杞?)
+.\Core\Game\gge\gge引擎.lua:482:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:483:function 寮曟搸.鏄惁鍦ㄧ獥鍙ｅ唴()
+.\Core\Game\gge\gge引擎.lua:486:--@鍙傛暟 閿€?
+.\Core\Game\gge\gge引擎.lua:487:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:488:function 寮曟搸.鎸夐敭鎸変綇(v)
+.\Core\Game\gge\gge引擎.lua:491:--@鍙傛暟 閿€?
+.\Core\Game\gge\gge引擎.lua:492:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:493:function 寮曟搸.鎸夐敭寮硅捣(v)
+.\Core\Game\gge\gge引擎.lua:496:--@鍙傛暟 閿€?
+.\Core\Game\gge\gge引擎.lua:497:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:498:function 寮曟搸.鎸夐敭鎸変笅(v)
+.\Core\Game\gge\gge引擎.lua:501:--@鍙傛暟 閿€?
+.\Core\Game\gge\gge引擎.lua:502:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:503:function 寮曟搸.榧犳爣鎸変綇(v)
+.\Core\Game\gge\gge引擎.lua:506:--@鍙傛暟 閿€?
+.\Core\Game\gge\gge引擎.lua:507:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:508:function 寮曟搸.榧犳爣寮硅捣(v)
+.\Core\Game\gge\gge引擎.lua:511:--@鍙傛暟 閿€?
+.\Core\Game\gge\gge引擎.lua:512:--@杩斿洖 閫昏緫鍊?
+.\Core\Game\gge\gge引擎.lua:513:function 寮曟搸.榧犳爣鎸変笅(v)
+.\Core\Game\gge\gge引擎.lua:516:--@杩斿洖 閿洏閿€?
+.\Core\Game\gge\gge引擎.lua:517:function 寮曟搸.鍙栨寜涓嬮敭鍊?)
+.\Core\Game\gge\gge引擎.lua:520:--@杩斿洖 杈撳叆瀛楃
+.\Core\Game\gge\gge引擎.lua:521:function 寮曟搸.鍙栬緭鍏ュ瓧绗?)
+.\Core\Game\gge\gge引擎.lua:525:--璧勬簮
+.\Core\Game\gge\gge引擎.lua:527:--@鍙傛暟 鍖呭唴鏂囦欢鍚?鎴栫鐩樻枃浠跺悕.
+.\Core\Game\gge\gge引擎.lua:528:--@杩斿洖 瀛樺湪杩斿洖true
+.\Core\Game\gge\gge引擎.lua:529:function 寮曟搸.鏂囦欢鏄惁瀛樺湪(v)
+.\Core\Game\gge\gge引擎.lua:532:--@鍙傛暟 鏂囦欢璺緞,瀵嗙爜
+.\Core\Game\gge\gge引擎.lua:533:--@杩斿洖 鎴愬姛杩斿洖true
+.\Core\Game\gge\gge引擎.lua:534:function 寮曟搸.娣诲姞璧勬簮(v,p)
+.\Core\Game\gge\gge引擎.lua:537:--@鍙傛暟 娣诲姞鏃剁殑zip鏂囦欢璺緞
+.\Core\Game\gge\gge引擎.lua:538:function 寮曟搸.鍒犻櫎璧勬簮(v)
+.\Core\Game\gge\gge引擎.lua:541:--@鍙傛暟 鐩綍璺緞
+.\Core\Game\gge\gge引擎.lua:542:function 寮曟搸.娣诲姞璧勬簮璺緞(v)--娣诲姞鎼滅储璺緞,褰搝ip鍖呮壘涓嶅埌鏂囦欢鏃?浼氫粠纾佺洏鍔犺浇
+.\Core\Game\gge\gge引擎.lua:546:--@鍙傛暟 鍖呭唴鏂囦欢鍚?鎴栫鐩樻枃浠跺悕.
+.\Core\Game\gge\gge引擎.lua:547:--@杩斿洖 鏂囦欢闀垮害
+.\Core\Game\gge\gge引擎.lua:548:function 寮曟搸.璧勬簮鍙栧ぇ灏?鏂囦欢)
+.\Core\Game\gge\gge引擎.lua:549:	if(_isrun)then return _base:Resource_GetSize(鏂囦欢) end
+.\Core\Game\gge\gge引擎.lua:551:--@鍙傛暟 鍖呭唴鏂囦欢鍚?鎴栫鐩樻枃浠跺悕.
+.\Core\Game\gge\gge引擎.lua:552:--@杩斿洖 鏂囦欢鎸囬拡
+.\Core\Game\gge\gge引擎.lua:553:function 寮曟搸.璧勬簮鍙栨枃浠?鏂囦欢)
+.\Core\Game\gge\gge引擎.lua:554:	if(_isrun)then return _base:Resource_Load(鏂囦欢) end
+.\Core\Game\gge\gge引擎.lua:556:function 寮曟搸.璧勬簮鍙栨枃浠跺埌(鏂囦欢,鎸囬拡,闀垮害)
+.\Core\Game\gge\gge引擎.lua:557:	if(_isrun)then return _base:Resource_LoadTo(鏂囦欢,鎸囬拡,闀垮害) end
+.\Core\Game\gge\gge引擎.lua:559:--@鍙傛暟 ZIP璇绘枃浠?杩斿洖鐨勬寚閽?
+.\Core\Game\gge\gge引擎.lua:560:function 寮曟搸.璧勬簮閲婃斁(鎸囬拡)
+.\Core\Game\gge\gge引擎.lua:561:	if(_isrun)then  _base:Resource_Free(鎸囬拡) end
+.\Core\Game\gge\gge引擎.lua:563:-- --@鍙傛暟 娣诲姞鏃剁殑zip鏂囦欢璺緞
+.\Core\Game\gge\gge引擎.lua:564:-- --@杩斿洖 杩斿洖鏂囦欢鍚?
+.\Core\Game\gge\gge引擎.lua:565:-- function 寮曟搸.ZIP鍙栭鏂囦欢鍚?v) --閬嶅巻鏂囦欢鍚?
+.\Core\Game\gge\gge引擎.lua:568:-- --蹇呴』鐢ㄥ彇棣栨枃浠跺悕鍏堝彇鍑轰竴涓矾寰?
+.\Core\Game\gge\gge引擎.lua:569:-- --@杩斿洖 杩斿洖鏂囦欢鍚?
+.\Core\Game\gge\gge引擎.lua:570:-- function 寮曟搸.ZIP鍙栦笅涓€鏂囦欢鍚?)--閬嶅巻鏂囦欢鍚?
+.\Core\Game\gge\gge引擎.lua:573:	-- /// 绯荤粺鐘舵€?
+.\Core\Game\gge\gge引擎.lua:576:	-- 	GGE_ICON,			///< int	璁剧疆鍥炬爣
+.\Core\Game\gge\gge引擎.lua:577:	-- 	GGE_FPS,			///< int	璁剧疆甯х巼(0:涓嶉檺鍒?| >0:闄愬埗涓鸿甯х巼)锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?0
+.\Core\Game\gge\gge引擎.lua:578:	-- 	GGE_SCREENWIDTH,    ///< int	灞忓箷瀹藉害锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?640
+.\Core\Game\gge\gge引擎.lua:579:	-- 	GGE_SCREENHEIGHT,   ///< int	灞忓箷楂樺害锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?480
+.\Core\Game\gge\gge引擎.lua:580:	-- 	GGE_SCREENBPP,		///< int	鑹叉繁(16/32)锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?32
+.\Core\Game\gge\gge引擎.lua:581:	-- 	GGE_TEXTURESIZE,	///< int	鑾峰緱绾圭悊鏈€澶у昂瀵革紝鍙敤浜嶴ystem_GetState()鍑芥暟
+.\Core\Game\gge\gge引擎.lua:582:	-- 	GGE_SOUNDBIT,		///< int	闊抽浣嶇巼锛岄粯璁?16
+.\Core\Game\gge\gge引擎.lua:583:	-- 	GGE_SOUNDRATE,		///< int	闊抽棰戠巼锛岄粯璁?44100
+.\Core\Game\gge\gge引擎.lua:584:	-- 	GGE_PSVERSION,		///< int	PixelShader鐗堟湰锛屽弬瑙丳IXEL_SHADER_VERSION锛屽彧鐢ㄤ簬System_GetState()鍑芥暟
+.\Core\Game\gge\gge引擎.lua:585:	-- 	GGE_MAXTEXTUREUNITS,///< int	鏄惧崱鏀寔鐨勬渶澶х汗鐞嗗崟鍏冩暟锛屽彧鐢ㄤ簬System_GetState()鍑芥暟
+.\Core\Game\gge\gge引擎.lua:589:	-- /// 绯荤粺鐘舵€?
+.\Core\Game\gge\gge引擎.lua:592:	-- 	GGE_FULLSCREEN,			///< bool	鏄惁鍏ㄥ睆妯″紡锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?false
+.\Core\Game\gge\gge引擎.lua:593:	-- 	GGE_HIDEMOUSE,			///< bool	鏄惁闅愯棌绯荤粺榧犳爣锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?true
+.\Core\Game\gge\gge引擎.lua:594:	-- 	GGE_DEBUGLOG,			///< bool	鏄惁鍐欏叆璋冭瘯璁板綍锛堟敞鎰忥細鍗充娇鍏抽棴璋冭瘯璁板綍锛岃繕鏄細鍒涘缓璋冭瘯璁板綍鏂囦欢鍜屽啓鍏ラ敊璇褰曪級锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?true
+.\Core\Game\gge\gge引擎.lua:595:	-- 	GGE_SUSPEND,			///< bool	闈炴縺娲荤姸鎬佹椂鏄惁鎸傝捣锛岄粯璁?false
+.\Core\Game\gge\gge引擎.lua:596:	-- 	GGE_ZBUFFER,			///< bool	鏄惁寮€鍚痁缂撳啿锛屽彲鍦ㄨ繍琛屾椂鏇存敼锛岄粯璁?false锛堟敞鎰忥細璋冪敤System_Initiate()鏃惰涓簍rue璇ュ姛鑳芥柟鍙娇鐢級
+.\Core\Game\gge\gge引擎.lua:597:	-- 	GGE_USESOUND,			///< bool	鏄惁鍚敤寮曟搸闊虫晥妯″潡锛岄粯璁?true
+.\Core\Game\gge\gge引擎.lua:598:	-- 	GGE_VSYNC,				///< bool	鏄惁寮€鍚瀭鐩村悓姝ワ紝鍙湪杩愯鏃舵洿鏀癸紝榛樿:false
+.\Core\Game\gge\gge引擎.lua:599:	-- 	GGE_FORCETEXFILTER,		///< bool	寮哄埗寮€鍚汗鐞嗚繃婊わ紝鍙湪杩愯鏃舵洿鏀癸紝榛樿:false
+.\Core\Game\gge\gge引擎.lua:600:	-- 	GGE_FPUPRESERVE,		///< bool	鏄惁淇濇寔娴偣绮惧害锛岀敤浜庤В鍐矰3D鑷姩淇敼娴偣绮惧害瀵艰嚧鐨勪竴浜涢棶棰橈紝榛樿:false
+.\Core\Game\gge\gge引擎.lua:601:	-- 	GGE_ALPHARENDERTARGET,	///< bool	鏄惧崱鏄惁鏀寔甯lpha閫氶亾鐨勬覆鏌撶洰鏍囩汗鐞嗭紝鍙敤浜嶴ystem_GetState()鍑芥暟
+.\Core\Game\gge\gge引擎.lua:605:return 寮曟搸
+.\Core\Game\gge\引用基类.lua:5:function ggeobj:鍙栨寚閽?)
+.\Core\Game\gge\引用基类.lua:8:function ggeobj:缃寚閽?p)
+.\Core\Game\gge\引用基类.lua:12:function ggeobj:鍙栧紩鐢ㄦ€绘暟()
+.\Core\Game\gge\引用基类.lua:15:function ggeobj:鍔犲紩鐢?)
+.\Core\Game\gge\引用基类.lua:18:function ggeobj:閲婃斁()
+.\Core\Game\gge\控制基类.lua:5:function ggeobj:鍒濆鍖?)
+.\Core\Game\gge\控制基类.lua:10:function ggeobj:鏇存柊(dt)
+.\Core\Game\gge\控制基类.lua:15:function ggeobj:鏄剧ず(x,y)
+.\Core\Game\gge\通用基类.lua:5:function ggeobj:鍒濆鍖?)
+.\Core\Game\gge\通用基类.lua:10:function ggeobj:鏇存柊(dt)
+.\Core\Game\gge\通用基类.lua:15:function ggeobj:鏄剧ず(x,y)
+.\Core\Game\ggeui\丰富文本.lua:3:local GUI涓板瘜鏂囨湰 = class(require("ggeui/base_class"),super)
+.\Core\Game\ggeui\丰富文本.lua:5:function GUI涓板瘜鏂囨湰:鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\丰富文本.lua:8:	--self.琛岄棿璺?= 15
+.\Core\Game\ggeui\丰富文本.lua:10:function GUI涓板瘜鏂囨湰:鏇存柊()--閲嶈浇
+.\Core\Game\ggeui\丰富文本.lua:12:function GUI涓板瘜鏂囨湰:鏄剧ず()--閲嶈浇
+.\Core\Game\ggeui\丰富文本.lua:14:function GUI涓板瘜鏂囨湰:_鏇存柊(dt,x,y)
+.\Core\Game\ggeui\丰富文本.lua:15:	--self.榧犳爣x,self.榧犳爣y = x,y
+.\Core\Game\ggeui\丰富文本.lua:17:function GUI涓板瘜鏂囨湰:_鏄剧ず()
+.\Core\Game\ggeui\丰富文本.lua:18:	self:杩愯鐖跺嚱鏁?super,'鏄剧ず',self._x,self._y)
+.\Core\Game\ggeui\丰富文本.lua:19:	--self._鍖呭洿鐩?鏄剧ず()
+.\Core\Game\ggeui\丰富文本.lua:22:function GUI涓板瘜鏂囨湰:_娑堟伅浜嬩欢(娑堟伅,x,y)
+.\Core\Game\ggeui\丰富文本.lua:23:	if 娑堟伅 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\丰富文本.lua:25:		self._鍖呭洿鐩?缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\丰富文本.lua:26:	elseif 娑堟伅 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\丰富文本.lua:27:		self._鍥炶皟鏍囪瘑 = nil
+.\Core\Game\ggeui\丰富文本.lua:28:		self:杩愯鐖跺嚱鏁?super,'鏇存柊',0,x,y)
+.\Core\Game\ggeui\丰富文本.lua:29:	elseif 娑堟伅 == '鍥炶皟鏍囪瘑' then
+.\Core\Game\ggeui\丰富文本.lua:30:		self._鍥炶皟鏍囪瘑 = (x=='' or not x) and y or x
+.\Core\Game\ggeui\丰富文本.lua:31:		self:鍙戦€佹秷鎭?"鍥炶皟纰版挒",self._鍥炶皟鏍囪瘑,y)
+.\Core\Game\ggeui\丰富文本.lua:32:	elseif 娑堟伅 == '宸﹂敭鎸変笅' and self._鍥炶皟鏍囪瘑 then
+.\Core\Game\ggeui\丰富文本.lua:33:		self.榧犳爣鎸変笅 = true
+.\Core\Game\ggeui\丰富文本.lua:34:		self._鎸変笅鏍囪瘑 = self._鍥炶皟鏍囪瘑
+.\Core\Game\ggeui\丰富文本.lua:35:		self:鍙戦€佹秷鎭?"鍥炶皟鎸変笅",self._鍥炶皟鏍囪瘑)
+.\Core\Game\ggeui\丰富文本.lua:37:	elseif 娑堟伅 == '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\丰富文本.lua:38:		self.榧犳爣鎸変笅 = false
+.\Core\Game\ggeui\丰富文本.lua:39:		if self._鎸変笅鏍囪瘑 and self._鍥炶皟鏍囪瘑 == self._鎸変笅鏍囪瘑 then
+.\Core\Game\ggeui\丰富文本.lua:40:		    self:鍙戦€佹秷鎭?"鍥炶皟寮硅捣",self._鍥炶皟鏍囪瘑)
+.\Core\Game\ggeui\丰富文本.lua:46:return GUI涓板瘜鏂囨湰
+.\Core\Game\ggeui\列表类.lua:2:local GUI鍒楄〃绫?= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\列表类.lua:4:function GUI鍒楄〃绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\列表类.lua:5:	self._鍐呭 		= {}
+.\Core\Game\ggeui\列表类.lua:6:	self._閫変腑琛?	= 0
+.\Core\Game\ggeui\列表类.lua:7:	self._鐒︾偣琛?	= 0
+.\Core\Game\ggeui\列表类.lua:8:	self._鏂囧瓧 		= require("gge_text_class")()
+.\Core\Game\ggeui\列表类.lua:9:	self._鏂囧瓧楂樺害 	= self._鏂囧瓧:鍙栭珮搴?)
+.\Core\Game\ggeui\列表类.lua:10:	self._閫変腑绮剧伒 	= require("Core/Game/gge_sprite_class")(0,0,0,瀹藉害,self._鏂囧瓧楂樺害):缃鑹?0x80808080)
+.\Core\Game\ggeui\列表类.lua:11:	self._鐒︾偣绮剧伒 	= require("Core/Game/gge_sprite_class")(0,0,0,瀹藉害,self._鏂囧瓧楂樺害):缃鑹?0x80008000)
+.\Core\Game\ggeui\列表类.lua:14:	self._瀹藉害 		= 瀹藉害 or 200
+.\Core\Game\ggeui\列表类.lua:15:	self._楂樺害 		= 楂樺害 or 200
+.\Core\Game\ggeui\列表类.lua:16:	self._琛岃窛 		= 1
+.\Core\Game\ggeui\列表类.lua:17:	self._琛岄珮搴?	= self._鏂囧瓧楂樺害 + self._琛岃窛 -- 涓€琛屽崰鐢ㄩ珮搴?
+.\Core\Game\ggeui\列表类.lua:18:	self._鍙樉绀烘暟 	= math.floor(self._楂樺害 /self._琛岄珮搴?) -- 鏈€澶氬彲鏄剧ず鏁伴噺
+.\Core\Game\ggeui\列表类.lua:19:	self._璧峰鏄剧ず 	= 1 --婊氬姩鍚?璧峰鏄剧ず鐨勪綅缃?
+.\Core\Game\ggeui\列表类.lua:20:	self._鍖呭洿鐩?缃腑蹇?-self._px,-self._py)
+.\Core\Game\ggeui\列表类.lua:21:	self._鍖呭洿鐩?缃楂?self._瀹藉害,self._楂樺害)
+.\Core\Game\ggeui\列表类.lua:22:	self._閫変腑绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:23:	self._鐒︾偣绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:24:	self._鏄剧ず鏁?	= 0
+.\Core\Game\ggeui\列表类.lua:26:function GUI鍒楄〃绫?鍙栭€変腑绮剧伒()
+.\Core\Game\ggeui\列表类.lua:27:	return self._閫変腑绮剧伒
+.\Core\Game\ggeui\列表类.lua:29:function GUI鍒楄〃绫?鍙栫劍鐐圭簿鐏?)
+.\Core\Game\ggeui\列表类.lua:30:	return self._鐒︾偣绮剧伒
+.\Core\Game\ggeui\列表类.lua:32:function GUI鍒楄〃绫?缃€変腑绮剧伒(v)
+.\Core\Game\ggeui\列表类.lua:33:	self._閫変腑绮剧伒 = v
+.\Core\Game\ggeui\列表类.lua:35:function GUI鍒楄〃绫?缃劍鐐圭簿鐏?v)
+.\Core\Game\ggeui\列表类.lua:36:	self._鐒︾偣绮剧伒 = v
+.\Core\Game\ggeui\列表类.lua:38:function GUI鍒楄〃绫?缃璺?v)
+.\Core\Game\ggeui\列表类.lua:39:	self._琛岃窛 = v
+.\Core\Game\ggeui\列表类.lua:40:	self._琛岄珮搴?	= self._鏂囧瓧楂樺害 + self._琛岃窛 -- 涓€琛屽崰鐢ㄩ珮搴?
+.\Core\Game\ggeui\列表类.lua:41:	self._鍙樉绀烘暟 	= math.floor(self._楂樺害 /self._琛岄珮搴?) -- 鏈€澶氬彲鏄剧ず鏁伴噺
+.\Core\Game\ggeui\列表类.lua:43:function GUI鍒楄〃绫?缃鑹?i,棰滆壊)
+.\Core\Game\ggeui\列表类.lua:44:	self._鍐呭[i].棰滆壊 = 棰滆壊
+.\Core\Game\ggeui\列表类.lua:46:function GUI鍒楄〃绫?缃枃瀛?v)
+.\Core\Game\ggeui\列表类.lua:47:	self._鏂囧瓧 		= v
+.\Core\Game\ggeui\列表类.lua:48:	self._鏂囧瓧楂樺害 	= self._鏂囧瓧:鍙栭珮搴?)
+.\Core\Game\ggeui\列表类.lua:49:	self._琛岄珮搴?	= self._鏂囧瓧楂樺害 + self._琛岃窛
+.\Core\Game\ggeui\列表类.lua:51:function GUI鍒楄〃绫?缃亸绉?i,x,y)--榧犳爣鎸変笅鏁堟灉
+.\Core\Game\ggeui\列表类.lua:52:	if self._鍐呭[i] then
+.\Core\Game\ggeui\列表类.lua:53:		self._鍐呭[i].x = x or 0
+.\Core\Game\ggeui\列表类.lua:54:		self._鍐呭[i].y = y or 0
+.\Core\Game\ggeui\列表类.lua:57:function GUI鍒楄〃绫?娣诲姞(鍐呭,棰滆壊,闄勫姞)
+.\Core\Game\ggeui\列表类.lua:59:	t.棰滆壊 	= 棰滆壊 or 0xFFFFFFFF
+.\Core\Game\ggeui\列表类.lua:60:	t.鍐呭 	= 鍐呭 or ''
+.\Core\Game\ggeui\列表类.lua:61:	t.闄勫姞 	= 闄勫姞
+.\Core\Game\ggeui\列表类.lua:64:	table.insert(self._鍐呭,t)
+.\Core\Game\ggeui\列表类.lua:65:	self._鏄剧ず鏁?= #self._鍐呭
+.\Core\Game\ggeui\列表类.lua:66:	if self._鏄剧ず鏁?> self._鍙樉绀烘暟 then self._鏄剧ず鏁?= self._鍙樉绀烘暟 end
+.\Core\Game\ggeui\列表类.lua:67:	return #self._鍐呭
+.\Core\Game\ggeui\列表类.lua:69:function GUI鍒楄〃绫?鍒犻櫎(i)
+.\Core\Game\ggeui\列表类.lua:70:	if self._鏄剧ず鏁?> 0 then
+.\Core\Game\ggeui\列表类.lua:71:		table.remove(self._鍐呭,i)
+.\Core\Game\ggeui\列表类.lua:72:		self._鏄剧ず鏁?= #self._鍐呭
+.\Core\Game\ggeui\列表类.lua:73:		if self._鏄剧ず鏁?> self._鍙樉绀烘暟 then self._鏄剧ず鏁?= self._鍙樉绀烘暟 end
+.\Core\Game\ggeui\列表类.lua:76:function GUI鍒楄〃绫?鍙栧唴瀹?i)
+.\Core\Game\ggeui\列表类.lua:77:	return self._鍐呭[i] and self._鍐呭[i].鍐呭
+.\Core\Game\ggeui\列表类.lua:79:function GUI鍒楄〃绫?鍙栭檮鍔?i)
+.\Core\Game\ggeui\列表类.lua:80:	return self._鍐呭[i] and self._鍐呭[i].闄勫姞
+.\Core\Game\ggeui\列表类.lua:82:function GUI鍒楄〃绫?鍙栬鏁?)
+.\Core\Game\ggeui\列表类.lua:83:	return #self._鍐呭
+.\Core\Game\ggeui\列表类.lua:85:function GUI鍒楄〃绫?娓呯┖()
+.\Core\Game\ggeui\列表类.lua:86:	self._鍐呭 		= {}
+.\Core\Game\ggeui\列表类.lua:87:	self._鏄剧ず鏁?	= 0
+.\Core\Game\ggeui\列表类.lua:88:	self._閫変腑琛?	= 0
+.\Core\Game\ggeui\列表类.lua:89:	self._鐒︾偣琛?	= 0
+.\Core\Game\ggeui\列表类.lua:90:	self._閫変腑绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:91:	self._鐒︾偣绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:93:function GUI鍒楄〃绫?_鏄剧ず()
+.\Core\Game\ggeui\列表类.lua:94:	if self._璋冭瘯 then self._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\列表类.lua:95:	if self._閫変腑绮剧伒鍙 then self._閫変腑绮剧伒:鏄剧ず(self._x,self._y) end
+.\Core\Game\ggeui\列表类.lua:96:	if self._鐒︾偣绮剧伒鍙 then self._鐒︾偣绮剧伒:鏄剧ず(self._x,self._y) end
+.\Core\Game\ggeui\列表类.lua:98:	for i=self._璧峰鏄剧ず,self._璧峰鏄剧ず+self._鏄剧ず鏁?1 do
+.\Core\Game\ggeui\列表类.lua:100:		local x,y = self._x+self._鍐呭[i].x,self._y+self._鍐呭[i].y +(i-self._璧峰鏄剧ず)*self._琛岄珮搴?
+.\Core\Game\ggeui\列表类.lua:101:		self._鏂囧瓧:缃鑹?self._鍐呭[i].棰滆壊):鏄剧ず(x,y,self._鍐呭[i].鍐呭)
+.\Core\Game\ggeui\列表类.lua:102:		if self.瀛愭樉绀?then self:瀛愭樉绀?i,x,y) end
+.\Core\Game\ggeui\列表类.lua:105:function GUI鍒楄〃绫?婊氬姩鐧惧垎姣?v)
+.\Core\Game\ggeui\列表类.lua:106:	self._璧峰鏄剧ず = math.floor(v/100*#self._鍐呭)
+.\Core\Game\ggeui\列表类.lua:107:	self:_鏇存柊浣嶇疆()
+.\Core\Game\ggeui\列表类.lua:109:function GUI鍒楄〃绫?_鍙栧悓姝ヤ俊鎭?)--澶氬垪琛?
+.\Core\Game\ggeui\列表类.lua:110:	local x,y = self._鐒︾偣绮剧伒:鍙栦腑蹇?)
+.\Core\Game\ggeui\列表类.lua:111:	local x1,y1 = self._閫変腑绮剧伒:鍙栦腑蹇?)
+.\Core\Game\ggeui\列表类.lua:112:	return self._鐒︾偣绮剧伒鍙,y,self._閫変腑绮剧伒鍙,y1,self._璧峰鏄剧ず,self._閫変腑琛?
+.\Core\Game\ggeui\列表类.lua:114:function GUI鍒楄〃绫?_缃悓姝ヤ俊鎭?鐒︾偣鍙,鐒︾偣鍋忕Щ,閫変腑鍙,閫変腑鍋忕Щ,璧峰鏄剧ず,閫変腑琛?--澶氬垪琛?
+.\Core\Game\ggeui\列表类.lua:115:	self._鐒︾偣绮剧伒鍙 = 鐒︾偣鍙
+.\Core\Game\ggeui\列表类.lua:116:	self._鐒︾偣绮剧伒:缃腑蹇?nil,鐒︾偣鍋忕Щ)
+.\Core\Game\ggeui\列表类.lua:117:	self._閫変腑绮剧伒鍙 = 閫変腑鍙
+.\Core\Game\ggeui\列表类.lua:118:	self._閫変腑绮剧伒:缃腑蹇?nil,閫変腑鍋忕Щ)
+.\Core\Game\ggeui\列表类.lua:119:	self._璧峰鏄剧ず = 璧峰鏄剧ず
+.\Core\Game\ggeui\列表类.lua:120:	self._閫変腑琛?= 閫変腑琛?
+.\Core\Game\ggeui\列表类.lua:122:function GUI鍒楄〃绫?鍙栭€変腑琛?)
+.\Core\Game\ggeui\列表类.lua:123:	return self._閫変腑琛?
+.\Core\Game\ggeui\列表类.lua:125:function GUI鍒楄〃绫?鍙栫劍鐐硅()
+.\Core\Game\ggeui\列表类.lua:126:	return self._鐒︾偣琛?
+.\Core\Game\ggeui\列表类.lua:128:function GUI鍒楄〃绫?缃€変腑琛?i)
+.\Core\Game\ggeui\列表类.lua:129:	if self._鍐呭[i] then
+.\Core\Game\ggeui\列表类.lua:130:		self._閫変腑琛?= i
+.\Core\Game\ggeui\列表类.lua:131:		self._閫変腑绮剧伒鍙 = true
+.\Core\Game\ggeui\列表类.lua:132:		self._閫変腑绮剧伒:缃腑蹇?nil,-(i-1)*self._琛岄珮搴?
+.\Core\Game\ggeui\列表类.lua:135:function GUI鍒楄〃绫?_鍙栧綋鍓嶉」(x,y)
+.\Core\Game\ggeui\列表类.lua:136:	--local x,y = 寮曟搸.鍙栭紶鏍囧潗鏍?)
+.\Core\Game\ggeui\列表类.lua:137:	if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\列表类.lua:138:	    local i = math.ceil((y-self._y)/self._琛岄珮搴?
+.\Core\Game\ggeui\列表类.lua:139:	    if self._鍐呭[i] and i <= self._鏄剧ず鏁?then
+.\Core\Game\ggeui\列表类.lua:144:function GUI鍒楄〃绫?_鏇存柊浣嶇疆()
+.\Core\Game\ggeui\列表类.lua:145:	if self._璧峰鏄剧ず <1 then
+.\Core\Game\ggeui\列表类.lua:146:	    self._璧峰鏄剧ず = 1
+.\Core\Game\ggeui\列表类.lua:147:	elseif self._璧峰鏄剧ず >#self._鍐呭-self._鍙樉绀烘暟 then
+.\Core\Game\ggeui\列表类.lua:148:		self._璧峰鏄剧ず = #self._鍐呭-self._鍙樉绀烘暟 + 1
+.\Core\Game\ggeui\列表类.lua:150:	if self._閫変腑琛?>= self._璧峰鏄剧ず and self._閫変腑琛?< self._璧峰鏄剧ず+self._鍙樉绀烘暟 then
+.\Core\Game\ggeui\列表类.lua:151:	    self._閫変腑绮剧伒鍙 = true
+.\Core\Game\ggeui\列表类.lua:152:	    self._閫変腑绮剧伒:缃腑蹇?nil,-(self._閫変腑琛?self._璧峰鏄剧ず)*self._琛岄珮搴?
+.\Core\Game\ggeui\列表类.lua:154:	    self._閫変腑绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:158:function GUI鍒楄〃绫?_娑堟伅浜嬩欢(娑堟伅绫诲瀷,x,y,婊氬姩鍊?
+.\Core\Game\ggeui\列表类.lua:159:	if 娑堟伅绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\列表类.lua:161:		self._鍖呭洿鐩?缃潗鏍?x,y)
+.\Core\Game\ggeui\列表类.lua:162:	elseif 娑堟伅绫诲瀷 ==  '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\列表类.lua:163:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\列表类.lua:164:			local i = self:_鍙栧綋鍓嶉」(x,y)
+.\Core\Game\ggeui\列表类.lua:166:				self._鐒︾偣琛?= i+self._璧峰鏄剧ず-1
+.\Core\Game\ggeui\列表类.lua:167:			    self._鐒︾偣绮剧伒鍙 = true
+.\Core\Game\ggeui\列表类.lua:168:			    self._鐒︾偣绮剧伒:缃腑蹇?nil,-(i-1)*self._琛岄珮搴?
+.\Core\Game\ggeui\列表类.lua:169:			    self:鍙戦€佹秷鎭?"纰版挒浜嬩欢",self._鐒︾偣琛?
+.\Core\Game\ggeui\列表类.lua:172:		elseif self._鐒︾偣绮剧伒鍙 then
+.\Core\Game\ggeui\列表类.lua:173:			self._鐒︾偣绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:174:			self:鍙戦€佹秷鎭?'鍙栨秷纰版挒')
+.\Core\Game\ggeui\列表类.lua:176:	elseif 娑堟伅绫诲瀷 ==  '宸﹂敭鎸変笅' then
+.\Core\Game\ggeui\列表类.lua:177:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\列表类.lua:178:		    local i = self:_鍙栧綋鍓嶉」(x,y)
+.\Core\Game\ggeui\列表类.lua:179:		    self._閫変腑绮剧伒鍙 = false
+.\Core\Game\ggeui\列表类.lua:181:		    	self._閫変腑琛?= i+self._璧峰鏄剧ず-1
+.\Core\Game\ggeui\列表类.lua:182:		    	self._閫変腑绮剧伒鍙 = true
+.\Core\Game\ggeui\列表类.lua:183:		    	self._閫変腑绮剧伒:缃腑蹇?nil,-(i-1)*self._琛岄珮搴?
+.\Core\Game\ggeui\列表类.lua:184:		    	self:鍙戦€佹秷鎭?娑堟伅绫诲瀷,self._閫変腑琛?
+.\Core\Game\ggeui\列表类.lua:188:	elseif 娑堟伅绫诲瀷 ==  '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\列表类.lua:189:		--self:鍙戦€佹秷鎭?娑堟伅绫诲瀷,x,y)
+.\Core\Game\ggeui\列表类.lua:190:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\列表类.lua:191:			local i = self:_鍙栧綋鍓嶉」(x,y)
+.\Core\Game\ggeui\列表类.lua:193:			    self:鍙戦€佹秷鎭?娑堟伅绫诲瀷,self._閫変腑琛?
+.\Core\Game\ggeui\列表类.lua:197:	elseif 娑堟伅绫诲瀷 == '榧犳爣婊氬姩'and self:妫€鏌ョ偣(x,y) and #self._鍐呭 > self._鍙樉绀烘暟 then
+.\Core\Game\ggeui\列表类.lua:198:		self._璧峰鏄剧ず = self._璧峰鏄剧ず - 婊氬姩鍊?
+.\Core\Game\ggeui\列表类.lua:199:		self:_鏇存柊浣嶇疆()
+.\Core\Game\ggeui\列表类.lua:201:	elseif 娑堟伅绫诲瀷 ==  '鍙抽敭鎸変笅' or 娑堟伅绫诲瀷 ==  '鍙抽敭寮硅捣' then
+.\Core\Game\ggeui\列表类.lua:202:		return self:妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\列表类.lua:204:		return self:鍙戦€佹秷鎭?娑堟伅绫诲瀷,x,y)
+.\Core\Game\ggeui\列表类.lua:208:return GUI鍒楄〃绫
+.\Core\Game\ggeui\加载类.lua:1:-- @浣滆€? baidwwy
+.\Core\Game\ggeui\加载类.lua:2:-- @閭:  313738139@qq.com
+.\Core\Game\ggeui\加载类.lua:3:-- @鍒涘缓鏃堕棿:   2015-04-24 12:51:44
+.\Core\Game\ggeui\加载类.lua:4:-- @鏈€鍚庝慨鏀规潵鑷? baidwwy
+.\Core\Game\ggeui\加载类.lua:6:local GUI鎺т欢绫?	= require("ggeui/control_class")
+.\Core\Game\ggeui\加载类.lua:7:local 寮曟搸 	 = require("engine")
+.\Core\Game\ggeui\加载类.lua:10:local 娉ㄥ唽杈撳叆浜嬩欢 = {}
+.\Core\Game\ggeui\加载类.lua:11:-- local 榧犳爣浜嬩欢 = {}
+.\Core\Game\ggeui\加载类.lua:12:-- local function 榧犳爣浜嬩欢(msg)
+.\Core\Game\ggeui\加载类.lua:13:-- 	for i,v in ipairs(娉ㄥ唽榧犳爣浜嬩欢) do
+.\Core\Game\ggeui\加载类.lua:14:-- 		v:娑堟伅浜嬩欢(msg)
+.\Core\Game\ggeui\加载类.lua:17:local function 杈撳叆浜嬩欢(msg,char,wparam)
+.\Core\Game\ggeui\加载类.lua:18:	for i,v in ipairs(娉ㄥ唽杈撳叆浜嬩欢) do
+.\Core\Game\ggeui\加载类.lua:19:		v:娑堟伅浜嬩欢(msg,char,wparam)
+.\Core\Game\ggeui\加载类.lua:22:local 娑堟伅甯搁噺 = {
+.\Core\Game\ggeui\加载类.lua:23:	[512] = '榧犳爣绉诲姩',
+.\Core\Game\ggeui\加载类.lua:24:	[513] = '宸﹂敭鎸変笅',
+.\Core\Game\ggeui\加载类.lua:25:	[514] = '宸﹂敭寮硅捣',
+.\Core\Game\ggeui\加载类.lua:26:	[515] = '宸﹂敭鍙屽嚮',
+.\Core\Game\ggeui\加载类.lua:27:	[516] = '鍙抽敭鎸変笅',
+.\Core\Game\ggeui\加载类.lua:28:	[517] = '鍙抽敭寮硅捣',
+.\Core\Game\ggeui\加载类.lua:29:	[518] = '鍙抽敭鍙屽嚮',
+.\Core\Game\ggeui\加载类.lua:30:	[519] = '涓敭鎸変笅',
+.\Core\Game\ggeui\加载类.lua:31:	[520] = '涓敭寮硅捣',
+.\Core\Game\ggeui\加载类.lua:32:	[521] = '涓敭鍙屽嚮',
+.\Core\Game\ggeui\加载类.lua:33:	[522] = '榧犳爣婊氬姩',
+.\Core\Game\ggeui\加载类.lua:34:	[646] = '杈撳叆涓枃',
+.\Core\Game\ggeui\加载类.lua:35:	[258] = '杈撳叆瀛楃',
+.\Core\Game\ggeui\加载类.lua:36:	[256] = '鎸夐敭鎸変笅',
+.\Core\Game\ggeui\加载类.lua:37:	[257] = '鎸夐敭寮硅捣',
+.\Core\Game\ggeui\加载类.lua:38:	[265] = '鎸夐敭鎸変綇'
+.\Core\Game\ggeui\加载类.lua:41:寮曟搸.缃緭鍏ュ嚱鏁?杈撳叆浜嬩欢)
+.\Core\Game\ggeui\加载类.lua:42:--寮曟搸.缃紶鏍囧嚱鏁?榧犳爣浜嬩欢)
+.\Core\Game\ggeui\加载类.lua:46:function GGEGUI:鍒濆鍖?)
+.\Core\Game\ggeui\加载类.lua:48:	self._瀛愭帶浠?		= {}
+.\Core\Game\ggeui\加载类.lua:49:	table.insert(娉ㄥ唽杈撳叆浜嬩欢, self)
+.\Core\Game\ggeui\加载类.lua:50:	--table.insert(娉ㄥ唽榧犳爣浜嬩欢, self)
+.\Core\Game\ggeui\加载类.lua:55:	self._榧犳爣 = {}
+.\Core\Game\ggeui\加载类.lua:56:	--self._榛樿榧犳爣
+.\Core\Game\ggeui\加载类.lua:57:	--self._褰撳墠榧犳爣
+.\Core\Game\ggeui\加载类.lua:58:	self._涓婃榧犳爣 = {}
+.\Core\Game\ggeui\加载类.lua:60:local 鎸夐敭甯搁噺 = {0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x2D,0x2E,0x70,0x71,0x72,0x73,0x74,0x75,0x76,0x77,0x78,0x79,0x7A,0x7B}
+.\Core\Game\ggeui\加载类.lua:61:function GGEGUI:鏇存柊(dt,x,y)
+.\Core\Game\ggeui\加载类.lua:65:		self:娑堟伅浜嬩欢(512,x,y)--榧犳爣绉诲姩
+.\Core\Game\ggeui\加载类.lua:67:	if self._wheel ~= 寮曟搸.鍙栭紶鏍囨粴杞?) then
+.\Core\Game\ggeui\加载类.lua:68:	    self._wheel = 寮曟搸.鍙栭紶鏍囨粴杞?)
+.\Core\Game\ggeui\加载类.lua:69:	    self:娑堟伅浜嬩欢(522,x,y,self._wheel)
+.\Core\Game\ggeui\加载类.lua:72:		if 寮曟搸.榧犳爣鎸変笅(i) then
+.\Core\Game\ggeui\加载类.lua:73:			self:娑堟伅浜嬩欢(513+i*3,x,y)
+.\Core\Game\ggeui\加载类.lua:75:		if 寮曟搸.榧犳爣寮硅捣(i) then
+.\Core\Game\ggeui\加载类.lua:76:			self:娑堟伅浜嬩欢(514+i*3,x,y)
+.\Core\Game\ggeui\加载类.lua:79:	for i,v in ipairs(鎸夐敭甯搁噺) do
+.\Core\Game\ggeui\加载类.lua:80:		if 寮曟搸.鎸夐敭鎸変笅(v) then
+.\Core\Game\ggeui\加载类.lua:81:			self:娑堟伅浜嬩欢(256,v)
+.\Core\Game\ggeui\加载类.lua:83:		if 寮曟搸.鎸夐敭寮硅捣(v) then
+.\Core\Game\ggeui\加载类.lua:84:			self:娑堟伅浜嬩欢(257,v)
+.\Core\Game\ggeui\加载类.lua:86:		if 寮曟搸.鎸夐敭鎸変綇(v) then
+.\Core\Game\ggeui\加载类.lua:87:		    self:娑堟伅浜嬩欢(265,v)
+.\Core\Game\ggeui\加载类.lua:90:	for i,v in ipairs(self._瀛愭帶浠? do
+.\Core\Game\ggeui\加载类.lua:91:		if v:鏄惁鍔犺浇() and v:鏄惁鍙() then
+.\Core\Game\ggeui\加载类.lua:92:			if v.鏇存柊 then v:鏇存柊(dt,x,y)end
+.\Core\Game\ggeui\加载类.lua:93:			if v._鏇存柊 then v:_鏇存柊(dt,x,y)end
+.\Core\Game\ggeui\加载类.lua:97:function GGEGUI:鏄剧ず(x,y)
+.\Core\Game\ggeui\加载类.lua:98:	for i,v in ipairs(self._瀛愭帶浠? do
+.\Core\Game\ggeui\加载类.lua:99:		if v:鏄惁鍔犺浇() and v:鏄惁鍙() then
+.\Core\Game\ggeui\加载类.lua:100:			if v.鏄剧ず then v:鏄剧ず(x,y)end
+.\Core\Game\ggeui\加载类.lua:101:			if v._鏄剧ず then v:_鏄剧ず(x,y)end
+.\Core\Game\ggeui\加载类.lua:105:function GGEGUI:娑堟伅浜嬩欢(id,...)
+.\Core\Game\ggeui\加载类.lua:106:	--for i,v in ipairs(self._瀛愭帶浠? do
+.\Core\Game\ggeui\加载类.lua:107:	for i=#self._瀛愭帶浠?1,-1 do
+.\Core\Game\ggeui\加载类.lua:108:		local v = self._瀛愭帶浠禰i]
+.\Core\Game\ggeui\加载类.lua:109:		if v:鏄惁鍔犺浇() and v:鏄惁鍙() and not v:鏄惁绂佹() then
+.\Core\Game\ggeui\加载类.lua:110:			if v:_娑堟伅浜嬩欢(娑堟伅甯搁噺[id],...) then
+.\Core\Game\ggeui\加载类.lua:116:function GGEGUI:鍒涘缓鎺т欢(鍚嶇О)
+.\Core\Game\ggeui\加载类.lua:117:	if self._瀛愭帶浠禰鍚嶇О] then error('鎺т欢宸插瓨鍦?>'..鍚嶇О)end
+.\Core\Game\ggeui\加载类.lua:118:	local 瀵硅薄 			= GUI鎺т欢绫?鍒涘缓(鍚嶇О)
+.\Core\Game\ggeui\加载类.lua:119:	self._瀛愭帶浠禰鍚嶇О] 	= 瀵硅薄
+.\Core\Game\ggeui\加载类.lua:120:	table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\加载类.lua:122:	return 瀵硅薄
+.\Core\Game\ggeui\加载类.lua:124:function GGEGUI:鍙栨帶浠?鍚嶇О)
+.\Core\Game\ggeui\加载类.lua:125:	return self._瀛愭帶浠禰鍚嶇О]
+.\Core\Game\ggeui\加载类.lua:128:function GGEGUI:娣诲姞榧犳爣(鍚嶇О,鍔ㄧ敾)
+.\Core\Game\ggeui\加载类.lua:129:	self._榧犳爣[鍚嶇О] = 鍔ㄧ敾
+.\Core\Game\ggeui\加载类.lua:131:function GGEGUI:鍙栭紶鏍?鍚嶇О)
+.\Core\Game\ggeui\加载类.lua:132:	return self._榧犳爣[鍚嶇О]
+.\Core\Game\ggeui\加载类.lua:134:function GGEGUI:缃紶鏍?鍚嶇О,...)
+.\Core\Game\ggeui\加载类.lua:135:	if self._榧犳爣[鍚嶇О] then
+.\Core\Game\ggeui\加载类.lua:136:		table.insert(self._涓婃榧犳爣, self._褰撳墠榧犳爣)
+.\Core\Game\ggeui\加载类.lua:137:		self:娑堟伅浜嬩欢('鍒囨崲榧犳爣鍓?,self._褰撳墠榧犳爣.鍚嶇О,unpack(self._褰撳墠榧犳爣.鍙傛暟))
+.\Core\Game\ggeui\加载类.lua:138:		self._褰撳墠榧犳爣 = {鍚嶇О=鍚嶇О,鍙傛暟 = {...}}
+.\Core\Game\ggeui\加载类.lua:139:		self:娑堟伅浜嬩欢('鍒囨崲榧犳爣鍚?,self._褰撳墠榧犳爣.鍚嶇О,unpack(self._褰撳墠榧犳爣.鍙傛暟))
+.\Core\Game\ggeui\加载类.lua:142:function GGEGUI:缃粯璁ら紶鏍?鍚嶇О)
+.\Core\Game\ggeui\加载类.lua:143:	self._褰撳墠榧犳爣 = 鍚嶇О
+.\Core\Game\ggeui\加载类.lua:145:function GGEGUI:缃笂娆￠紶鏍?鍚嶇О)
+.\Core\Game\ggeui\加载类.lua:146:	if #self._涓婃榧犳爣 > 0 then
+.\Core\Game\ggeui\加载类.lua:147:		self:娑堟伅浜嬩欢('涓婃榧犳爣鍓?,self._褰撳墠榧犳爣.鍚嶇О,unpack(self._褰撳墠榧犳爣.鍙傛暟))
+.\Core\Game\ggeui\加载类.lua:148:	    self._褰撳墠榧犳爣 = self._涓婃榧犳爣[#self._涓婃榧犳爣]
+.\Core\Game\ggeui\加载类.lua:149:	    self:娑堟伅浜嬩欢('涓婃榧犳爣鍚?,self._褰撳墠榧犳爣.鍚嶇О,unpack(self._褰撳墠榧犳爣.鍙傛暟))
+.\Core\Game\ggeui\加载类.lua:150:	    table.remove(self._涓婃榧犳爣)
+.\Core\Game\ggeui\基类.lua:1:local GUI鍩虹被 = class()
+.\Core\Game\ggeui\基类.lua:3:function GUI鍩虹被:鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\基类.lua:5:	self._鏍囪 		= 鏍囪
+.\Core\Game\ggeui\基类.lua:6:	self._鍚嶇О 		= 鏍囪
+.\Core\Game\ggeui\基类.lua:9:	self._px 		= x or 0--鍋忕Щ
+.\Core\Game\ggeui\基类.lua:10:	self._py 		= y or 0--褰撴帶浠剁Щ鍔紝鍋忕Щ灏辨湁鐢?
+.\Core\Game\ggeui\基类.lua:11:	self._瀹藉害 		= 瀹藉害 or 0
+.\Core\Game\ggeui\基类.lua:12:	self._楂樺害 		= 楂樺害 or 0
+.\Core\Game\ggeui\基类.lua:13:	self._绫诲瀷 		= '鎺т欢'
+.\Core\Game\ggeui\基类.lua:14:	self._鐒︾偣 		= false
+.\Core\Game\ggeui\基类.lua:15:	self._榧犳爣鎸変笅 	= false
+.\Core\Game\ggeui\基类.lua:16:	self._鍙 		= true
+.\Core\Game\ggeui\基类.lua:17:	self._绂佹 		= false
+.\Core\Game\ggeui\基类.lua:18:	self._灞傛 		= 0
+.\Core\Game\ggeui\基类.lua:19:	self._鍔犺浇 		= false --鏄惁宸茬粡鍔犺浇
+.\Core\Game\ggeui\基类.lua:20:	self._璋冭瘯 		= false
+.\Core\Game\ggeui\基类.lua:21:	self._鍖呭洿鐩?	= require("gge_bounding_box")(self._x,self._y,self._瀹藉害,self._楂樺害)
+.\Core\Game\ggeui\基类.lua:23:function GUI鍩虹被:缃皟璇曟ā寮?v)
+.\Core\Game\ggeui\基类.lua:24:	self._璋冭瘯 =v
+.\Core\Game\ggeui\基类.lua:26:function GUI鍩虹被:缃潗鏍?x,y)
+.\Core\Game\ggeui\基类.lua:30:	if self._fx then--鏄惁鏈夌埗绐楀彛
+.\Core\Game\ggeui\基类.lua:35:	self:_娑堟伅浜嬩欢('绐楀彛绉诲姩',self._x,self._y)--鍛婅瘔瀛愭帶浠?
+.\Core\Game\ggeui\基类.lua:36:	self._鍖呭洿鐩?缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\基类.lua:38:function GUI鍩虹被:鍙栧潗鏍?)
+.\Core\Game\ggeui\基类.lua:41:function GUI鍩虹被:鍙栧潗鏍囪〃()
+.\Core\Game\ggeui\基类.lua:44:function GUI鍩虹被:缃楂?w,h)
+.\Core\Game\ggeui\基类.lua:45:	self._瀹藉害 		= w
+.\Core\Game\ggeui\基类.lua:46:	self._楂樺害 		= h
+.\Core\Game\ggeui\基类.lua:47:	self._鍖呭洿鐩?缃楂?w,h)
+.\Core\Game\ggeui\基类.lua:49:function GUI鍩虹被:鍙栧悕绉?)
+.\Core\Game\ggeui\基类.lua:50:	return self._鏍囪
+.\Core\Game\ggeui\基类.lua:52:function GUI鍩虹被:鍙栫被鍨?)
+.\Core\Game\ggeui\基类.lua:53:	return self._绫诲瀷
+.\Core\Game\ggeui\基类.lua:55:function GUI鍩虹被:缃被鍨?v)
+.\Core\Game\ggeui\基类.lua:56:	self._绫诲瀷 = v
+.\Core\Game\ggeui\基类.lua:58:function GUI鍩虹被:鍙栫埗鎺т欢()
+.\Core\Game\ggeui\基类.lua:59:	return self._鐖舵帶浠?
+.\Core\Game\ggeui\基类.lua:61:function GUI鍩虹被:鍙栫鎺т欢()
+.\Core\Game\ggeui\基类.lua:62:	if self:鍙栫埗鎺т欢() then
+.\Core\Game\ggeui\基类.lua:63:		local 绁栨帶浠?	= self:鍙栫埗鎺т欢()
+.\Core\Game\ggeui\基类.lua:64:		local 褰撳墠 		= self:鍙栫埗鎺т欢()
+.\Core\Game\ggeui\基类.lua:65:	    while 褰撳墠 do
+.\Core\Game\ggeui\基类.lua:66:	    	褰撳墠 = 褰撳墠:鍙栫埗鎺т欢()
+.\Core\Game\ggeui\基类.lua:67:	    	if 褰撳墠 then
+.\Core\Game\ggeui\基类.lua:68:	    	    绁栨帶浠?= 褰撳墠
+.\Core\Game\ggeui\基类.lua:71:	    return 绁栨帶浠?
+.\Core\Game\ggeui\基类.lua:75:function GUI鍩虹被:鏄惁绐楀彛()
+.\Core\Game\ggeui\基类.lua:76:	if self._绫诲瀷 == '绐楀彛' then
+.\Core\Game\ggeui\基类.lua:80:	local 褰撳墠 		= self:鍙栫埗鎺т欢()
+.\Core\Game\ggeui\基类.lua:81:    while 褰撳墠 do
+.\Core\Game\ggeui\基类.lua:82:    	if 褰撳墠._绫诲瀷 == '绐楀彛' then
+.\Core\Game\ggeui\基类.lua:83:    	    return 褰撳墠
+.\Core\Game\ggeui\基类.lua:85:    	褰撳墠 = 褰撳墠:鍙栫埗鎺т欢()
+.\Core\Game\ggeui\基类.lua:89:function GUI鍩虹被:缃寘鍥寸洅(v)
+.\Core\Game\ggeui\基类.lua:90:	self._鍖呭洿鐩?	= v
+.\Core\Game\ggeui\基类.lua:92:function GUI鍩虹被:鍙栧寘鍥寸洅()
+.\Core\Game\ggeui\基类.lua:93:	return self._鍖呭洿鐩?
+.\Core\Game\ggeui\基类.lua:95:function GUI鍩虹被:妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\基类.lua:96:	return self._鍖呭洿鐩?妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\基类.lua:98:function GUI鍩虹被:鍙栧眰娆?)
+.\Core\Game\ggeui\基类.lua:99:	return self._灞傛
+.\Core\Game\ggeui\基类.lua:101:function GUI鍩虹被:缃眰娆?v)
+.\Core\Game\ggeui\基类.lua:102:	self._灞傛 	= v
+.\Core\Game\ggeui\基类.lua:104:function GUI鍩虹被:_鍒濆鍖?)
+.\Core\Game\ggeui\基类.lua:105:	if not self._鍔犺浇 then
+.\Core\Game\ggeui\基类.lua:106:		self._鍔犺浇 	= true
+.\Core\Game\ggeui\基类.lua:107:		if self.鍒濆鍖?then self:鍒濆鍖?)end
+.\Core\Game\ggeui\基类.lua:110:function GUI鍩虹被:缃彲瑙?v,sub)
+.\Core\Game\ggeui\基类.lua:112:		self:_鍒濆鍖?sub)
+.\Core\Game\ggeui\基类.lua:114:	if self._鍙 ~= v then
+.\Core\Game\ggeui\基类.lua:115:		self._鍙 = v
+.\Core\Game\ggeui\基类.lua:116:		self:_娑堟伅浜嬩欢('鍙浜嬩欢',self._鍙,self)
+.\Core\Game\ggeui\基类.lua:120:function GUI鍩虹被:缃姝?v)
+.\Core\Game\ggeui\基类.lua:121:	-- self._鐒︾偣 		= false
+.\Core\Game\ggeui\基类.lua:122:	-- self._榧犳爣鎸変笅 	= false
+.\Core\Game\ggeui\基类.lua:123:	self._绂佹 		= v
+.\Core\Game\ggeui\基类.lua:124:	self:_娑堟伅浜嬩欢('绂佹浜嬩欢',v)
+.\Core\Game\ggeui\基类.lua:127:function GUI鍩虹被:鏄惁绂佹()
+.\Core\Game\ggeui\基类.lua:128:	return self._绂佹
+.\Core\Game\ggeui\基类.lua:130:function GUI鍩虹被:鏄惁鍙()
+.\Core\Game\ggeui\基类.lua:131:	return self._鍙
+.\Core\Game\ggeui\基类.lua:133:function GUI鍩虹被:鏄惁鍔犺浇()
+.\Core\Game\ggeui\基类.lua:134:	return self._鍔犺浇
+.\Core\Game\ggeui\基类.lua:136:function GUI鍩虹被:鍙戦€佹秷鎭?...)
+.\Core\Game\ggeui\基类.lua:137:	if self._鍒濆鍖?then
+.\Core\Game\ggeui\基类.lua:138:		if self.娑堟伅浜嬩欢 then
+.\Core\Game\ggeui\基类.lua:139:		    return self:娑堟伅浜嬩欢(...)
+.\Core\Game\ggeui\基类.lua:145:return GUI鍩虹被
+.\Core\Game\ggeui\多列表类.lua:2:local 寮曟搸 	 		= require("engine")
+.\Core\Game\ggeui\多列表类.lua:3:local GUI鍒楄〃绫?	= require("ggeui/list_class")
+.\Core\Game\ggeui\多列表类.lua:4:local GUI澶氬垪琛ㄧ被 	= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\多列表类.lua:6:function GUI澶氬垪琛ㄧ被:鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\多列表类.lua:9:	self._瀹藉害 		= 瀹藉害 or 200
+.\Core\Game\ggeui\多列表类.lua:10:	self._楂樺害 		= 楂樺害 or 200
+.\Core\Game\ggeui\多列表类.lua:11:	self._鍒楀 		= 0
+.\Core\Game\ggeui\多列表类.lua:12:	self._鍒楅」 		= {}
+.\Core\Game\ggeui\多列表类.lua:13:	self._鍒楁暟 		= 0
+.\Core\Game\ggeui\多列表类.lua:15:function GUI澶氬垪琛ㄧ被:缃€変腑绮剧伒(vv,i)
+.\Core\Game\ggeui\多列表类.lua:16:	if i and self._鍒楅」[i] then
+.\Core\Game\ggeui\多列表类.lua:17:	    self._鍒楅」[i]:缃€変腑绮剧伒(vv)
+.\Core\Game\ggeui\多列表类.lua:20:		for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:21:			v:缃€変腑绮剧伒(vv)
+.\Core\Game\ggeui\多列表类.lua:26:function GUI澶氬垪琛ㄧ被:缃劍鐐圭簿鐏?...)
+.\Core\Game\ggeui\多列表类.lua:27:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:28:		v:缃劍鐐圭簿鐏?...)
+.\Core\Game\ggeui\多列表类.lua:31:function GUI澶氬垪琛ㄧ被:缃亸绉?...)
+.\Core\Game\ggeui\多列表类.lua:32:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:33:		v:缃亸绉?...)
+.\Core\Game\ggeui\多列表类.lua:36:function GUI澶氬垪琛ㄧ被:_瀛愭秷鎭?...)
+.\Core\Game\ggeui\多列表类.lua:37:	if self._鐖跺垪琛?娑堟伅浜嬩欢 then return self._鐖跺垪琛?娑堟伅浜嬩欢(...) end
+.\Core\Game\ggeui\多列表类.lua:39:function GUI澶氬垪琛ㄧ被:娣诲姞鍒?瀹藉害,鍚嶇О,瀛愭樉绀?
+.\Core\Game\ggeui\多列表类.lua:40:	local 鍒楄〃 = GUI鍒楄〃绫?鍒涘缓(鍚嶇О,self._鍒楀+self._px,self._py,瀹藉害,self._楂樺害)
+.\Core\Game\ggeui\多列表类.lua:41:	鍒楄〃._鐖跺垪琛?	= self
+.\Core\Game\ggeui\多列表类.lua:42:	鍒楄〃.鍙戦€佹秷鎭?	= self._瀛愭秷鎭?
+.\Core\Game\ggeui\多列表类.lua:43:	鍒楄〃.瀛愭樉绀?	= 瀛愭樉绀?and self._瀛愭樉绀?or nil
+.\Core\Game\ggeui\多列表类.lua:45:	table.insert(self._鍒楅」,鍒楄〃)
+.\Core\Game\ggeui\多列表类.lua:46:	self._鍒楀 	= self._鍒楀 + 瀹藉害
+.\Core\Game\ggeui\多列表类.lua:47:	self._鍒楁暟 	= #self._鍒楅」
+.\Core\Game\ggeui\多列表类.lua:49:function GUI澶氬垪琛ㄧ被:娣诲姞琛?...)
+.\Core\Game\ggeui\多列表类.lua:51:		if self._鍒楅」[i] then
+.\Core\Game\ggeui\多列表类.lua:52:		    self._鍒楅」[i]:娣诲姞(v)
+.\Core\Game\ggeui\多列表类.lua:56:function GUI澶氬垪琛ㄧ被:鍒犻櫎琛?id)
+.\Core\Game\ggeui\多列表类.lua:57:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:58:		v:鍒犻櫎(id)
+.\Core\Game\ggeui\多列表类.lua:61:function GUI澶氬垪琛ㄧ被:鍙栬鏁?)
+.\Core\Game\ggeui\多列表类.lua:62:	return self._鍒楅」[1]:鍙栬鏁?)
+.\Core\Game\ggeui\多列表类.lua:64:function GUI澶氬垪琛ㄧ被:鍙栧唴瀹?h,l)
+.\Core\Game\ggeui\多列表类.lua:65:	return self._鍒楅」[l]:鍙栧唴瀹?h)
+.\Core\Game\ggeui\多列表类.lua:67:function GUI澶氬垪琛ㄧ被:鍙栭€変腑琛?)
+.\Core\Game\ggeui\多列表类.lua:68:	return self._鍒楅」[1]:鍙栭€変腑琛?)
+.\Core\Game\ggeui\多列表类.lua:70:function GUI澶氬垪琛ㄧ被:缃璺?...)
+.\Core\Game\ggeui\多列表类.lua:71:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:72:		v:缃璺?...)
+.\Core\Game\ggeui\多列表类.lua:75:function GUI澶氬垪琛ㄧ被:缃鑹?...)
+.\Core\Game\ggeui\多列表类.lua:76:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:77:		v:缃鑹?...)
+.\Core\Game\ggeui\多列表类.lua:80:function GUI澶氬垪琛ㄧ被:缃亸绉?...)
+.\Core\Game\ggeui\多列表类.lua:81:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:82:		v:缃亸绉?...)
+.\Core\Game\ggeui\多列表类.lua:85:function GUI澶氬垪琛ㄧ被:娓呯┖()
+.\Core\Game\ggeui\多列表类.lua:86:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:87:		v:娓呯┖()
+.\Core\Game\ggeui\多列表类.lua:90:function GUI澶氬垪琛ㄧ被:_瀛愭樉绀?...)
+.\Core\Game\ggeui\多列表类.lua:91:	if self._鐖跺垪琛?瀛愭樉绀?then self._鐖跺垪琛?瀛愭樉绀?...) end
+.\Core\Game\ggeui\多列表类.lua:93:function GUI澶氬垪琛ㄧ被:_鏄剧ず()
+.\Core\Game\ggeui\多列表类.lua:94:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:95:		if self._璋冭瘯 then v._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\多列表类.lua:96:		v:_鏄剧ず()
+.\Core\Game\ggeui\多列表类.lua:99:function GUI澶氬垪琛ㄧ被:_娑堟伅浜嬩欢(...)
+.\Core\Game\ggeui\多列表类.lua:100:	for i,v in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:101:		local r = v:_娑堟伅浜嬩欢(...)
+.\Core\Game\ggeui\多列表类.lua:102:		if v:妫€鏌ョ偣(寮曟搸.鍙栭紶鏍囧潗鏍?)) then
+.\Core\Game\ggeui\多列表类.lua:103:		    for ii,vv in ipairs(self._鍒楅」) do
+.\Core\Game\ggeui\多列表类.lua:104:		    	vv:_缃悓姝ヤ俊鎭?v:_鍙栧悓姝ヤ俊鎭?))
+.\Core\Game\ggeui\多列表类.lua:113:return GUI澶氬垪琛ㄧ被
+.\Core\Game\ggeui\多输入类.lua:1:-- @浣滆€? baidwwy
+.\Core\Game\ggeui\多输入类.lua:2:-- @閭:  313738139@qq.com
+.\Core\Game\ggeui\多输入类.lua:3:-- @鍒涘缓鏃堕棿:   2016-10-27 23:34:22
+.\Core\Game\ggeui\多输入类.lua:4:-- @鏈€鍚庝慨鏀规潵鑷? baidwwy
+.\Core\Game\ggeui\多输入类.lua:6:local F鍑芥暟  			= require("ffi_function")
+.\Core\Game\ggeui\多输入类.lua:7:local GUI杈撳叆绫?		= require("gge_ui/input_class")
+.\Core\Game\ggeui\多输入类.lua:8:local GUI澶氳緭鍏ョ被 		= class(require("gge_ui/base_class"))
+.\Core\Game\ggeui\多输入类.lua:9:GUI澶氳緭鍏ョ被._杈撳叆鍒楄〃 	= GUI杈撳叆绫?鍒楄〃
+.\Core\Game\ggeui\多输入类.lua:28:function GUI澶氳緭鍏ョ被:鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\多输入类.lua:31:	self._瀹藉害 		= 瀹藉害 or 200
+.\Core\Game\ggeui\多输入类.lua:32:	self._楂樺害 		= 楂樺害 or 200
+.\Core\Game\ggeui\多输入类.lua:33:	self._绫诲瀷 		= '澶氳緭鍏?
+.\Core\Game\ggeui\多输入类.lua:34:	self._鏂囧瓧 		= require("gge_text_class")()
+.\Core\Game\ggeui\多输入类.lua:35:	self._鏂囧瓧:缃瀹?self._瀹藉害)
+.\Core\Game\ggeui\多输入类.lua:36:	self._琛岃窛 		= 2
+.\Core\Game\ggeui\多输入类.lua:37:	self._琛岄珮 		= 16
+.\Core\Game\ggeui\多输入类.lua:38:	self._琛屾暟 		= math.floor(self._楂樺害/16)
+.\Core\Game\ggeui\多输入类.lua:39:	self._琛屽瓧鏁?	= math.floor(self._瀹藉害/7)
+.\Core\Game\ggeui\多输入类.lua:40:	self._闄愬埗瀛楁暟 	= self._琛屽瓧鏁?self._琛屾暟
+.\Core\Game\ggeui\多输入类.lua:41:	self._瀛愯緭鍏?		= {}
+.\Core\Game\ggeui\多输入类.lua:42:	self._鍐呭 		= {}--璁板綍瀛楃
+.\Core\Game\ggeui\多输入类.lua:43:	self._鍏夋爣浣嶇疆 	= 1--瀛楃鎻掑叆
+.\Core\Game\ggeui\多输入类.lua:44:	self._鎸変笅浣嶇疆 	= 1
+.\Core\Game\ggeui\多输入类.lua:45:	self._鍏夋爣琛屽彿 	= 1
+.\Core\Game\ggeui\多输入类.lua:46:	self._瀛楃鎬绘暟 	= 0
+.\Core\Game\ggeui\多输入类.lua:47:	self._鐒︾偣 		= false
+.\Core\Game\ggeui\多输入类.lua:48:	self:_鎻掑叆琛?1,"")
+.\Core\Game\ggeui\多输入类.lua:50:function GUI澶氳緭鍏ョ被:_鏇存柊(dt)
+.\Core\Game\ggeui\多输入类.lua:51:	if self._鐒︾偣 then
+.\Core\Game\ggeui\多输入类.lua:52:		for i,v in ipairs(self._瀛愯緭鍏? do
+.\Core\Game\ggeui\多输入类.lua:53:			v:_鏇存柊(dt)
+.\Core\Game\ggeui\多输入类.lua:57:function GUI澶氳緭鍏ョ被:_鏄剧ず(x,y)
+.\Core\Game\ggeui\多输入类.lua:58:	if self._璋冭瘯 then self._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\多输入类.lua:59:	for i,v in ipairs(self._瀛愯緭鍏? do
+.\Core\Game\ggeui\多输入类.lua:60:		--if self._璋冭瘯 then v._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\多输入类.lua:61:		v:_鏄剧ず()
+.\Core\Game\ggeui\多输入类.lua:64:function GUI澶氳緭鍏ョ被:缃劍鐐?v)
+.\Core\Game\ggeui\多输入类.lua:65:	self._鐒︾偣 	= v
+.\Core\Game\ggeui\多输入类.lua:68:		for i,v in pairs(self._杈撳叆鍒楄〃) do
+.\Core\Game\ggeui\多输入类.lua:70:				v:缃劍鐐?false)
+.\Core\Game\ggeui\多输入类.lua:73:		self._瀛愯緭鍏#self._瀛愯緭鍏:缃厜鏍囦綅缃?):缃劍鐐?true)
+.\Core\Game\ggeui\多输入类.lua:74:		self._鍏夋爣浣嶇疆 = #self._鍐呭+1
+.\Core\Game\ggeui\多输入类.lua:76:		for i,v in ipairs(self._瀛愯緭鍏? do
+.\Core\Game\ggeui\多输入类.lua:77:			v:缃劍鐐?false)
+.\Core\Game\ggeui\多输入类.lua:82:function GUI澶氳緭鍏ョ被:_瀛愭秷鎭簨浠?a,b,c)
+.\Core\Game\ggeui\多输入类.lua:84:function GUI澶氳緭鍏ョ被:鍙栨枃鏈?澶勭悊)--\r\n  windows鏍煎紡
+.\Core\Game\ggeui\多输入类.lua:85:	return 澶勭悊 and table.concat(self._鍐呭):gsub('\n', '\r\n') or table.concat(self._鍐呭)
+.\Core\Game\ggeui\多输入类.lua:87:function GUI澶氳緭鍏ョ被:鍙栭€変腑鏂囨湰(澶勭悊)
+.\Core\Game\ggeui\多输入类.lua:88:	if self._鏄惁閫変腑 then
+.\Core\Game\ggeui\多输入类.lua:89:		if self._鎸変笅浣嶇疆 > self._鍏夋爣浣嶇疆 then
+.\Core\Game\ggeui\多输入类.lua:90:			self._鎸変笅浣嶇疆,self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆,self._鎸変笅浣嶇疆
+.\Core\Game\ggeui\多输入类.lua:92:		local r = table.concat(self._鍐呭,nil,self._鎸変笅浣嶇疆,self._鍏夋爣浣嶇疆-1)
+.\Core\Game\ggeui\多输入类.lua:93:		return 澶勭悊 and string.gsub(r, '\n', '\r\n') or r --\r\n  windows鏍煎紡
+.\Core\Game\ggeui\多输入类.lua:97:function GUI澶氳緭鍏ョ被:鍒犻櫎閫変腑()--鍒犻櫎鎷栭€変腑鐨勬枃鏈?
+.\Core\Game\ggeui\多输入类.lua:98:	if self._鏄惁閫変腑 then
+.\Core\Game\ggeui\多输入类.lua:99:		local 鏁伴噺 		= math.abs(self._鍏夋爣浣嶇疆 - self._鎸変笅浣嶇疆)
+.\Core\Game\ggeui\多输入类.lua:100:		if self._鍏夋爣浣嶇疆 > self._鎸変笅浣嶇疆 then--濡傛灉鏄粠宸﹀悜鍙虫嫋閫?
+.\Core\Game\ggeui\多输入类.lua:101:			self._鍏夋爣浣嶇疆 = self._鎸変笅浣嶇疆
+.\Core\Game\ggeui\多输入类.lua:103:		for i=1,鏁伴噺 do
+.\Core\Game\ggeui\多输入类.lua:104:			table.remove(self._鍐呭,self._鍏夋爣浣嶇疆)
+.\Core\Game\ggeui\多输入类.lua:106:		self._鏄惁閫変腑 = false
+.\Core\Game\ggeui\多输入类.lua:107:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\多输入类.lua:111:function GUI澶氳緭鍏ョ被:閫変腑鍏ㄩ儴()
+.\Core\Game\ggeui\多输入类.lua:112:	self._鍏夋爣浣嶇疆 = 1
+.\Core\Game\ggeui\多输入类.lua:113:	self._鎸変笅浣嶇疆 = #self._鍐呭+1
+.\Core\Game\ggeui\多输入类.lua:114:	self._鏄惁閫変腑 =true
+.\Core\Game\ggeui\多输入类.lua:115:	self._瀛愯緭鍏#self._瀛愯緭鍏:缃劍鐐?true)
+.\Core\Game\ggeui\多输入类.lua:116:	for i=1,#self._瀛愯緭鍏?do
+.\Core\Game\ggeui\多输入类.lua:117:		self._瀛愯緭鍏i]:閫変腑鍏ㄩ儴()
+.\Core\Game\ggeui\多输入类.lua:121:function GUI澶氳緭鍏ョ被:_鎵€鍦ㄨ(x,y)
+.\Core\Game\ggeui\多输入类.lua:122:	for i,v in ipairs(self._瀛愯緭鍏? do
+.\Core\Game\ggeui\多输入类.lua:123:		if v:妫€鏌ョ偣(self._x,y) then
+.\Core\Game\ggeui\多输入类.lua:127:	if (y-self._y)<self._琛岄珮 then
+.\Core\Game\ggeui\多输入类.lua:130:	return #self._瀛愯緭鍏?
+.\Core\Game\ggeui\多输入类.lua:132:function GUI澶氳緭鍏ョ被:_鎻掑叆琛?浣嶇疆,鍐呭)
+.\Core\Game\ggeui\多输入类.lua:133:	local v = GUI杈撳叆绫?鍒涘缓(浣嶇疆,self._px,self._py+(浣嶇疆-1)*self._琛岄珮,self._瀹藉害,self._琛岄珮)
+.\Core\Game\ggeui\多输入类.lua:134:	v.鎹㈣ 	= 0
+.\Core\Game\ggeui\多输入类.lua:135:	v.琛屽彿 	= 浣嶇疆
+.\Core\Game\ggeui\多输入类.lua:136:	v:缃枃鏈?鍐呭)
+.\Core\Game\ggeui\多输入类.lua:137:	v:缃潗鏍?self._x,self._y+(浣嶇疆-1)*self._琛岄珮)
+.\Core\Game\ggeui\多输入类.lua:138:	v._杈撳叆鍒楄〃 = self._瀛愯緭鍏?
+.\Core\Game\ggeui\多输入类.lua:139:	v._瀛愭秷鎭簨浠?= function (this, a,b,c)
+.\Core\Game\ggeui\多输入类.lua:140:		if a == "宸﹂敭鎸変笅" or a == "閫夊尯鍙樺姩" then
+.\Core\Game\ggeui\多输入类.lua:141:			self._鍏夋爣琛屽彿 = this.琛屽彿
+.\Core\Game\ggeui\多输入类.lua:142:			local 浣嶇疆 = 0
+.\Core\Game\ggeui\多输入类.lua:143:			for i=1,this.琛屽彿-1 do
+.\Core\Game\ggeui\多输入类.lua:144:				浣嶇疆=浣嶇疆+self._瀛愯緭鍏i]:鍙栧瓧绗︽€绘暟()+self._瀛愯緭鍏i].鎹㈣
+.\Core\Game\ggeui\多输入类.lua:146:			self._鍏夋爣浣嶇疆 	= 浣嶇疆+this:鍙栧厜鏍囦綅缃?)
+.\Core\Game\ggeui\多输入类.lua:147:			if self._鎸変笅琛?=this.琛屽彿 and a == "宸﹂敭鎸変笅" then
+.\Core\Game\ggeui\多输入类.lua:148:				self._鎸変笅浣嶇疆 = self._鍏夋爣浣嶇疆
+.\Core\Game\ggeui\多输入类.lua:152:	table.insert(self._瀛愯緭鍏?浣嶇疆,v)
+.\Core\Game\ggeui\多输入类.lua:155:function GUI澶氳緭鍏ョ被:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\多输入类.lua:156:	self._瀛愯緭鍏?	= {}
+.\Core\Game\ggeui\多输入类.lua:157:	self._瀛楃鎬绘暟 	= 0
+.\Core\Game\ggeui\多输入类.lua:158:	local 浣嶇疆,闀垮害,琛屽彿 = 1,0,1
+.\Core\Game\ggeui\多输入类.lua:159:	local 鐒︾偣琛?鍏夋爣浣嶇疆 = 1,1
+.\Core\Game\ggeui\多输入类.lua:160:	for i,v in ipairs(self._鍐呭) do
+.\Core\Game\ggeui\多输入类.lua:161:		self._瀛楃鎬绘暟 = self._瀛楃鎬绘暟+#v
+.\Core\Game\ggeui\多输入类.lua:162:		if 闀垮害+#v == self._琛屽瓧鏁?then
+.\Core\Game\ggeui\多输入类.lua:163:			self:_鎻掑叆琛?琛屽彿,table.concat(self._鍐呭,"",浣嶇疆,i))
+.\Core\Game\ggeui\多输入类.lua:164:			琛屽彿 = 琛屽彿 +1
+.\Core\Game\ggeui\多输入类.lua:165:			浣嶇疆 = i+1
+.\Core\Game\ggeui\多输入类.lua:166:			闀垮害 = 0
+.\Core\Game\ggeui\多输入类.lua:167:		elseif 闀垮害+#v > self._琛屽瓧鏁?then--涓枃
+.\Core\Game\ggeui\多输入类.lua:168:			self:_鎻掑叆琛?琛屽彿,table.concat(self._鍐呭,"",浣嶇疆,i-1))
+.\Core\Game\ggeui\多输入类.lua:169:			琛屽彿 = 琛屽彿 +1
+.\Core\Game\ggeui\多输入类.lua:170:			浣嶇疆 = i
+.\Core\Game\ggeui\多输入类.lua:171:			闀垮害 = #v
+.\Core\Game\ggeui\多输入类.lua:172:		elseif v == '\n' then--鎹㈣
+.\Core\Game\ggeui\多输入类.lua:173:			self:_鎻掑叆琛?琛屽彿,table.concat(self._鍐呭,"",浣嶇疆,i-1))
+.\Core\Game\ggeui\多输入类.lua:174:				.鎹㈣ = 1
+.\Core\Game\ggeui\多输入类.lua:175:			琛屽彿 = 琛屽彿 +1
+.\Core\Game\ggeui\多输入类.lua:176:			浣嶇疆 = i+1
+.\Core\Game\ggeui\多输入类.lua:177:			闀垮害 = 0
+.\Core\Game\ggeui\多输入类.lua:179:			闀垮害 = 闀垮害 + #v
+.\Core\Game\ggeui\多输入类.lua:181:		if i == self._鍏夋爣浣嶇疆-1 then--缁撴潫
+.\Core\Game\ggeui\多输入类.lua:182:			鐒︾偣琛?= 琛屽彿
+.\Core\Game\ggeui\多输入类.lua:183:			鍏夋爣浣嶇疆 = i-浣嶇疆+2
+.\Core\Game\ggeui\多输入类.lua:186:	self:_鎻掑叆琛?琛屽彿,table.concat(self._鍐呭,"",浣嶇疆))
+.\Core\Game\ggeui\多输入类.lua:187:	self._瀛愯緭鍏鐒︾偣琛宂
+.\Core\Game\ggeui\多输入类.lua:188:		:缃劍鐐?true)
+.\Core\Game\ggeui\多输入类.lua:189:		:缃厜鏍囦綅缃?鍏夋爣浣嶇疆)
+.\Core\Game\ggeui\多输入类.lua:191:function GUI澶氳緭鍏ョ被:娣诲姞鏂囨湰(str)
+.\Core\Game\ggeui\多输入类.lua:192:	if (self._瀛楃鎬绘暟 + #str) < self._闄愬埗瀛楁暟  then
+.\Core\Game\ggeui\多输入类.lua:194:			table.insert(self._鍐呭,self._鍏夋爣浣嶇疆,v)
+.\Core\Game\ggeui\多输入类.lua:195:			self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆+1
+.\Core\Game\ggeui\多输入类.lua:197:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\多输入类.lua:201:function GUI澶氳緭鍏ョ被:缃枃鏈?v)
+.\Core\Game\ggeui\多输入类.lua:204:		self._鍐呭 		= {}--璁板綍瀛楃
+.\Core\Game\ggeui\多输入类.lua:205:		self._鍏夋爣浣嶇疆 	= 1
+.\Core\Game\ggeui\多输入类.lua:206:		self._瀛楃鎬绘暟 	= 0
+.\Core\Game\ggeui\多输入类.lua:207:		self:娣诲姞鏂囨湰(tostring(v))
+.\Core\Game\ggeui\多输入类.lua:211:function GUI澶氳緭鍏ョ被:_娑堟伅浜嬩欢(绫诲瀷,b,c)
+.\Core\Game\ggeui\多输入类.lua:213:	--local b,c = unpack(鍙傛暟)
+.\Core\Game\ggeui\多输入类.lua:215:	if 绫诲瀷 == '杈撳叆瀛楃' then
+.\Core\Game\ggeui\多输入类.lua:216:		if self._鐒︾偣 then
+.\Core\Game\ggeui\多输入类.lua:217:			if 寮曟搸.鎸夐敭鎸変綇(KEY.CTRL) then
+.\Core\Game\ggeui\多输入类.lua:218:				if c == 0x01 then -- 鍏ㄩ€?
+.\Core\Game\ggeui\多输入类.lua:219:					self:閫変腑鍏ㄩ儴()
+.\Core\Game\ggeui\多输入类.lua:220:				elseif c == 0x03 then -- 澶嶅埗
+.\Core\Game\ggeui\多输入类.lua:221:					F鍑芥暟.缃壀璐存澘(self:鍙栭€変腑鏂囨湰(true))
+.\Core\Game\ggeui\多输入类.lua:222:				elseif c == 0x16 then --绮樿创
+.\Core\Game\ggeui\多输入类.lua:223:					self:鍒犻櫎閫変腑()
+.\Core\Game\ggeui\多输入类.lua:224:					self:娣诲姞鏂囨湰(string.gsub(F鍑芥暟.鍙栧壀璐存澘(), '\r\n', '\n'))
+.\Core\Game\ggeui\多输入类.lua:225:				elseif c == 0x18 then --鍓创
+.\Core\Game\ggeui\多输入类.lua:226:					F鍑芥暟.缃壀璐存澘(self:鍙栭€変腑鏂囨湰(true))
+.\Core\Game\ggeui\多输入类.lua:227:					self:鍒犻櫎閫変腑()
+.\Core\Game\ggeui\多输入类.lua:229:			elseif c == 0x08 then--閫€鏍?
+.\Core\Game\ggeui\多输入类.lua:230:				if self._鏄惁閫変腑 then
+.\Core\Game\ggeui\多输入类.lua:231:					self:鍒犻櫎閫変腑()
+.\Core\Game\ggeui\多输入类.lua:232:				elseif self._鍏夋爣浣嶇疆 > 1 then
+.\Core\Game\ggeui\多输入类.lua:233:					table.remove(self._鍐呭,self._鍏夋爣浣嶇疆-1)
+.\Core\Game\ggeui\多输入类.lua:234:					self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆 -1
+.\Core\Game\ggeui\多输入类.lua:235:					self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\多输入类.lua:238:				self:鍒犻櫎閫変腑()
+.\Core\Game\ggeui\多输入类.lua:239:				self:娣诲姞鏂囨湰('\n')
+.\Core\Game\ggeui\多输入类.lua:240:			elseif c <= 0x1C then --鐗规畩
+.\Core\Game\ggeui\多输入类.lua:242:				self:鍒犻櫎閫変腑()
+.\Core\Game\ggeui\多输入类.lua:243:				self:娣诲姞鏂囨湰(b)
+.\Core\Game\ggeui\多输入类.lua:245:			self:鍙戦€佹秷鎭?绫诲瀷,b,c)
+.\Core\Game\ggeui\多输入类.lua:248:	elseif 绫诲瀷 == '杈撳叆涓枃' then
+.\Core\Game\ggeui\多输入类.lua:249:		if self._鐒︾偣 then
+.\Core\Game\ggeui\多输入类.lua:250:			self:鍒犻櫎閫変腑()
+.\Core\Game\ggeui\多输入类.lua:251:			self:娣诲姞鏂囨湰(b)
+.\Core\Game\ggeui\多输入类.lua:252:			self:鍙戦€佹秷鎭?绫诲瀷,b,c)
+.\Core\Game\ggeui\多输入类.lua:255:	elseif 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\多输入类.lua:258:		self._鍖呭洿鐩?缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\多输入类.lua:259:		self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\多输入类.lua:261:	elseif 绫诲瀷 == '宸﹂敭鎸変笅' then
+.\Core\Game\ggeui\多输入类.lua:262:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\多输入类.lua:263:			self:缃劍鐐?true)
+.\Core\Game\ggeui\多输入类.lua:264:			self._榧犳爣鎸変笅 	= true
+.\Core\Game\ggeui\多输入类.lua:265:			self._鎸変笅琛?	= self:_鎵€鍦ㄨ(x,y)
+.\Core\Game\ggeui\多输入类.lua:267:	elseif 绫诲瀷 == '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\多输入类.lua:268:		if self._榧犳爣鎸変笅 then
+.\Core\Game\ggeui\多输入类.lua:269:			self._榧犳爣鎸変笅 = false
+.\Core\Game\ggeui\多输入类.lua:270:			self._鏄惁閫変腑 = (self._鍏夋爣浣嶇疆-self._鎸変笅浣嶇疆 ~= 0)
+.\Core\Game\ggeui\多输入类.lua:272:	elseif 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\多输入类.lua:273:		if self._榧犳爣鎸変笅 then
+.\Core\Game\ggeui\多输入类.lua:274:			local 褰撳墠琛?鎸変笅琛?= self:_鎵€鍦ㄨ(x,y),self._鎸変笅琛?
+.\Core\Game\ggeui\多输入类.lua:275:			if 褰撳墠琛寏=鎸変笅琛?then
+.\Core\Game\ggeui\多输入类.lua:276:				if 褰撳墠琛?鎸変笅琛?then--鍚戜笂鎷栭€?
+.\Core\Game\ggeui\多输入类.lua:277:					self._瀛愯緭鍏褰撳墠琛宂:_娑堟伅浜嬩欢('宸﹂敭鎸変笅',{self._x+self._瀹藉害,y})
+.\Core\Game\ggeui\多输入类.lua:278:					for i=鎸変笅琛?1,褰撳墠琛?1,-1 do self._瀛愯緭鍏i]:閫変腑鍏ㄩ儴()end
+.\Core\Game\ggeui\多输入类.lua:279:					self._瀛愯緭鍏鎸変笅琛宂:閫変腑宸﹁竟()
+.\Core\Game\ggeui\多输入类.lua:280:				else--鍚戜笅鎷栭€?
+.\Core\Game\ggeui\多输入类.lua:281:					self._瀛愯緭鍏褰撳墠琛宂:_娑堟伅浜嬩欢('宸﹂敭鎸変笅',{self._x,y})
+.\Core\Game\ggeui\多输入类.lua:282:					for i=鎸変笅琛?1,褰撳墠琛?1 do self._瀛愯緭鍏i]:閫変腑鍏ㄩ儴()end
+.\Core\Game\ggeui\多输入类.lua:283:					self._瀛愯緭鍏鎸変笅琛宂:閫変腑鍙宠竟()
+.\Core\Game\ggeui\多输入类.lua:285:			elseif not self._瀛愯緭鍏褰撳墠琛宂:鍙栫劍鐐?) then
+.\Core\Game\ggeui\多输入类.lua:286:				self._瀛愯緭鍏褰撳墠琛宂:缃劍鐐?true)
+.\Core\Game\ggeui\多输入类.lua:289:	elseif 绫诲瀷 == '閲婃斁' then
+.\Core\Game\ggeui\多输入类.lua:290:		self._杈撳叆鍒楄〃[self] = nil
+.\Core\Game\ggeui\多输入类.lua:292:	for i=#self._瀛愯緭鍏?1,-1 do--涓嶈兘鐢╥pairs
+.\Core\Game\ggeui\多输入类.lua:293:		if self._瀛愯緭鍏i]:_娑堟伅浜嬩欢(绫诲瀷,鍙傛暟) then
+.\Core\Game\ggeui\多输入类.lua:298:return GUI澶氳緭鍏ョ被
+.\Core\Game\ggeui\按钮类.lua:3:local GUI鎸夐挳绫?= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\按钮类.lua:5:function GUI鎸夐挳绫?鍒濆鍖?鏍囪,x,y)
+.\Core\Game\ggeui\按钮类.lua:8:	self._閫変腑 		= false
+.\Core\Game\ggeui\按钮类.lua:9:	self._鐘舵€?		= 0
+.\Core\Game\ggeui\按钮类.lua:10:	self._绫诲瀷 		= '鏅€氭寜閽?
+.\Core\Game\ggeui\按钮类.lua:11:	self._绮剧伒 		= require("Core/Game/gge_sprite_class")()
+.\Core\Game\ggeui\按钮类.lua:13:function GUI鎸夐挳绫?鍙栫簿鐏?)
+.\Core\Game\ggeui\按钮类.lua:14:	return self._绮剧伒
+.\Core\Game\ggeui\按钮类.lua:16:function GUI鎸夐挳绫?缃€変腑(v)
+.\Core\Game\ggeui\按钮类.lua:17:	if self:鍙栫被鍨?) == '澶嶉€夋寜閽? then
+.\Core\Game\ggeui\按钮类.lua:18:		self:_缃€変腑(v)
+.\Core\Game\ggeui\按钮类.lua:19:	elseif self:鍙栫被鍨?) == '鍗曢€夋寜閽? and v and not self:鏄惁閫変腑() then
+.\Core\Game\ggeui\按钮类.lua:20:	    local 瀛愭帶浠?= self:鍙栫埗鎺т欢():鍙栧瓙鎺т欢鍒楄〃()
+.\Core\Game\ggeui\按钮类.lua:21:	    for i,v in ipairs(瀛愭帶浠? do
+.\Core\Game\ggeui\按钮类.lua:22:	    	if v:鍙栫被鍨?) == '鍗曢€夋寜閽? and v:鏄惁閫変腑() then
+.\Core\Game\ggeui\按钮类.lua:23:	    		v:_缃€変腑(false);
+.\Core\Game\ggeui\按钮类.lua:27:	    self:_缃€変腑(true)
+.\Core\Game\ggeui\按钮类.lua:30:function GUI鎸夐挳绫?_缃€変腑(v)
+.\Core\Game\ggeui\按钮类.lua:31:	if self._閫変腑 ~= v then
+.\Core\Game\ggeui\按钮类.lua:32:		self._閫変腑 = v
+.\Core\Game\ggeui\按钮类.lua:33:		self._鐘舵€?= 0
+.\Core\Game\ggeui\按钮类.lua:34:		self:_缃汗鐞?v and self._閫変腑姝ｅ父绾圭悊 or self._姝ｅ父绾圭悊)
+.\Core\Game\ggeui\按钮类.lua:35:		self:鍙戦€佹秷鎭?'閫変腑浜嬩欢',v,self)
+.\Core\Game\ggeui\按钮类.lua:38:function GUI鎸夐挳绫?鏄惁閫変腑()
+.\Core\Game\ggeui\按钮类.lua:39:	return self._閫変腑
+.\Core\Game\ggeui\按钮类.lua:41:function GUI鎸夐挳绫?缃姝?v)
+.\Core\Game\ggeui\按钮类.lua:42:	if self._绂佹 ~= v then
+.\Core\Game\ggeui\按钮类.lua:43:		self._绂佹 		= v
+.\Core\Game\ggeui\按钮类.lua:44:		self._鐘舵€?		= v and -1 or 0
+.\Core\Game\ggeui\按钮类.lua:45:		self:_鏇存柊绾圭悊()
+.\Core\Game\ggeui\按钮类.lua:48:function GUI鎸夐挳绫?缃甯哥汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:49:	self._姝ｅ父绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:51:		self._绮剧伒 = v
+.\Core\Game\ggeui\按钮类.lua:53:	    self._绮剧伒:缃汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:56:function GUI鎸夐挳绫?缃寜涓嬬汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:57:	self._鎸変笅绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:59:function GUI鎸夐挳绫?缃粡杩囩汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:60:	self._缁忚繃绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:62:function GUI鎸夐挳绫?缃姝㈢汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:63:	self._绂佹绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:65:function GUI鎸夐挳绫?缃€変腑姝ｅ父绾圭悊(v)
+.\Core\Game\ggeui\按钮类.lua:66:	self._閫変腑姝ｅ父绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:68:function GUI鎸夐挳绫?缃€変腑鎸変笅绾圭悊(v)
+.\Core\Game\ggeui\按钮类.lua:69:	self._閫変腑鎸変笅绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:71:function GUI鎸夐挳绫?缃€変腑缁忚繃绾圭悊(v)
+.\Core\Game\ggeui\按钮类.lua:72:	self._閫変腑缁忚繃绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:74:function GUI鎸夐挳绫?缃€変腑绂佹绾圭悊(v)
+.\Core\Game\ggeui\按钮类.lua:75:	self._閫変腑绂佹绾圭悊 = v
+.\Core\Game\ggeui\按钮类.lua:77:function GUI鎸夐挳绫?_鏄剧ず()
+.\Core\Game\ggeui\按钮类.lua:78:	self._绮剧伒:鏄剧ず(self._x,self._y)
+.\Core\Game\ggeui\按钮类.lua:79:	if self._璋冭瘯 then self._绮剧伒:鍙栧寘鍥寸洅():鏄剧ず() end
+.\Core\Game\ggeui\按钮类.lua:81:function GUI鎸夐挳绫?妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\按钮类.lua:82:	return self._绮剧伒:妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\按钮类.lua:84:function GUI鎸夐挳绫?妫€鏌ュ儚绱?x,y)
+.\Core\Game\ggeui\按钮类.lua:85:	return self._绮剧伒:鍙栧儚绱?x,y) ~= 0
+.\Core\Game\ggeui\按钮类.lua:87:function GUI鎸夐挳绫?_缃汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:90:			self._绮剧伒 = v
+.\Core\Game\ggeui\按钮类.lua:92:			self._绮剧伒:缃汗鐞?v)
+.\Core\Game\ggeui\按钮类.lua:96:function GUI鎸夐挳绫?_鏇存柊绾圭悊()
+.\Core\Game\ggeui\按钮类.lua:97:	local 绾圭悊,閫変腑绾圭悊
+.\Core\Game\ggeui\按钮类.lua:98:	if self._鐘舵€?== 0 then
+.\Core\Game\ggeui\按钮类.lua:99:		绾圭悊,閫変腑绾圭悊 = self._姝ｅ父绾圭悊,self._閫変腑姝ｅ父绾圭悊
+.\Core\Game\ggeui\按钮类.lua:100:    elseif self._鐘舵€?== 1 then
+.\Core\Game\ggeui\按钮类.lua:101:    	绾圭悊,閫変腑绾圭悊 = self._缁忚繃绾圭悊,self._閫変腑缁忚繃绾圭悊
+.\Core\Game\ggeui\按钮类.lua:102:    elseif self._鐘舵€?== 2 then
+.\Core\Game\ggeui\按钮类.lua:103:    	绾圭悊,閫変腑绾圭悊 = self._鎸変笅绾圭悊,self._閫変腑鎸変笅绾圭悊
+.\Core\Game\ggeui\按钮类.lua:104:    elseif self._鐘舵€?== -1 then
+.\Core\Game\ggeui\按钮类.lua:105:    	绾圭悊,閫変腑绾圭悊 = self._绂佹绾圭悊,self._閫変腑绂佹绾圭悊
+.\Core\Game\ggeui\按钮类.lua:107:	if self:鍙栫被鍨?) ~= '鏅€氭寜閽? and self._閫変腑 then
+.\Core\Game\ggeui\按钮类.lua:108:		self:_缃汗鐞?閫変腑绾圭悊)
+.\Core\Game\ggeui\按钮类.lua:110:		self:_缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\按钮类.lua:113:function GUI鎸夐挳绫?_娑堟伅浜嬩欢(绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:114:	if 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\按钮类.lua:115:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\按钮类.lua:116:			if not self._宸茬鎾?then
+.\Core\Game\ggeui\按钮类.lua:117:			    self._宸茬鎾?= true
+.\Core\Game\ggeui\按钮类.lua:118:			    self:鍙戦€佹秷鎭?'纰版挒浜嬩欢')
+.\Core\Game\ggeui\按钮类.lua:120:		elseif self._宸茬鎾?then
+.\Core\Game\ggeui\按钮类.lua:121:			self._宸茬鎾?= false
+.\Core\Game\ggeui\按钮类.lua:122:			self:鍙戦€佹秷鎭?'鍙栨秷纰版挒')
+.\Core\Game\ggeui\按钮类.lua:124:		if not self:鏄惁绂佹() and (not self:鏄惁閫変腑() or self:鍙栫被鍨?) == '澶嶉€夋寜閽?) then
+.\Core\Game\ggeui\按钮类.lua:125:		    if self._鐘舵€?== 0 and self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\按钮类.lua:126:		        self._鐘舵€?= 1
+.\Core\Game\ggeui\按钮类.lua:127:		        self:_鏇存柊绾圭悊()
+.\Core\Game\ggeui\按钮类.lua:128:		        self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:130:		    elseif self._鐘舵€?== 1 and not self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\按钮类.lua:131:		    	self._鐘舵€?= 0
+.\Core\Game\ggeui\按钮类.lua:132:		    	self:_鏇存柊绾圭悊()
+.\Core\Game\ggeui\按钮类.lua:135:	elseif 绫诲瀷 == '宸﹂敭鎸変笅' then
+.\Core\Game\ggeui\按钮类.lua:136:		if self:鍙栫被鍨?) ~= '澶嶉€夋寜閽? and (self:鏄惁绂佹() or self:鏄惁閫変腑()) and self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\按钮类.lua:138:		elseif self._鐘舵€?== 1 then
+.\Core\Game\ggeui\按钮类.lua:139:			self._鐘舵€?= 2
+.\Core\Game\ggeui\按钮类.lua:140:			self:_鏇存柊绾圭悊()
+.\Core\Game\ggeui\按钮类.lua:141:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:144:	elseif 绫诲瀷 == '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\按钮类.lua:145:		if self._鐘舵€?== 2 then
+.\Core\Game\ggeui\按钮类.lua:146:			self._鐘舵€?= 0
+.\Core\Game\ggeui\按钮类.lua:147:			self:_鏇存柊绾圭悊()
+.\Core\Game\ggeui\按钮类.lua:148:			if self:妫€鏌ュ儚绱?x,y) then--鏄惁杩樺湪鎸夐挳涓?
+.\Core\Game\ggeui\按钮类.lua:149:				if self:鍙栫被鍨?) == '澶嶉€夋寜閽? then --澶嶉€夊瀷
+.\Core\Game\ggeui\按钮类.lua:150:					self:_缃€変腑(not self:鏄惁閫変腑())
+.\Core\Game\ggeui\按钮类.lua:151:					self._鐘舵€?= 1
+.\Core\Game\ggeui\按钮类.lua:152:				elseif self:鍙栫被鍨?) == '鍗曢€夋寜閽? then --鍗曢€夊瀷
+.\Core\Game\ggeui\按钮类.lua:153:					self:缃€変腑(true)
+.\Core\Game\ggeui\按钮类.lua:154:				else-- self:鍙栫被鍨?) == '鏅€氭寜閽? then
+.\Core\Game\ggeui\按钮类.lua:155:				    self:_缃汗鐞?self._缁忚繃绾圭悊)
+.\Core\Game\ggeui\按钮类.lua:156:				    self._鐘舵€?= 1
+.\Core\Game\ggeui\按钮类.lua:158:				self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:159:				self:鍙栫鎺т欢():鍙戦€佹秷鎭?'鎸夐挳寮硅捣',self)
+.\Core\Game\ggeui\按钮类.lua:163:	elseif 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\按钮类.lua:165:		self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:166:	elseif 绫诲瀷 == '鍙抽敭鎸変笅' or 绫诲瀷 == '鍙抽敭寮硅捣' then
+.\Core\Game\ggeui\按钮类.lua:167:		if self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\按钮类.lua:168:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:172:		self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\按钮类.lua:177:return GUI鎸夐挳绫
+.\Core\Game\ggeui\控件类.lua:1:local GUI鍩虹被  		= require("ggeui/base_class")
+.\Core\Game\ggeui\控件类.lua:2:local GUI鎸夐挳绫? 	= require("ggeui/button_class")
+.\Core\Game\ggeui\控件类.lua:3:local GUI鍒楄〃绫?	= require("ggeui/list_class")
+.\Core\Game\ggeui\控件类.lua:4:local GUI澶氬垪琛ㄧ被 	= require("ggeui/multi_list_class")
+.\Core\Game\ggeui\控件类.lua:5:local GUI婊戝潡绫?	= require("ggeui/slider_class")
+.\Core\Game\ggeui\控件类.lua:6:local GUI杩涘害绫?	= require("ggeui/progress_class")
+.\Core\Game\ggeui\控件类.lua:7:local GUI涓板瘜鏂囨湰 	= require("ggeui/rich_text")
+.\Core\Game\ggeui\控件类.lua:8:local GUI鏍戝舰绫?	= require("ggeui/tree_class")
+.\Core\Game\ggeui\控件类.lua:9:local GUI鑷€傚簲绫?	= require("ggeui/adaptive_class")
+.\Core\Game\ggeui\控件类.lua:10:local GUI缃戞牸绫?	= require("ggeui/grid_class")
+.\Core\Game\ggeui\控件类.lua:11:local GUI杈撳叆绫?	= require("ggeui/input_class")
+.\Core\Game\ggeui\控件类.lua:12:local GUI杈撳叆绫? 	= require("ggeui/input_class_1")
+.\Core\Game\ggeui\控件类.lua:13:local GUI鎺т欢绫?
+.\Core\Game\ggeui\控件类.lua:16:local GUI鍒涘缓鍩虹被 = class()
+.\Core\Game\ggeui\控件类.lua:18:function GUI鍒涘缓鍩虹被:鍒濆鍖?)
+.\Core\Game\ggeui\控件类.lua:19:	self._瀛愭帶浠?		= {}
+.\Core\Game\ggeui\控件类.lua:21:function GUI鍒涘缓鍩虹被:鍙栧瓙鎺т欢(鍚嶇О)
+.\Core\Game\ggeui\控件类.lua:22:	return self._瀛愭帶浠禰鍚嶇О]
+.\Core\Game\ggeui\控件类.lua:24:function GUI鍒涘缓鍩虹被:鍙栧瓙鎺т欢鍒楄〃()
+.\Core\Game\ggeui\控件类.lua:25:	return self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:27:function GUI鍒涘缓鍩虹被:鎺掑簭()
+.\Core\Game\ggeui\控件类.lua:28:	table.sort(self._瀛愭帶浠?function (a,b)
+.\Core\Game\ggeui\控件类.lua:29:		return a._灞傛 < b._灞傛
+.\Core\Game\ggeui\控件类.lua:32:function GUI鍒涘缓鍩虹被:鍒涘缓鎸夐挳(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:33:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ゆ寜閽凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:34:	local 瀵硅薄 				= GUI鎸夐挳绫?鍒涘缓(鍚嶇О,...)--鍩虹被
+.\Core\Game\ggeui\控件类.lua:35:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:36:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:37:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:38:	table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:39:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:41:function GUI鍒涘缓鍩虹被:鍒涘缓澶嶉€夋寜閽?鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:42:	local 瀵硅薄 		= self:鍒涘缓鎸夐挳(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:43:	瀵硅薄._绫诲瀷 		= '澶嶉€夋寜閽?
+.\Core\Game\ggeui\控件类.lua:44:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:46:function GUI鍒涘缓鍩虹被:鍒涘缓鍗曢€夋寜閽?鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:47:	local 瀵硅薄 		= self:鍒涘缓鎸夐挳(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:48:	瀵硅薄._绫诲瀷 		= '鍗曢€夋寜閽?
+.\Core\Game\ggeui\控件类.lua:49:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:51:function GUI鍒涘缓鍩虹被:鍒涘缓鎺т欢(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:52:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ゆ帶浠跺凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:53:	local 瀵硅薄 				= GUI鎺т欢绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:54:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:55:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:56:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:57:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:58:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:60:function GUI鍒涘缓鍩虹被:鍒涘缓绐楀彛(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:61:	local 瀵硅薄 		= self:鍒涘缓鎺т欢(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:62:	瀵硅薄._绫诲瀷 		= '绐楀彛'
+.\Core\Game\ggeui\控件类.lua:63:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:65:function GUI鍒涘缓鍩虹被:鍒涘缓杈撳叆(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:66:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝よ緭鍏ュ凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:67:	local 瀵硅薄 				= GUI杈撳叆绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:68:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:69:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:70:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:72:	table.insert(GUI杈撳叆绫?鍒楄〃, 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:73:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:74:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:76:function GUI鍒涘缓鍩虹被:鍒涘缓杈撳叆1(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:77:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝よ緭鍏ュ凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:78:	local 瀵硅薄 				= GUI杈撳叆绫?.鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:79:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:80:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:81:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:83:	table.insert(GUI杈撳叆绫?鍒楄〃, 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:84:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:85:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:87:function GUI鍒涘缓鍩虹被:鍒涘缓涓板瘜鏂囨湰(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:88:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝や赴瀵屾枃鏈凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:89:	local 瀵硅薄 				= GUI涓板瘜鏂囨湰.鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:90:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:91:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:92:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:93:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:94:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:96:function GUI鍒涘缓鍩虹被:鍒涘缓绔栧舰婊戝潡(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:97:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ゆ粦鍧楀凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:98:	local 瀵硅薄 				= GUI婊戝潡绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:99:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:100:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:101:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:102:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:103:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:105:function GUI鍒涘缓鍩虹被:鍒涘缓妯舰婊戝潡(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:106:	local 瀵硅薄 				= self:鍒涘缓绔栧舰婊戝潡(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:107:	瀵硅薄._绫诲瀷 				= '妯舰婊戝潡'
+.\Core\Game\ggeui\控件类.lua:108:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:110:function GUI鍒涘缓鍩虹被:鍒涘缓鍒楄〃(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:111:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ゅ垪琛ㄥ凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:112:	local 瀵硅薄 				= GUI鍒楄〃绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:113:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:114:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:115:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:116:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:117:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:119:function GUI鍒涘缓鍩虹被:鍒涘缓澶氬垪琛?鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:120:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ゅ鍒楄〃宸插瓨鍦紝涓嶈兘閲嶅鍒涘缓.")end
+.\Core\Game\ggeui\控件类.lua:121:	local 瀵硅薄 				= GUI澶氬垪琛ㄧ被.鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:122:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:123:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:124:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:125:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:126:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:128:function GUI鍒涘缓鍩虹被:鍒涘缓杩涘害(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:129:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝よ繘搴﹀凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:130:	local 瀵硅薄 				= GUI杩涘害绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:131:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:132:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:133:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:134:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:135:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:137:function GUI鍒涘缓鍩虹被:鍒涘缓鏍戝舰(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:138:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ゆ爲褰㈠凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:139:	local 瀵硅薄 				= GUI鏍戝舰绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:140:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:141:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:142:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:143:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:144:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:146:function GUI鍒涘缓鍩虹被:鍒涘缓鑷€傚簲(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:147:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝よ嚜閫傚簲宸插瓨鍦紝涓嶈兘閲嶅鍒涘缓.")end
+.\Core\Game\ggeui\控件类.lua:148:	local 瀵硅薄 				= GUI鑷€傚簲绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:149:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:150:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:151:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:152:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:153:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:155:function GUI鍒涘缓鍩虹被:鍒涘缓缃戞牸(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:156:	if self._瀛愭帶浠禰鍚嶇О] then error(鍚嶇О..":姝ょ綉鏍煎凡瀛樺湪锛屼笉鑳介噸澶嶅垱寤?")end
+.\Core\Game\ggeui\控件类.lua:157:	local 瀵硅薄 				= GUI缃戞牸绫?鍒涘缓(鍚嶇О,...)
+.\Core\Game\ggeui\控件类.lua:158:	瀵硅薄._鐖舵帶浠?			= self
+.\Core\Game\ggeui\控件类.lua:159:	瀵硅薄._灞傛 				= #self._瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:160:	self._瀛愭帶浠禰鍚嶇О] 		= 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:161:    table.insert(self._瀛愭帶浠? 瀵硅薄)
+.\Core\Game\ggeui\控件类.lua:162:	return 瀵硅薄
+.\Core\Game\ggeui\控件类.lua:165:GUI鎺т欢绫?= class(GUI鍩虹被,GUI鍒涘缓鍩虹被)
+.\Core\Game\ggeui\控件类.lua:167:function GUI鎺т欢绫?鍒濆鍖?鏍囪,x,y)
+.\Core\Game\ggeui\控件类.lua:170:	self._绮剧伒 		= require("Core/Game/gge_sprite_class")()
+.\Core\Game\ggeui\控件类.lua:172:function GUI鎺т欢绫?_鏇存柊(dt,x,y)
+.\Core\Game\ggeui\控件类.lua:173:	--if self.鏇存柊 then  self:鏇存柊(dt,x,y)end
+.\Core\Game\ggeui\控件类.lua:174:	if self:鏄惁鍔犺浇() and self:鏄惁鍙() then
+.\Core\Game\ggeui\控件类.lua:175:		for i,v in ipairs(self._瀛愭帶浠? do
+.\Core\Game\ggeui\控件类.lua:176:			if v:鏄惁鍔犺浇() and v:鏄惁鍙() then
+.\Core\Game\ggeui\控件类.lua:177:				if v._鏇存柊 then v:_鏇存柊(dt,x,y) end
+.\Core\Game\ggeui\控件类.lua:178:				if v.鏇存柊 then v:鏇存柊(dt,x,y) end
+.\Core\Game\ggeui\控件类.lua:183:function GUI鎺т欢绫?缃汗鐞?v)
+.\Core\Game\ggeui\控件类.lua:185:		self._绮剧伒:缃汗鐞?v)
+.\Core\Game\ggeui\控件类.lua:187:	    self._绮剧伒 = v
+.\Core\Game\ggeui\控件类.lua:189:	self._鍖呭洿鐩?= self._绮剧伒:鍙栧寘鍥寸洅()
+.\Core\Game\ggeui\控件类.lua:191:function GUI鎺т欢绫?妫€鏌ュ儚绱?x,y)
+.\Core\Game\ggeui\控件类.lua:192:	return self._绮剧伒:鍙栧儚绱?x,y) ~= 0
+.\Core\Game\ggeui\控件类.lua:194:function GUI鎺т欢绫?鍙栫簿鐏?)
+.\Core\Game\ggeui\控件类.lua:195:	return self._绮剧伒
+.\Core\Game\ggeui\控件类.lua:197:function GUI鎺т欢绫?_鏄剧ず(x,y)
+.\Core\Game\ggeui\控件类.lua:198:	if self:鏄惁鍔犺浇() and self:鏄惁鍙() then
+.\Core\Game\ggeui\控件类.lua:199:		self._绮剧伒:鏄剧ず(self._x,self._y)
+.\Core\Game\ggeui\控件类.lua:200:		for k,v in ipairs(self._瀛愭帶浠? do
+.\Core\Game\ggeui\控件类.lua:201:			if v:鏄惁鍔犺浇() and v:鏄惁鍙() then
+.\Core\Game\ggeui\控件类.lua:202:				if v.搴曟樉绀?then v:搴曟樉绀?x,y)end
+.\Core\Game\ggeui\控件类.lua:203:			    if v._鏄剧ず 	then v:_鏄剧ず(x,y) end
+.\Core\Game\ggeui\控件类.lua:204:			    if v.鏄剧ず 	then v:鏄剧ず(x,y)  end
+.\Core\Game\ggeui\控件类.lua:207:		if self._璋冭瘯 then self._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\控件类.lua:210:function GUI鎺т欢绫?_鍒濆鍖?sub)
+.\Core\Game\ggeui\控件类.lua:211:	self:杩愯鐖跺嚱鏁?GUI鍩虹被,'_鍒濆鍖?)
+.\Core\Game\ggeui\控件类.lua:212:	if sub then--鍒濆鍖栨墍鏈夊瓙鎺т欢
+.\Core\Game\ggeui\控件类.lua:213:		for k,v in ipairs(self._瀛愭帶浠? do
+.\Core\Game\ggeui\控件类.lua:214:			v:_鍒濆鍖?sub)
+.\Core\Game\ggeui\控件类.lua:218:function GUI鎺т欢绫?缃彲瑙?v,sub)
+.\Core\Game\ggeui\控件类.lua:219:	self:杩愯鐖跺嚱鏁?GUI鍩虹被,'缃彲瑙?,v,sub)
+.\Core\Game\ggeui\控件类.lua:220:	if self:鏄惁鍙() then
+.\Core\Game\ggeui\控件类.lua:221:		if self._绫诲瀷 == '绐楀彛' then
+.\Core\Game\ggeui\控件类.lua:222:			self:_娑堟伅浜嬩欢('绐楀彛绉诲姩',self._x,self._y)
+.\Core\Game\ggeui\控件类.lua:224:		if self._绫诲瀷 == '绐楀彛' then--鎵撳紑缃《
+.\Core\Game\ggeui\控件类.lua:225:			self._灞傛 = os.clock() + 1000
+.\Core\Game\ggeui\控件类.lua:226:			self:鍙栫埗鎺т欢():鎺掑簭()--鍛婅瘔鐖舵帶浠?
+.\Core\Game\ggeui\控件类.lua:231:function GUI鎺т欢绫?_娑堟伅浜嬩欢(...)
+.\Core\Game\ggeui\控件类.lua:232:	local 绫诲瀷,x,y = ...
+.\Core\Game\ggeui\控件类.lua:233:	if (self:鏄惁鍔犺浇() and self:鏄惁鍙()) or 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\控件类.lua:234:		--鐖跺厛鏀舵秷鎭?浠ヤ究鎷︽埅
+.\Core\Game\ggeui\控件类.lua:235:		if (self:鏄惁鍙() or 绫诲瀷 == '鍙浜嬩欢') and self.娑堟伅浜嬩欢 and self:娑堟伅浜嬩欢(...) then
+.\Core\Game\ggeui\控件类.lua:239:		--=====================鐐瑰嚮瀛愭帶浠?璁╃獥鍙ｇ疆椤?=====================
+.\Core\Game\ggeui\控件类.lua:240:		local 鎺т欢 = self:鏄惁绐楀彛()
+.\Core\Game\ggeui\控件类.lua:241:		if 鎺т欢 and 绫诲瀷 == '宸﹂敭鎸変笅' and 鎺т欢:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\控件类.lua:242:			鎺т欢._灞傛 = os.clock() + 1000
+.\Core\Game\ggeui\控件类.lua:243:			鎺т欢:鍙栫埗鎺т欢():鎺掑簭()
+.\Core\Game\ggeui\控件类.lua:246:		for i=#self._瀛愭帶浠?1,-1 do
+.\Core\Game\ggeui\控件类.lua:247:			local v = self._瀛愭帶浠禰i]
+.\Core\Game\ggeui\控件类.lua:249:			if 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\控件类.lua:250:				if v._绫诲瀷 == '绐楀彛' then
+.\Core\Game\ggeui\控件类.lua:251:					--v:_娑堟伅浜嬩欢('鐖剁獥鍙ｇЩ鍔?,x,y)
+.\Core\Game\ggeui\控件类.lua:252:				elseif v:_娑堟伅浜嬩欢(...) then
+.\Core\Game\ggeui\控件类.lua:255:			elseif (v:鏄惁鍙() or 绫诲瀷 == '鍙浜嬩欢') and v:_娑堟伅浜嬩欢(...) then
+.\Core\Game\ggeui\控件类.lua:260:		if 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\控件类.lua:261:			if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\控件类.lua:262:				if not self._宸茬鎾?then
+.\Core\Game\ggeui\控件类.lua:263:				    self._宸茬鎾?= true
+.\Core\Game\ggeui\控件类.lua:264:				    self:鍙戦€佹秷鎭?'纰版挒浜嬩欢')
+.\Core\Game\ggeui\控件类.lua:266:			elseif self._宸茬鎾?then
+.\Core\Game\ggeui\控件类.lua:267:				self._宸茬鎾?= false
+.\Core\Game\ggeui\控件类.lua:268:				self:鍙戦€佹秷鎭?'鍙栨秷纰版挒')
+.\Core\Game\ggeui\控件类.lua:271:		if self._绫诲瀷 == '绐楀彛' then
+.\Core\Game\ggeui\控件类.lua:272:		    if 绫诲瀷 == '宸﹂敭鎸変笅' and self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\控件类.lua:273:		        self._榧犳爣鎸変笅 = true
+.\Core\Game\ggeui\控件类.lua:275:		        self._灞傛 = os.clock() + 1000
+.\Core\Game\ggeui\控件类.lua:276:		        self:鍙栫埗鎺т欢():鎺掑簭()--鍛婅瘔鐖舵帶浠?
+.\Core\Game\ggeui\控件类.lua:278:		    elseif 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\控件类.lua:279:		    	if self._榧犳爣鎸変笅 then
+.\Core\Game\ggeui\控件类.lua:281:		    		self:_娑堟伅浜嬩欢('绐楀彛绉诲姩',self._x,self._y)--鍛婅瘔瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:283:		    	elseif self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\控件类.lua:286:		    elseif 绫诲瀷 == '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\控件类.lua:287:		    	self._榧犳爣鎸変笅 = false
+.\Core\Game\ggeui\控件类.lua:288:		    elseif 绫诲瀷 == '鍙抽敭鎸変笅' and self:妫€鏌ュ儚绱?x,y) then
+.\Core\Game\ggeui\控件类.lua:289:		    	self._榧犳爣鎸変笅 = false
+.\Core\Game\ggeui\控件类.lua:290:		    	self:缃彲瑙?false)
+.\Core\Game\ggeui\控件类.lua:294:		if 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\控件类.lua:297:	    	    self._fx,self._fy = x,y--璁板綍鐖跺潗鏍?
+.\Core\Game\ggeui\控件类.lua:298:	    	    self._鍖呭洿鐩?缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\控件类.lua:299:	    	    --if self._绫诲瀷 == '绐楀彛' then self:_娑堟伅浜嬩欢('绐楀彛绉诲姩',self._x,self._y) end--鍛婅瘔瀛愮獥鍙ｇ殑瀛愭帶浠?
+.\Core\Game\ggeui\控件类.lua:303:	    if self:鍙戦€佹秷鎭?'娑堟伅缁撴潫') then--鎷︽埅鐨勫憿娑堟伅
+.\Core\Game\ggeui\控件类.lua:305:		elseif not self:鏄惁绂佹() and (绫诲瀷 == '榧犳爣绉诲姩' or 绫诲瀷 == '宸﹂敭鎸変笅' or 绫诲瀷 == '宸﹂敭寮硅捣'or 绫诲瀷 == '鍙抽敭鎸変笅' or 绫诲瀷 == '鍙抽敭寮硅捣') then
+.\Core\Game\ggeui\控件类.lua:306:			return self:妫€鏌ュ儚绱?x,y)
+.\Core\Game\ggeui\控件类.lua:312:return GUI鎺т欢绫
+.\Core\Game\ggeui\树形类.lua:1:local 寮曟搸 	 = require("engine")
+.\Core\Game\ggeui\树形类.lua:4:local GUI鏍戝舰绫?= class(super)
+.\Core\Game\ggeui\树形类.lua:6:function GUI鏍戝舰绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\树形类.lua:7:	self._鑺傜偣鍐呭  = {}
+.\Core\Game\ggeui\树形类.lua:8:	self._绮剧伒 		= require("Core/Game/gge_sprite_class")()
+.\Core\Game\ggeui\树形类.lua:9:	self:缃璺?3)
+.\Core\Game\ggeui\树形类.lua:11:function GUI鏍戝舰绫?娣诲姞(鐖剁储寮?鍐呭,绾圭悊,灞曞紑绾圭悊)
+.\Core\Game\ggeui\树形类.lua:13:	t.棰滆壊 		= 0xFFFFFFFF
+.\Core\Game\ggeui\树形类.lua:14:	t.鐖剁储寮?	= 鐖剁储寮?or 0
+.\Core\Game\ggeui\树形类.lua:15:	t.鍐呭 		= 鍐呭
+.\Core\Game\ggeui\树形类.lua:16:	t.绾圭悊 		= 绾圭悊
+.\Core\Game\ggeui\树形类.lua:17:	t.灞曞紑绾圭悊  = 灞曞紑绾圭悊
+.\Core\Game\ggeui\树形类.lua:18:	t.褰撳墠绾圭悊 	= 绾圭悊
+.\Core\Game\ggeui\树形类.lua:19:	t.灞曞紑 		= false
+.\Core\Game\ggeui\树形类.lua:20:	table.insert(self._鑺傜偣鍐呭,t)
+.\Core\Game\ggeui\树形类.lua:21:	t.绱㈠紩 		= #self._鑺傜偣鍐呭
+.\Core\Game\ggeui\树形类.lua:22:	t.tx 		= self:_鍙栧眰鏁?t.绱㈠紩)*20
+.\Core\Game\ggeui\树形类.lua:25:	self:_鏇存柊鍒楄〃()
+.\Core\Game\ggeui\树形类.lua:26:	return t.绱㈠紩
+.\Core\Game\ggeui\树形类.lua:28:function GUI鏍戝舰绫?_鍙栧眰鏁?id)--璁＄畻灞傛暟鏉ヨ绠梮鏄剧ず鍋忕Щ
+.\Core\Game\ggeui\树形类.lua:29:	local	閫掑綊鍑芥暟
+.\Core\Game\ggeui\树形类.lua:30:	local 	灞傛暟 = 0
+.\Core\Game\ggeui\树形类.lua:31:	閫掑綊鍑芥暟 = function (id)
+.\Core\Game\ggeui\树形类.lua:32:		if self._鑺傜偣鍐呭[id].鐖剁储寮?~= 0 then
+.\Core\Game\ggeui\树形类.lua:33:		    灞傛暟 = 灞傛暟 +1
+.\Core\Game\ggeui\树形类.lua:34:		   	閫掑綊鍑芥暟(self._鑺傜偣鍐呭[id].鐖剁储寮?
+.\Core\Game\ggeui\树形类.lua:37:	閫掑綊鍑芥暟(id)
+.\Core\Game\ggeui\树形类.lua:38:	return 灞傛暟
+.\Core\Game\ggeui\树形类.lua:40:function GUI鏍戝舰绫?_鏄惁灞曞紑(id)--鍒ゆ柇鎵€鏈夌埗灞傛槸鍚﹀睍寮€
+.\Core\Game\ggeui\树形类.lua:41:	local 閫掑綊鍑芥暟
+.\Core\Game\ggeui\树形类.lua:42:	local 鏄惁灞曞紑 = true
+.\Core\Game\ggeui\树形类.lua:43:	閫掑綊鍑芥暟 = function (id)
+.\Core\Game\ggeui\树形类.lua:44:		if not self._鑺傜偣鍐呭[id].灞曞紑 then
+.\Core\Game\ggeui\树形类.lua:45:		    鏄惁灞曞紑 =  false
+.\Core\Game\ggeui\树形类.lua:47:		if 鏄惁灞曞紑 and self._鑺傜偣鍐呭[id].鐖剁储寮?~= 0 then
+.\Core\Game\ggeui\树形类.lua:48:		   	閫掑綊鍑芥暟(self._鑺傜偣鍐呭[id].鐖剁储寮?
+.\Core\Game\ggeui\树形类.lua:51:	閫掑綊鍑芥暟(id)
+.\Core\Game\ggeui\树形类.lua:52:	return 鏄惁灞曞紑
+.\Core\Game\ggeui\树形类.lua:54:function GUI鏍戝舰绫?_鏇存柊鍒楄〃()
+.\Core\Game\ggeui\树形类.lua:55:	self._鏄剧ず鏁?= 0
+.\Core\Game\ggeui\树形类.lua:56:	self._鍐呭 = {}
+.\Core\Game\ggeui\树形类.lua:57:	for i,v in ipairs(self._鑺傜偣鍐呭) do
+.\Core\Game\ggeui\树形类.lua:58:		if v.鐖剁储寮?== 0 or self:_鏄惁灞曞紑(v.鐖剁储寮? then
+.\Core\Game\ggeui\树形类.lua:59:		    table.insert(self._鍐呭,v)
+.\Core\Game\ggeui\树形类.lua:62:	self._鏄剧ず鏁?= #self._鍐呭
+.\Core\Game\ggeui\树形类.lua:63:	if self._鏄剧ず鏁?> self._鍙樉绀烘暟 then self._鏄剧ず鏁?= self._鍙樉绀烘暟 end
+.\Core\Game\ggeui\树形类.lua:64:    if self._璧峰鏄剧ず + self._鍙樉绀烘暟 > #self._鍐呭 then
+.\Core\Game\ggeui\树形类.lua:65:        self._璧峰鏄剧ず = #self._鍐呭 - self._鍙樉绀烘暟+1
+.\Core\Game\ggeui\树形类.lua:67:    if self._璧峰鏄剧ず <1 then self._璧峰鏄剧ず = 1 end
+.\Core\Game\ggeui\树形类.lua:70:function GUI鏍戝舰绫?_鏄剧ず(x,y)
+.\Core\Game\ggeui\树形类.lua:71:	self:杩愯鐖跺嚱鏁?super,'_鏄剧ず')
+.\Core\Game\ggeui\树形类.lua:72:	--self._鍖呭洿鐩?鏄剧ず()
+.\Core\Game\ggeui\树形类.lua:73:	for i=self._璧峰鏄剧ず,self._璧峰鏄剧ず+self._鏄剧ず鏁?1 do
+.\Core\Game\ggeui\树形类.lua:74:	    self._绮剧伒:缃汗鐞?self._鍐呭[i].褰撳墠绾圭悊):缃尯鍩?0,0,20,20)
+.\Core\Game\ggeui\树形类.lua:75:	    self._绮剧伒:鏄剧ず(self._x+self._鍐呭[i].tx,self._y +(i-self._璧峰鏄剧ず)*self._琛岄珮搴?
+.\Core\Game\ggeui\树形类.lua:76:	    if  self._榧犳爣鎸変笅 and self._绮剧伒:妫€鏌ョ偣(x,y) and 寮曟搸.榧犳爣寮硅捣(KEY.LBUTTON) and self._鍐呭[i].灞曞紑绾圭悊 then
+.\Core\Game\ggeui\树形类.lua:77:	        self._鍐呭[i].灞曞紑 = not self._鍐呭[i].灞曞紑
+.\Core\Game\ggeui\树形类.lua:78:	        self._鍐呭[i].褰撳墠绾圭悊 = self._鍐呭[i].灞曞紑 and self._鍐呭[i].灞曞紑绾圭悊 or self._鍐呭[i].绾圭悊
+.\Core\Game\ggeui\树形类.lua:79:	        if i == self._璧峰鏄剧ず+self._鏄剧ず鏁?1 then
+.\Core\Game\ggeui\树形类.lua:80:	            self._璧峰鏄剧ず = i
+.\Core\Game\ggeui\树形类.lua:82:	        self:_鏇存柊鍒楄〃()
+.\Core\Game\ggeui\树形类.lua:83:	        self._榧犳爣鎸変笅 	= false
+.\Core\Game\ggeui\树形类.lua:88:function GUI鏍戝舰绫?_娑堟伅浜嬩欢(a,x,y,婊氬姩鍊?
+.\Core\Game\ggeui\树形类.lua:89:	local ret = self:杩愯鐖跺嚱鏁?super,'_娑堟伅浜嬩欢',a,x,y,婊氬姩鍊?
+.\Core\Game\ggeui\树形类.lua:90:	if a ==  '宸﹂敭鎸変笅'and self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\树形类.lua:91:		self._榧犳爣鎸変笅 	= true
+.\Core\Game\ggeui\树形类.lua:93:	elseif a ==  '鍙抽敭鎸変笅' or a ==  '鍙抽敭寮硅捣' then
+.\Core\Game\ggeui\树形类.lua:94:		return self:妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\树形类.lua:99:return GUI鏍戝舰绫
+.\Core\Game\ggeui\滑块类.lua:3:local GUI婊戝潡绫?= class(super)
+.\Core\Game\ggeui\滑块类.lua:5:function GUI婊戝潡绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\滑块类.lua:6:	self._绫诲瀷 		= '绔栧舰婊戝潡'
+.\Core\Game\ggeui\滑块类.lua:7:	self._浣嶇疆 		= 1
+.\Core\Game\ggeui\滑块类.lua:10:	self._瀹藉害 		= 瀹藉害 or 10
+.\Core\Game\ggeui\滑块类.lua:11:	self._楂樺害 		= 楂樺害 or 10
+.\Core\Game\ggeui\滑块类.lua:12:	self._婊戝潡楂樺害 	= 0
+.\Core\Game\ggeui\滑块类.lua:13:	self._婊戝潡瀹藉害 	= 0
+.\Core\Game\ggeui\滑块类.lua:14:	self._鏈€澶у€?	= 100
+.\Core\Game\ggeui\滑块类.lua:15:	self._鏈€灏忓€?	= 1
+.\Core\Game\ggeui\滑块类.lua:16:	self._鍖呭洿鐩?缃腑蹇?-self._px,-self._py)
+.\Core\Game\ggeui\滑块类.lua:17:	self._鍖呭洿鐩?缃楂?self._瀹藉害,self._楂樺害)
+.\Core\Game\ggeui\滑块类.lua:19:function GUI婊戝潡绫?鍙栦綅缃?)
+.\Core\Game\ggeui\滑块类.lua:20:	return  self._浣嶇疆
+.\Core\Game\ggeui\滑块类.lua:22:function GUI婊戝潡绫?缃綅缃?v)
+.\Core\Game\ggeui\滑块类.lua:23:	self:_鏇存柊浣嶇疆(self._浣嶇疆/self._鏈€澶у€?self._瀹藉害,self._浣嶇疆/self._鏈€澶у€?self._楂樺害)
+.\Core\Game\ggeui\滑块类.lua:24:	self._浣嶇疆 = v
+.\Core\Game\ggeui\滑块类.lua:26:function GUI婊戝潡绫?缃粦鍧楅珮搴?v)
+.\Core\Game\ggeui\滑块类.lua:27:	self._婊戝潡楂樺害 = v
+.\Core\Game\ggeui\滑块类.lua:29:function GUI婊戝潡绫?缃粦鍧楀搴?v)
+.\Core\Game\ggeui\滑块类.lua:30:	self._婊戝潡瀹藉害 = v
+.\Core\Game\ggeui\滑块类.lua:32:function GUI婊戝潡绫?_鏇存柊浣嶇疆(x,y)
+.\Core\Game\ggeui\滑块类.lua:33:	if self._绫诲瀷 == '绔栧舰婊戝潡' then
+.\Core\Game\ggeui\滑块类.lua:34:		self._浣嶇疆 = math.floor(y/self._楂樺害*self._鏈€澶у€?
+.\Core\Game\ggeui\滑块类.lua:35:		if y < 0 then y = 0;self._浣嶇疆 = self._鏈€灏忓€?end
+.\Core\Game\ggeui\滑块类.lua:36:	    if y > self._楂樺害-self._婊戝潡楂樺害 then y = self._楂樺害-self._婊戝潡楂樺害;self._浣嶇疆 = self._鏈€澶у€?end
+.\Core\Game\ggeui\滑块类.lua:37:	    self._绮剧伒:缃腑蹇?0,-y)
+.\Core\Game\ggeui\滑块类.lua:39:		self._浣嶇疆 = math.floor(x/self._瀹藉害*self._鏈€澶у€?
+.\Core\Game\ggeui\滑块类.lua:40:		if x <0 then x = 0;self._浣嶇疆 = self._鏈€灏忓€?end
+.\Core\Game\ggeui\滑块类.lua:41:	    if x > self._瀹藉害-self._婊戝潡瀹藉害 then x = self._瀹藉害-self._婊戝潡瀹藉害;self._浣嶇疆 = self._鏈€澶у€?end
+.\Core\Game\ggeui\滑块类.lua:42:	    self._绮剧伒:缃腑蹇?-x,0)
+.\Core\Game\ggeui\滑块类.lua:44:	self:鍙戦€佹秷鎭?'浣嶇疆鏀瑰彉',self._浣嶇疆)
+.\Core\Game\ggeui\滑块类.lua:46:function GUI婊戝潡绫?_娑堟伅浜嬩欢(绫诲瀷,x,y)
+.\Core\Game\ggeui\滑块类.lua:47:	local ret = self:杩愯鐖跺嚱鏁?super,'_娑堟伅浜嬩欢',绫诲瀷,x,y)
+.\Core\Game\ggeui\滑块类.lua:48:	if 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\滑块类.lua:49:		if self._鐘舵€?== 2 then
+.\Core\Game\ggeui\滑块类.lua:50:			local py = y-self._y-self._婊戝潡楂樺害/2--榧犳爣鍧愭爣-婊戝潡鍧愭爣-婊戝潡澶у皬
+.\Core\Game\ggeui\滑块类.lua:51:			local px = x-self._x-self._婊戝潡瀹藉害/2
+.\Core\Game\ggeui\滑块类.lua:52:			self:_鏇存柊浣嶇疆(px,py)
+.\Core\Game\ggeui\滑块类.lua:53:			--self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\滑块类.lua:55:	elseif 绫诲瀷 == '宸﹂敭鎸変笅' then
+.\Core\Game\ggeui\滑块类.lua:56:		if self._鍖呭洿鐩?妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\滑块类.lua:57:			local py = y-self._y-self._婊戝潡楂樺害/2
+.\Core\Game\ggeui\滑块类.lua:58:			local px = x-self._x-self._婊戝潡瀹藉害/2
+.\Core\Game\ggeui\滑块类.lua:59:			self:_鏇存柊浣嶇疆(px,py)
+.\Core\Game\ggeui\滑块类.lua:62:	elseif 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\滑块类.lua:63:		self._鍖呭洿鐩?缃潗鏍?x,y)
+.\Core\Game\ggeui\滑块类.lua:64:	elseif 绫诲瀷 == '鍙抽敭鎸変笅' or 绫诲瀷 == '鍙抽敭寮硅捣'  then
+.\Core\Game\ggeui\滑块类.lua:65:		return self._鍖呭洿鐩?妫€鏌ョ偣(x,y)
+.\Core\Game\ggeui\滑块类.lua:70:return GUI婊戝潡绫
+.\Core\Game\ggeui\网格类.lua:2:local GUI缃戞牸绫?= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\网格类.lua:4:function GUI缃戞牸绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\网格类.lua:7:	self._琛岃窛 		= 1
+.\Core\Game\ggeui\网格类.lua:8:	self._鍒楄窛 		= 1
+.\Core\Game\ggeui\网格类.lua:9:	self._鏍煎瓙瀹?	= 32
+.\Core\Game\ggeui\网格类.lua:10:	self._鏍煎瓙楂?	= 32
+.\Core\Game\ggeui\网格类.lua:11:	self._琛屾暟 		= 1
+.\Core\Game\ggeui\网格类.lua:12:	self._鍒楁暟 		= 1
+.\Core\Game\ggeui\网格类.lua:13:	self._鍐呭  		= {}
+.\Core\Game\ggeui\网格类.lua:14:	self._绮剧伒 		= require("Core/Game/gge_sprite_class")()
+.\Core\Game\ggeui\网格类.lua:15:	self._鏍煎瓙 		= {}
+.\Core\Game\ggeui\网格类.lua:16:	self._鍖呭洿鐩?缃腑蹇?-self._px,-self._py)
+.\Core\Game\ggeui\网格类.lua:18:function GUI缃戞牸绫?缃牸瀛愬楂?a,b)
+.\Core\Game\ggeui\网格类.lua:19:	self._鏍煎瓙瀹?	= a
+.\Core\Game\ggeui\网格类.lua:20:	self._鏍煎瓙楂?	= b
+.\Core\Game\ggeui\网格类.lua:22:function GUI缃戞牸绫?缃鍒楅棿璺?a,b)
+.\Core\Game\ggeui\网格类.lua:23:	self._琛岃窛 		= a
+.\Core\Game\ggeui\网格类.lua:24:	self._鍒楄窛 		= b
+.\Core\Game\ggeui\网格类.lua:26:function GUI缃戞牸绫?缃鍒楁暟(a,b)
+.\Core\Game\ggeui\网格类.lua:27:	self._琛屾暟 		= a
+.\Core\Game\ggeui\网格类.lua:28:	self._鍒楁暟 		= b
+.\Core\Game\ggeui\网格类.lua:29:	for h=1,self._琛屾暟 do
+.\Core\Game\ggeui\网格类.lua:30:		for l=1,self._鍒楁暟 do
+.\Core\Game\ggeui\网格类.lua:31:			local b = require("gge_bounding_box")(0,0,self._鏍煎瓙瀹?self._鏍煎瓙楂?
+.\Core\Game\ggeui\网格类.lua:32:			b:缃腑蹇?-((l-1)*(self._鏍煎瓙瀹?self._鍒楄窛)+self._px), -((h-1)*(self._鏍煎瓙楂?self._琛岃窛)+self._py))
+.\Core\Game\ggeui\网格类.lua:33:			table.insert(self._鏍煎瓙, b)
+.\Core\Game\ggeui\网格类.lua:37:function GUI缃戞牸绫?缃唴瀹?i,t)
+.\Core\Game\ggeui\网格类.lua:38:	self._鍐呭[i] 	= t
+.\Core\Game\ggeui\网格类.lua:40:function GUI缃戞牸绫?鍙栨牸瀛愬潗鏍?id)
+.\Core\Game\ggeui\网格类.lua:41:	return self._鏍煎瓙[id]:鍙栧潗鏍?)
+.\Core\Game\ggeui\网格类.lua:43:function GUI缃戞牸绫?娓呯┖()
+.\Core\Game\ggeui\网格类.lua:44:	self._鍐呭 	= {}
+.\Core\Game\ggeui\网格类.lua:46:function GUI缃戞牸绫?_鏄剧ず(a,b)
+.\Core\Game\ggeui\网格类.lua:48:	for i,v in ipairs(self._鏍煎瓙) do
+.\Core\Game\ggeui\网格类.lua:49:		if self._璋冭瘯 then v:鏄剧ず() end
+.\Core\Game\ggeui\网格类.lua:50:		if self._鍐呭[i]  then
+.\Core\Game\ggeui\网格类.lua:51:			if tostring(self._鍐呭[i]) == 'ggeTexture' then
+.\Core\Game\ggeui\网格类.lua:52:			    self._绮剧伒:缃汗鐞?self._鍐呭[i])
+.\Core\Game\ggeui\网格类.lua:53:			    self._绮剧伒:鏄剧ず(v:鍙栧潗鏍?))
+.\Core\Game\ggeui\网格类.lua:54:			elseif self._鍐呭[i].鏄剧ず then
+.\Core\Game\ggeui\网格类.lua:55:			    self._鍐呭[i]:鏄剧ず(v:鍙栧潗鏍?))
+.\Core\Game\ggeui\网格类.lua:57:			if self.瀛愭樉绀?then self:瀛愭樉绀?i,v:鍙栧潗鏍?)) end
+.\Core\Game\ggeui\网格类.lua:60:	if self._璋冭瘯 then self._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\网格类.lua:62:function GUI缃戞牸绫?_娑堟伅浜嬩欢(绫诲瀷,x,y)
+.\Core\Game\ggeui\网格类.lua:64:	if 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\网格类.lua:66:		self._鍖呭洿鐩?缃潗鏍?x,y)
+.\Core\Game\ggeui\网格类.lua:67:		for i,v in ipairs(self._鏍煎瓙) do
+.\Core\Game\ggeui\网格类.lua:68:			v:缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\网格类.lua:70:	elseif 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\网格类.lua:71:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\网格类.lua:72:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\网格类.lua:73:			for i,v in ipairs(self._鏍煎瓙) do
+.\Core\Game\ggeui\网格类.lua:74:				if v:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\网格类.lua:75:					if self._褰撳墠鏍煎瓙 ~= i then
+.\Core\Game\ggeui\网格类.lua:76:						if self._褰撳墠鏍煎瓙 then self:鍙戦€佹秷鎭?'鏍煎瓙鍙栨秷纰版挒',self._褰撳墠鏍煎瓙) end
+.\Core\Game\ggeui\网格类.lua:77:						self._褰撳墠鏍煎瓙 = i
+.\Core\Game\ggeui\网格类.lua:78:					    self:鍙戦€佹秷鎭?'鏍煎瓙纰版挒',i)
+.\Core\Game\ggeui\网格类.lua:84:		if self._褰撳墠鏍煎瓙 then self:鍙戦€佹秷鎭?'鏍煎瓙鍙栨秷纰版挒',self._褰撳墠鏍煎瓙);self._褰撳墠鏍煎瓙=nil end
+.\Core\Game\ggeui\网格类.lua:85:	elseif 绫诲瀷 == '宸﹂敭鎸変笅' then
+.\Core\Game\ggeui\网格类.lua:86:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\网格类.lua:87:			self._榧犳爣鎸変笅 = true
+.\Core\Game\ggeui\网格类.lua:88:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\网格类.lua:91:	elseif 绫诲瀷 == '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\网格类.lua:92:		if self._榧犳爣鎸変笅 then
+.\Core\Game\ggeui\网格类.lua:93:			self._榧犳爣鎸変笅 = false
+.\Core\Game\ggeui\网格类.lua:94:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\网格类.lua:96:	elseif 绫诲瀷 == '鍙抽敭鎸変笅' or 绫诲瀷 == '鍙抽敭寮硅捣' then
+.\Core\Game\ggeui\网格类.lua:97:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\网格类.lua:98:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\网格类.lua:102:		self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\网格类.lua:105:return GUI缃戞牸绫
+.\Core\Game\ggeui\自适应类.lua:2:local GUI鑷€傚簲绫?= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\自适应类.lua:4:function GUI鑷€傚簲绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害)
+.\Core\Game\ggeui\自适应类.lua:5:	self.绾圭悊琛?	= {}
+.\Core\Game\ggeui\自适应类.lua:8:	self._鍖呭洿鐩?缃腑蹇?-self._px,-self._py)
+.\Core\Game\ggeui\自适应类.lua:10:		self.绾圭悊琛╗i] = require("Core/Game/gge_sprite_class")()
+.\Core\Game\ggeui\自适应类.lua:13:function GUI鑷€傚簲绫?缃楂?w,h)
+.\Core\Game\ggeui\自适应类.lua:14:	self._瀹藉害 		= w
+.\Core\Game\ggeui\自适应类.lua:15:	self._楂樺害 		= h
+.\Core\Game\ggeui\自适应类.lua:16:	self._鍖呭洿鐩?缃楂?w,h)
+.\Core\Game\ggeui\自适应类.lua:17:	local 鍋忕Щ = self.绾圭悊琛╗1]:鍙栧搴?)
+.\Core\Game\ggeui\自适应类.lua:18:	local 鍋忕Щ2 = 鍋忕Щ*2
+.\Core\Game\ggeui\自适应类.lua:19:	self.绾圭悊琛╗3]:缃腑蹇?-self._瀹藉害+鍋忕Щ,0)--鍙充笂
+.\Core\Game\ggeui\自适应类.lua:20:	self.绾圭悊琛╗6]:缃腑蹇?-self._瀹藉害+鍋忕Щ,-鍋忕Щ)--鍙宠竟
+.\Core\Game\ggeui\自适应类.lua:21:	self.绾圭悊琛╗7]:缃腑蹇?0,-self._楂樺害+鍋忕Щ)--宸︿笅
+.\Core\Game\ggeui\自适应类.lua:22:	self.绾圭悊琛╗8]:缃腑蹇?-鍋忕Щ,-self._楂樺害+鍋忕Щ)--涓嬭竟
+.\Core\Game\ggeui\自适应类.lua:23:	self.绾圭悊琛╗9]:缃腑蹇?-self._瀹藉害+鍋忕Щ,-self._楂樺害+鍋忕Щ)--鍙充笅
+.\Core\Game\ggeui\自适应类.lua:25:	self.绾圭悊琛╗2]:缃尯鍩?0,0,self._瀹藉害-鍋忕Щ2,鍋忕Щ)
+.\Core\Game\ggeui\自适应类.lua:26:	self.绾圭悊琛╗4]:缃尯鍩?0,0,鍋忕Щ,self._楂樺害-鍋忕Щ2)
+.\Core\Game\ggeui\自适应类.lua:27:	self.绾圭悊琛╗5]:缃尯鍩?0,0,self._瀹藉害-鍋忕Щ2,self._楂樺害-鍋忕Щ2)
+.\Core\Game\ggeui\自适应类.lua:28:	self.绾圭悊琛╗6]:缃尯鍩?0,0,鍋忕Щ,self._楂樺害-鍋忕Щ2)
+.\Core\Game\ggeui\自适应类.lua:29:	self.绾圭悊琛╗8]:缃尯鍩?0,0,self._瀹藉害-鍋忕Щ2,鍋忕Щ)
+.\Core\Game\ggeui\自适应类.lua:31:function GUI鑷€傚簲绫?缃乏涓婄汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:32:	self.绾圭悊琛╗1]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:34:function GUI鑷€傚簲绫?缃彸涓婄汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:35:	self.绾圭悊琛╗3]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:36:	self.绾圭悊琛╗3]:缃腑蹇?-self._瀹藉害+绾圭悊:鍙栧搴?),0)--鍙充笂
+.\Core\Game\ggeui\自适应类.lua:38:function GUI鑷€傚簲绫?缃乏涓嬬汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:39:	self.绾圭悊琛╗7]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:40:	self.绾圭悊琛╗7]:缃腑蹇?0,-self._楂樺害+绾圭悊:鍙栭珮搴?))--宸︿笅
+.\Core\Game\ggeui\自适应类.lua:42:function GUI鑷€傚簲绫?缃彸涓嬬汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:43:	self.绾圭悊琛╗9]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:44:	self.绾圭悊琛╗9]:缃腑蹇?-self._瀹藉害+绾圭悊:鍙栧搴?),-self._楂樺害+绾圭悊:鍙栭珮搴?))--鍙充笅
+.\Core\Game\ggeui\自适应类.lua:46:function GUI鑷€傚簲绫?缃笂杈圭汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:47:	self.绾圭悊琛╗2]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:48:	self.绾圭悊琛╗2]:缃腑蹇?-绾圭悊:鍙栧搴?),0)
+.\Core\Game\ggeui\自适应类.lua:49:	self.绾圭悊琛╗2]:缃尯鍩?0,0,self._瀹藉害-绾圭悊:鍙栧搴?)*2,绾圭悊:鍙栭珮搴?))
+.\Core\Game\ggeui\自适应类.lua:51:function GUI鑷€傚簲绫?缃笅杈圭汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:52:	self.绾圭悊琛╗8]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:53:	self.绾圭悊琛╗8]:缃腑蹇?-绾圭悊:鍙栧搴?),-self._楂樺害+绾圭悊:鍙栭珮搴?))--涓嬭竟
+.\Core\Game\ggeui\自适应类.lua:54:	self.绾圭悊琛╗8]:缃尯鍩?0,0,self._瀹藉害-绾圭悊:鍙栧搴?)*2,绾圭悊:鍙栭珮搴?))
+.\Core\Game\ggeui\自适应类.lua:56:function GUI鑷€傚簲绫?缃乏杈圭汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:57:	self.绾圭悊琛╗4]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:58:	self.绾圭悊琛╗4]:缃腑蹇?0,-绾圭悊:鍙栭珮搴?))
+.\Core\Game\ggeui\自适应类.lua:59:	self.绾圭悊琛╗4]:缃尯鍩?0,0,绾圭悊:鍙栧搴?),self._楂樺害-绾圭悊:鍙栭珮搴?)*2)
+.\Core\Game\ggeui\自适应类.lua:61:function GUI鑷€傚簲绫?缃彸杈圭汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:62:	self.绾圭悊琛╗6]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:63:	self.绾圭悊琛╗6]:缃腑蹇?-self._瀹藉害+绾圭悊:鍙栧搴?),-绾圭悊:鍙栭珮搴?))--鍙宠竟
+.\Core\Game\ggeui\自适应类.lua:64:	self.绾圭悊琛╗6]:缃尯鍩?0,0,绾圭悊:鍙栧搴?),self._楂樺害-绾圭悊:鍙栭珮搴?)*2)
+.\Core\Game\ggeui\自适应类.lua:66:function GUI鑷€傚簲绫?缃腑闂寸汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:67:	self.绾圭悊琛╗5]:缃汗鐞?绾圭悊)
+.\Core\Game\ggeui\自适应类.lua:68:	self.绾圭悊琛╗5]:缃腑蹇?-绾圭悊:鍙栧搴?),-绾圭悊:鍙栭珮搴?))
+.\Core\Game\ggeui\自适应类.lua:69:	self.绾圭悊琛╗5]:缃尯鍩?0,0,self._瀹藉害-绾圭悊:鍙栧搴?)*2,self._楂樺害-绾圭悊:鍙栭珮搴?)*2)
+.\Core\Game\ggeui\自适应类.lua:71:function GUI鑷€傚簲绫?_鏄剧ず()
+.\Core\Game\ggeui\自适应类.lua:73:		self.绾圭悊琛╗i]:鏄剧ず(self._x,self._y)
+.\Core\Game\ggeui\自适应类.lua:75:	--self._鍖呭洿鐩?鏄剧ず()
+.\Core\Game\ggeui\自适应类.lua:77:function GUI鑷€傚簲绫?_娑堟伅浜嬩欢(绫诲瀷,x,y)
+.\Core\Game\ggeui\自适应类.lua:78:	if 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\自适应类.lua:80:		self._鍖呭洿鐩?缃潗鏍?x,y)
+.\Core\Game\ggeui\自适应类.lua:83:return GUI鑷€傚簲绫
+.\Core\Game\ggeui\输入类.lua:2:local 寮曟搸 	 = require("engine")
+.\Core\Game\ggeui\输入类.lua:3:local F鍑芥暟  = require("ffi_function")
+.\Core\Game\ggeui\输入类.lua:4:local GUI杈撳叆绫?= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\输入类.lua:5:rawset(GUI杈撳叆绫? '鍒楄〃', {})
+.\Core\Game\ggeui\输入类.lua:8:local 杈撳叆淇℃伅
+.\Core\Game\ggeui\输入类.lua:9:--GUI杈撳叆绫?鍒楄〃 = {}--鍏ㄥ眬杈撳叆鎺т欢
+.\Core\Game\ggeui\输入类.lua:11:local function _鍒嗗壊瀛楃(str,tv,ltv,idx,size)
+.\Core\Game\ggeui\输入类.lua:38:function GUI杈撳叆绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害,鏍?棰滆壊)
+.\Core\Game\ggeui\输入类.lua:40:		tp = 鏍?
+.\Core\Game\ggeui\输入类.lua:45:	self._瀹藉害 		= 瀹藉害 or 200
+.\Core\Game\ggeui\输入类.lua:46:	self._楂樺害 		= 楂樺害 or 16
+.\Core\Game\ggeui\输入类.lua:47:	self._绫诲瀷 		= '杈撳叆'
+.\Core\Game\ggeui\输入类.lua:48:	self._鏂囧瓧 		= require("gge_text_class")()
+.\Core\Game\ggeui\输入类.lua:49:	self._鏂囧瓧澶у皬 	= self._鏂囧瓧:鍙栧ぇ灏?)
+.\Core\Game\ggeui\输入类.lua:50:	self._鍏夋爣 		= require("Core/Game/gge_sprite_class")(0,0,0,2,self._楂樺害):缃鑹?0xFFFF0000)
+.\Core\Game\ggeui\输入类.lua:51:	self._閫変腑绮剧伒 	= require("Core/Game/gge_sprite_class")(0,0,0,0,self._楂樺害):缃鑹?0xFF0000FF)
+.\Core\Game\ggeui\输入类.lua:52:	self._閫変腑 		= false --鏄惁閫変腑鏂囨湰
+.\Core\Game\ggeui\输入类.lua:53:	self._鎸変笅鍋忕Щ 	= 0
+.\Core\Game\ggeui\输入类.lua:54:	self._鎸変笅浣嶇疆 	= 0
+.\Core\Game\ggeui\输入类.lua:55:	self._闂儊闂撮殧 	= 0.6
+.\Core\Game\ggeui\输入类.lua:56:	self._闂儊璁℃椂 	= 0
+.\Core\Game\ggeui\输入类.lua:57:	self._杈撳叆鍚嶇О = 鏍囪
+.\Core\Game\ggeui\输入类.lua:58:	self._鍏夋爣鍙 	= false
+.\Core\Game\ggeui\输入类.lua:59:	self._鍐呭 		= {}--璁板綍瀛楃
+.\Core\Game\ggeui\输入类.lua:60:	self._鍐呭闀垮害 	= {}--璁板綍瀛楃闀垮害
+.\Core\Game\ggeui\输入类.lua:61:	self._瀛楃鎬绘暟 	= 0 --璁板綍闄愬埗瀛楁暟
+.\Core\Game\ggeui\输入类.lua:62:	self._鏈€澶у瓧绗︽暟 = math.floor(self._瀹藉害/(self._鏂囧瓧澶у皬/2))
+.\Core\Game\ggeui\输入类.lua:63:	self._闀垮害 		= 0 --鍏夋爣鍋忕Щ
+.\Core\Game\ggeui\输入类.lua:64:	self._闄愬埗瀛楁暟 	= 999
+.\Core\Game\ggeui\输入类.lua:66:	self._鍏夋爣鍋忕Щ 	= 0
+.\Core\Game\ggeui\输入类.lua:67:	self._鍏夋爣浣嶇疆 	= 1
+.\Core\Game\ggeui\输入类.lua:68:	self._璧峰浣嶇疆 	= 1
+.\Core\Game\ggeui\输入类.lua:69:	self._缁撴潫浣嶇疆  = 1
+.\Core\Game\ggeui\输入类.lua:70:	self._鏄剧ず鍐呭 	= ""
+.\Core\Game\ggeui\输入类.lua:72:	self._棰滆壊 		= 棰滆壊 or 0xFFFFFFFF
+.\Core\Game\ggeui\输入类.lua:73:	self._杈撳叆妯″紡 	= 0
+.\Core\Game\ggeui\输入类.lua:74:	self._杈撳叆鐒︾偣 	= false
+.\Core\Game\ggeui\输入类.lua:75:	self._瀵嗙爜绗﹀彿 	= "*"
+.\Core\Game\ggeui\输入类.lua:76:	if 棰滆壊 ~= nil then
+.\Core\Game\ggeui\输入类.lua:77:		self:缃厜鏍囬鑹?棰滆壊)
+.\Core\Game\ggeui\输入类.lua:79:	    self:缃枃瀛楅鑹?棰滆壊)
+.\Core\Game\ggeui\输入类.lua:82:function GUI杈撳叆绫?缃枃瀛?(v)
+.\Core\Game\ggeui\输入类.lua:83:	local 瀛椾綋璺緞 = "wdf/font/simsun.ttc"
+.\Core\Game\ggeui\输入类.lua:84:	local 鏂囦欢 = io.open(瀛椾綋璺緞, "rb")
+.\Core\Game\ggeui\输入类.lua:85:	if 鏂囦欢 ~= nil then
+.\Core\Game\ggeui\输入类.lua:86:		鏂囦欢:close()
+.\Core\Game\ggeui\输入类.lua:88:		瀛椾綋璺緞 = "wdf/font/STSONG.TTF"
+.\Core\Game\ggeui\输入类.lua:90:	self._鏂囧瓧 = require("gge_text_class")(瀛椾綋璺緞, 16,false,false,true)
+.\Core\Game\ggeui\输入类.lua:91:	self._棰滆壊 = 4294967295
+.\Core\Game\ggeui\输入类.lua:92:	self._鏂囧瓧澶у皬 = self._鏂囧瓧:鍙栧ぇ灏?)
+.\Core\Game\ggeui\输入类.lua:95:function GUI杈撳叆绫?鍙栨枃瀛?)
+.\Core\Game\ggeui\输入类.lua:96:	return self._鏂囧瓧
+.\Core\Game\ggeui\输入类.lua:98:function GUI杈撳叆绫?缃枃瀛?v)
+.\Core\Game\ggeui\输入类.lua:99:	self._鏂囧瓧 = v
+.\Core\Game\ggeui\输入类.lua:100:	self._鏂囧瓧澶у皬 	= self._鏂囧瓧:鍙栧ぇ灏?)
+.\Core\Game\ggeui\输入类.lua:103:function GUI杈撳叆绫?缃琛?v)
+.\Core\Game\ggeui\输入类.lua:104:	self.澶氳=v
+.\Core\Game\ggeui\输入类.lua:106:function GUI杈撳叆绫?鍙栧厜鏍囩簿鐏?)
+.\Core\Game\ggeui\输入类.lua:107:	return self._鍏夋爣
+.\Core\Game\ggeui\输入类.lua:109:function GUI杈撳叆绫?缃厜鏍囩簿鐏?v)
+.\Core\Game\ggeui\输入类.lua:110:	self._鍏夋爣 = v
+.\Core\Game\ggeui\输入类.lua:113:function GUI杈撳叆绫?鍙栭€変腑绮剧伒()
+.\Core\Game\ggeui\输入类.lua:114:	return self._閫変腑绮剧伒
+.\Core\Game\ggeui\输入类.lua:116:function GUI杈撳叆绫?缃€変腑绮剧伒(v)
+.\Core\Game\ggeui\输入类.lua:117:	self._閫変腑绮剧伒 = v
+.\Core\Game\ggeui\输入类.lua:120:function GUI杈撳叆绫?缃甯告ā寮?)
+.\Core\Game\ggeui\输入类.lua:121:	self._杈撳叆妯″紡 = 0
+.\Core\Game\ggeui\输入类.lua:124:function GUI杈撳叆绫?缃瘑鐮佹ā寮?v)
+.\Core\Game\ggeui\输入类.lua:125:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,1)
+.\Core\Game\ggeui\输入类.lua:126:	self._瀵嗙爜绗﹀彿 = v or "*"
+.\Core\Game\ggeui\输入类.lua:129:function GUI杈撳叆绫?缃暟瀛楁ā寮?)
+.\Core\Game\ggeui\输入类.lua:130:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,2)
+.\Core\Game\ggeui\输入类.lua:133:function GUI杈撳叆绫?缃嫳鏂囨ā寮?)
+.\Core\Game\ggeui\输入类.lua:134:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,4)
+.\Core\Game\ggeui\输入类.lua:137:function GUI杈撳叆绫?缃皬鏁版ā寮?)
+.\Core\Game\ggeui\输入类.lua:138:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,8)
+.\Core\Game\ggeui\输入类.lua:141:function GUI杈撳叆绫?缃檺鍒跺瓧鏁?v)
+.\Core\Game\ggeui\输入类.lua:142:	self._闄愬埗瀛楁暟 = v
+.\Core\Game\ggeui\输入类.lua:145:function GUI杈撳叆绫?缃厜鏍囬鑹?v)
+.\Core\Game\ggeui\输入类.lua:147:	self._鍏夋爣 		= require("Core/Game/gge_sprite_class")(0,0,0,1,self._楂樺害):缃鑹?v)
+.\Core\Game\ggeui\输入类.lua:149:function GUI杈撳叆绫?缃厜鏍囬鑹?(v,w)
+.\Core\Game\ggeui\输入类.lua:151:	self._鍏夋爣 		= require("Core/Game/gge_sprite_class")(0,0,0,1,w):缃鑹?v)
+.\Core\Game\ggeui\输入类.lua:155:function GUI杈撳叆绫?缃枃瀛楅鑹?v)
+.\Core\Game\ggeui\输入类.lua:156:	self._棰滆壊 = v
+.\Core\Game\ggeui\输入类.lua:158:function GUI杈撳叆绫?灞忚斀蹇嵎閿?v)
+.\Core\Game\ggeui\输入类.lua:159:	self._灞忚斀蹇嵎 = v
+.\Core\Game\ggeui\输入类.lua:161:function GUI杈撳叆绫?缃劍鐐?v)
+.\Core\Game\ggeui\输入类.lua:162:	self._杈撳叆鐒︾偣 	= v
+.\Core\Game\ggeui\输入类.lua:164:		for i,v in ipairs(GUI杈撳叆绫?鍒楄〃) do
+.\Core\Game\ggeui\输入类.lua:166:			    v:缃劍鐐?false)
+.\Core\Game\ggeui\输入类.lua:169:		self._鍏夋爣鍙 	= true
+.\Core\Game\ggeui\输入类.lua:171:		self._鍏夋爣鍙 	= false
+.\Core\Game\ggeui\输入类.lua:172:		self._閫変腑 = false
+.\Core\Game\ggeui\输入类.lua:173:		self._閫変腑绮剧伒:缃尯鍩?0,0,0,self._楂樺害)
+.\Core\Game\ggeui\输入类.lua:177:function GUI杈撳叆绫?娣诲姞鏂囨湰(v)
+.\Core\Game\ggeui\输入类.lua:178:	self._鍏夋爣浣嶇疆 = _鍒嗗壊瀛楃(v,self._鍐呭,self._鍐呭闀垮害,self._鍏夋爣浣嶇疆,self._鏂囧瓧澶у皬)--鍒嗗壊骞跺姞鍏?
+.\Core\Game\ggeui\输入类.lua:179:	self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:181:function GUI杈撳叆绫?缃枃鏈?v)
+.\Core\Game\ggeui\输入类.lua:183:		self._鍐呭 = {}
+.\Core\Game\ggeui\输入类.lua:184:		self._鍐呭闀垮害 = {}
+.\Core\Game\ggeui\输入类.lua:185:		self._鍏夋爣浣嶇疆 = _鍒嗗壊瀛楃(v,self._鍐呭,self._鍐呭闀垮害,1,self._鏂囧瓧澶у皬)--鍒嗗壊骞跺姞鍏?
+.\Core\Game\ggeui\输入类.lua:186:		self._璧峰浣嶇疆 = self._鍏夋爣浣嶇疆
+.\Core\Game\ggeui\输入类.lua:187:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:189:	--se = self._闀垮害
+.\Core\Game\ggeui\输入类.lua:192:function GUI杈撳叆绫?鍙栨枃鏈?)
+.\Core\Game\ggeui\输入类.lua:193:	return table.concat(self._鍐呭)
+.\Core\Game\ggeui\输入类.lua:195:function GUI杈撳叆绫?鍙栭€変腑鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:196:	if bit.band(self._杈撳叆妯″紡,1) ~= 1 then--瀵嗙爜妯″紡
+.\Core\Game\ggeui\输入类.lua:197:		if self._鎸変笅浣嶇疆 > self._鍏夋爣浣嶇疆 then
+.\Core\Game\ggeui\输入类.lua:198:		    self._鎸変笅浣嶇疆,self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆,self._鎸変笅浣嶇疆
+.\Core\Game\ggeui\输入类.lua:200:		return table.concat(self._鍐呭,nil,self._鎸変笅浣嶇疆,self._鍏夋爣浣嶇疆-1)
+.\Core\Game\ggeui\输入类.lua:203:function GUI杈撳叆绫?_鏇存柊(dt,x,y)
+.\Core\Game\ggeui\输入类.lua:204:	if not self._绂佹 then
+.\Core\Game\ggeui\输入类.lua:205:		if self._杈撳叆鐒︾偣 then--鍏夋爣闂儊璁＄畻
+.\Core\Game\ggeui\输入类.lua:206:			self._闂儊璁℃椂 = self._闂儊璁℃椂 +dt
+.\Core\Game\ggeui\输入类.lua:207:			if self._闂儊璁℃椂 >= self._闂儊闂撮殧 then
+.\Core\Game\ggeui\输入类.lua:208:				self._闂儊璁℃椂  = 0
+.\Core\Game\ggeui\输入类.lua:209:			    self._鍏夋爣鍙 = not self._鍏夋爣鍙
+.\Core\Game\ggeui\输入类.lua:214:function GUI杈撳叆绫?_鏄剧ず(x,y)
+.\Core\Game\ggeui\输入类.lua:215:	self._閫変腑绮剧伒:鏄剧ず(self._x+self._鎸変笅鍋忕Щ,self._y)
+.\Core\Game\ggeui\输入类.lua:216:	self._鏂囧瓧:缃鑹?self._棰滆壊):鏄剧ず(self._x,self._y,self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类.lua:217:	if self._鍏夋爣鍙 then
+.\Core\Game\ggeui\输入类.lua:218:	    self._鍏夋爣:鏄剧ず(self._x+self._鍏夋爣鍋忕Щ,self._y)
+.\Core\Game\ggeui\输入类.lua:221:function GUI杈撳叆绫?_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类.lua:222:	local 闀垮害 = 0
+.\Core\Game\ggeui\输入类.lua:223:    for i=self._璧峰浣嶇疆,self._鍏夋爣浣嶇疆-1 do--浣嶇疆鍒板厜鏍囦綅缃殑瀹藉害
+.\Core\Game\ggeui\输入类.lua:224:    	闀垮害 = 闀垮害 +self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类.lua:226:    return 闀垮害
+.\Core\Game\ggeui\输入类.lua:228:function GUI杈撳叆绫?_鐢熸垚鏂囨湰() -- 鐢熸垚鐢ㄤ簬鏄剧ず鐨勬枃鏈?
+.\Core\Game\ggeui\输入类.lua:229:    --self._鍏夋爣鍙 = true
+.\Core\Game\ggeui\输入类.lua:230:    if bit.band(self._杈撳叆妯″紡,1) == 1 then--瀵嗙爜妯″紡
+.\Core\Game\ggeui\输入类.lua:231:    	self._鏄剧ず鍐呭 = string.rep(self._瀵嗙爜绗﹀彿, #table.concat(self._鍐呭))
+.\Core\Game\ggeui\输入类.lua:233:    	self._鏄剧ず鍐呭 = table.concat(self._鍐呭)
+.\Core\Game\ggeui\输入类.lua:235:    self._闀垮害 		= self._鏂囧瓧:鍙栧搴?self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类.lua:236:    self._瀛楃鎬绘暟 	= self._闀垮害/(self._鏂囧瓧澶у皬/2)
+.\Core\Game\ggeui\输入类.lua:238:    if self._璧峰浣嶇疆 > self._鍏夋爣浣嶇疆 then--宸﹀悜鍓嶅垹闄?
+.\Core\Game\ggeui\输入类.lua:239:    	if self._璧峰浣嶇疆 >6 then
+.\Core\Game\ggeui\输入类.lua:240:    	    self._璧峰浣嶇疆 = self._璧峰浣嶇疆 -6
+.\Core\Game\ggeui\输入类.lua:242:    		self._璧峰浣嶇疆 = 1
+.\Core\Game\ggeui\输入类.lua:245:    self._缁撴潫浣嶇疆 	= #self._鍐呭
+.\Core\Game\ggeui\输入类.lua:246:    if self._闀垮害 > self._瀹藉害 then -- 褰撳唴瀹硅秴杩囨帶浠跺搴︽椂
+.\Core\Game\ggeui\输入类.lua:247:		local 闀垮害 = self:_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类.lua:248:    	if 闀垮害>self._瀹藉害 then--璧峰浣嶇疆鍒板厜鏍囨槸鍚﹁秴杩囪竟妗嗗搴?
+.\Core\Game\ggeui\输入类.lua:249:    		self._璧峰浣嶇疆 = self._璧峰浣嶇疆 +(self._鍐呭闀垮害[self._鍏夋爣浣嶇疆-1]==self._鏂囧瓧澶у皬 and 2 or 1)--鏂拌緭鍏ョ殑瀛楃瀹藉害(鍙紭鍖?
+.\Core\Game\ggeui\输入类.lua:250:    		self._缁撴潫浣嶇疆 = self._鍏夋爣浣嶇疆 -1
+.\Core\Game\ggeui\输入类.lua:251:    		self._鏄剧ず鍐呭 = table.concat(self._鍐呭,nil,self._璧峰浣嶇疆,self._缁撴潫浣嶇疆)
+.\Core\Game\ggeui\输入类.lua:252:    		self._闀垮害     = self._鏂囧瓧:鍙栧搴?self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类.lua:253:    		self._鍏夋爣鍋忕Щ = self:_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类.lua:255:    		闀垮害 = 0
+.\Core\Game\ggeui\输入类.lua:256:	        for i=self._璧峰浣嶇疆,#self._鍐呭 do--璧峰浣嶇疆鍒扮粨灏炬槸鍚﹁秴杩囪竟妗嗗搴?
+.\Core\Game\ggeui\输入类.lua:257:	        	闀垮害 = 闀垮害 +self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类.lua:258:	        	if 闀垮害>self._瀹藉害 then
+.\Core\Game\ggeui\输入类.lua:259:	        		self._缁撴潫浣嶇疆 	= i-1
+.\Core\Game\ggeui\输入类.lua:260:	        		self._鏄剧ず鍐呭 	= table.concat(self._鍐呭,nil,self._璧峰浣嶇疆,self._缁撴潫浣嶇疆)
+.\Core\Game\ggeui\输入类.lua:261:	        		self._闀垮害 		= self._鏂囧瓧:鍙栧搴?self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类.lua:262:	        		self._鍏夋爣鍋忕Щ 	= self:_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类.lua:266:	        if 闀垮害<self._瀹藉害 then--鍙冲悜鍓嶅垹闄?
+.\Core\Game\ggeui\输入类.lua:267:	        	闀垮害 = 0
+.\Core\Game\ggeui\输入类.lua:268:	        	for i=#self._鍐呭,1,-1 do
+.\Core\Game\ggeui\输入类.lua:269:	        		闀垮害 = 闀垮害 +self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类.lua:270:		        	if 闀垮害>self._瀹藉害 then
+.\Core\Game\ggeui\输入类.lua:271:		        		self._璧峰浣嶇疆 	= i+1
+.\Core\Game\ggeui\输入类.lua:272:		        		self._缁撴潫浣嶇疆 	= #self._鍐呭
+.\Core\Game\ggeui\输入类.lua:273:		        		self._鏄剧ず鍐呭 	= table.concat(self._鍐呭,nil,self._璧峰浣嶇疆,self._缁撴潫浣嶇疆)
+.\Core\Game\ggeui\输入类.lua:274:		        		self._闀垮害 		= self._鏂囧瓧:鍙栧搴?self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类.lua:275:		        		self._鍏夋爣鍋忕Щ 	= self:_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类.lua:282:        self._璧峰浣嶇疆 = 1
+.\Core\Game\ggeui\输入类.lua:283:        self._鍏夋爣鍋忕Щ 	= self:_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类.lua:286:function GUI杈撳叆绫?_鏇存柊浣嶇疆(鐩爣闀垮害)--鏇存柊榧犳爣褰撳墠浣嶇疆
+.\Core\Game\ggeui\输入类.lua:288:	if 鐩爣闀垮害< 0 and self._璧峰浣嶇疆 >1  then--鍚戝乏鎷栧姩
+.\Core\Game\ggeui\输入类.lua:289:		local 闀垮害 	= 0
+.\Core\Game\ggeui\输入类.lua:290:		for i=1,self._璧峰浣嶇疆-1 do
+.\Core\Game\ggeui\输入类.lua:291:			闀垮害 = 闀垮害 + self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类.lua:293:		self._鎸変笅鍋忕Щ = self._鎸変笅鍋忕Щ + 闀垮害
+.\Core\Game\ggeui\输入类.lua:294:		if self._鎸変笅鍋忕Щ > self._瀹藉害 then
+.\Core\Game\ggeui\输入类.lua:295:		    self._鎸変笅鍋忕Щ = self._瀹藉害
+.\Core\Game\ggeui\输入类.lua:297:		self._璧峰浣嶇疆 = 1
+.\Core\Game\ggeui\输入类.lua:298:		self._鍏夋爣浣嶇疆 = 1
+.\Core\Game\ggeui\输入类.lua:299:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:301:	elseif 鐩爣闀垮害 > self._瀹藉害 and self._缁撴潫浣嶇疆 < #self._鍐呭 then--鍚戝彸鎷栧姩
+.\Core\Game\ggeui\输入类.lua:302:		local 闀垮害 	= 0
+.\Core\Game\ggeui\输入类.lua:303:		for i=self._缁撴潫浣嶇疆,#self._鍐呭-1 do
+.\Core\Game\ggeui\输入类.lua:304:			闀垮害 = 闀垮害 + self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类.lua:306:		self._鎸変笅鍋忕Щ = self._鎸変笅鍋忕Щ - 闀垮害
+.\Core\Game\ggeui\输入类.lua:307:		if self._鎸変笅鍋忕Щ < 0 then
+.\Core\Game\ggeui\输入类.lua:308:		    self._鎸変笅鍋忕Щ = 0
+.\Core\Game\ggeui\输入类.lua:310:		self._璧峰浣嶇疆 = #self._鍐呭
+.\Core\Game\ggeui\输入类.lua:311:		self._鍏夋爣浣嶇疆 = #self._鍐呭
+.\Core\Game\ggeui\输入类.lua:312:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:314:	elseif 鐩爣闀垮害<=4 then
+.\Core\Game\ggeui\输入类.lua:315:	    self._鍏夋爣鍋忕Щ = 0
+.\Core\Game\ggeui\输入类.lua:316:	    self._鍏夋爣浣嶇疆 = self._璧峰浣嶇疆
+.\Core\Game\ggeui\输入类.lua:319:	local 闀垮害 	= 0
+.\Core\Game\ggeui\输入类.lua:321:	for i=self._璧峰浣嶇疆,#self._鍐呭 do--寰幆璁板綍琛紝鏌ョ湅浣嶇疆
+.\Core\Game\ggeui\输入类.lua:322:		local v = self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类.lua:323:		闀垮害 	= 闀垮害 + v
+.\Core\Game\ggeui\输入类.lua:325:		if 闀垮害+v/2 >= 鐩爣闀垮害 then
+.\Core\Game\ggeui\输入类.lua:326:		    self._鍏夋爣鍋忕Щ = 闀垮害
+.\Core\Game\ggeui\输入类.lua:327:		    self._鍏夋爣浣嶇疆 = n+self._璧峰浣嶇疆
+.\Core\Game\ggeui\输入类.lua:331:	self._鍏夋爣鍋忕Щ = self._闀垮害
+.\Core\Game\ggeui\输入类.lua:332:	self._鍏夋爣浣嶇疆 = #self._鍐呭+1
+.\Core\Game\ggeui\输入类.lua:334:function GUI杈撳叆绫?_鍒犻櫎閫変腑()--鍒犻櫎鎷栭€変腑鐨勬枃鏈?
+.\Core\Game\ggeui\输入类.lua:335:	if self._閫変腑 then
+.\Core\Game\ggeui\输入类.lua:336:		local 鏁伴噺 		= math.abs(self._鍏夋爣浣嶇疆 - self._鎸変笅浣嶇疆)
+.\Core\Game\ggeui\输入类.lua:337:		if self._鍏夋爣浣嶇疆 > self._鎸変笅浣嶇疆 then--濡傛灉鏄粠宸﹀悜鍙虫嫋閫?
+.\Core\Game\ggeui\输入类.lua:338:			self._鍏夋爣浣嶇疆 = self._鎸変笅浣嶇疆
+.\Core\Game\ggeui\输入类.lua:339:			--self._鍏夋爣鍋忕Щ = self._鎸変笅鍋忕Щ
+.\Core\Game\ggeui\输入类.lua:341:		for i=1,鏁伴噺 do
+.\Core\Game\ggeui\输入类.lua:342:		    table.remove(self._鍐呭,self._鍏夋爣浣嶇疆)
+.\Core\Game\ggeui\输入类.lua:343:		    table.remove(self._鍐呭闀垮害,self._鍏夋爣浣嶇疆)
+.\Core\Game\ggeui\输入类.lua:345:		self._閫変腑 = false
+.\Core\Game\ggeui\输入类.lua:346:		self._閫変腑绮剧伒:缃尯鍩?0,0,0,self._楂樺害)
+.\Core\Game\ggeui\输入类.lua:347:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:350:function GUI杈撳叆绫?_娣诲姞瀛楃(t,l)--娣诲姞瀛楃鍒拌〃,骞舵洿鏂版樉绀烘枃鏈?
+.\Core\Game\ggeui\输入类.lua:351:	insert(self._鍐呭,self._鍏夋爣浣嶇疆,t)
+.\Core\Game\ggeui\输入类.lua:352:	insert(self._鍐呭闀垮害 ,self._鍏夋爣浣嶇疆,l)
+.\Core\Game\ggeui\输入类.lua:353:	self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆+1
+.\Core\Game\ggeui\输入类.lua:354:	--self._鍏夋爣鍋忕Щ = self._鍏夋爣鍋忕Щ+l
+.\Core\Game\ggeui\输入类.lua:355:	self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:357:function GUI杈撳叆绫?_妯″紡闄愬埗(c)
+.\Core\Game\ggeui\输入类.lua:358:	--杈撳叆鏁板瓧锛屽苟涓斾笉鏄櫘閫氭ā寮忥紝骞朵笖娌℃湁鍚姩鏁板瓧妯″紡
+.\Core\Game\ggeui\输入类.lua:359:	if c >=48 and c<=57 and self._杈撳叆妯″紡 > 1 and bit.band(self._杈撳叆妯″紡,2) ~= 2 then -- 鏁板瓧妯″紡
+.\Core\Game\ggeui\输入类.lua:361:	--濡傛灉闄愬埗浜嗘暟瀛楋紝骞朵笖娌℃湁寮€鍚嫳鏂囷紙46=灏忔暟鐐癸級
+.\Core\Game\ggeui\输入类.lua:362:	elseif (c<48 or c>57) and bit.band(self._杈撳叆妯″紡,2) == 2 and bit.band(self._杈撳叆妯″紡,4) ~= 4 then
+.\Core\Game\ggeui\输入类.lua:364:	elseif c >=97 and c<=122 and self._杈撳叆妯″紡 > 1 and bit.band(self._杈撳叆妯″紡,4) ~= 4 then -- 鑻辨枃妯″紡
+.\Core\Game\ggeui\输入类.lua:369:function GUI杈撳叆绫?鍙栧伐鍏疯緭鍏?鏍囪瘑)
+.\Core\Game\ggeui\输入类.lua:370:	if 杈撳叆淇℃伅 == nil then
+.\Core\Game\ggeui\输入类.lua:371:		杈撳叆淇℃伅={"浠欑帀鏁伴","閾跺瓙鏁伴","鍌ㄥ鏁伴","缁忛獙鏁伴","鍏呭€肩Н鍒?,"鍏呭€肩偣鍗?,"鐜╁鍚嶇О",
+.\Core\Game\ggeui\输入类.lua:372:		"缁忛獙鍊嶆暟","闅惧害绯绘暟","鍙戦€佸叕鍛?}
+.\Core\Game\ggeui\输入类.lua:375:				杈撳叆淇℃伅[#杈撳叆淇℃伅+1] = "鎶€鑳絒0"..i.."]"
+.\Core\Game\ggeui\输入类.lua:377:				杈撳叆淇℃伅[#杈撳叆淇℃伅+1] = "鎶€鑳絒"..i.."]"
+.\Core\Game\ggeui\输入类.lua:381:	for i=1,#杈撳叆淇℃伅 do
+.\Core\Game\ggeui\输入类.lua:382:	    if 杈撳叆淇℃伅[i] == 鏍囪瘑 then
+.\Core\Game\ggeui\输入类.lua:388:function GUI杈撳叆绫?_闄愬埗澶嶅埗(鏍囪瘑)
+.\Core\Game\ggeui\输入类.lua:389:	if 鏍囪瘑 == "璐﹀彿杈撳叆" or 鏍囪瘑 == "瀵嗙爜杈撳叆"  or 鏍囪瘑 == "瑙掕壊鐨処D"  or 鏍囪瘑 == "鑱婂ぉ杈撳叆" or self:鍙栧伐鍏疯緭鍏?鏍囪瘑) or 鏍囪瘑 == "鍗″彿杈撳叆" then
+.\Core\Game\ggeui\输入类.lua:394:function GUI杈撳叆绫?_娑堟伅浜嬩欢(绫诲瀷,b,c)
+.\Core\Game\ggeui\输入类.lua:396:	if 绫诲瀷 == '杈撳叆瀛楃' then
+.\Core\Game\ggeui\输入类.lua:397:		if self._杈撳叆鐒︾偣 then
+.\Core\Game\ggeui\输入类.lua:398:			if 寮曟搸.鎸夐敭鎸変綇(KEY.CTRL) and self:_闄愬埗澶嶅埗(self._杈撳叆鍚嶇О) then
+.\Core\Game\ggeui\输入类.lua:399:				if c == 1 then -- 鍏ㄩ€?
+.\Core\Game\ggeui\输入类.lua:400:					self._鍏夋爣浣嶇疆 = 1
+.\Core\Game\ggeui\输入类.lua:401:					self._鎸変笅浣嶇疆 = #self._鍐呭 +1
+.\Core\Game\ggeui\输入类.lua:402:					self._鍏夋爣鍋忕Щ = 0
+.\Core\Game\ggeui\输入类.lua:403:					self._鎸変笅鍋忕Щ = 0
+.\Core\Game\ggeui\输入类.lua:404:					self._閫変腑 = true
+.\Core\Game\ggeui\输入类.lua:405:					self._閫変腑绮剧伒:缃尯鍩?0,0,self._闀垮害,self._楂樺害)
+.\Core\Game\ggeui\输入类.lua:406:				elseif c == 3 and not self._灞忚斀蹇嵎 then -- 澶嶅埗
+.\Core\Game\ggeui\输入类.lua:407:					F鍑芥暟.缃壀璐存澘(self:鍙栭€変腑鏂囨湰())
+.\Core\Game\ggeui\输入类.lua:408:				elseif c == 22 and not self._灞忚斀蹇嵎 then --绮樿创
+.\Core\Game\ggeui\输入类.lua:409:					self:_鍒犻櫎閫変腑()
+.\Core\Game\ggeui\输入类.lua:410:					self:娣诲姞鏂囨湰(F鍑芥暟.鍙栧壀璐存澘())
+.\Core\Game\ggeui\输入类.lua:411:				elseif c == 24 and not self._灞忚斀蹇嵎 then --鍓创
+.\Core\Game\ggeui\输入类.lua:412:					F鍑芥暟.缃壀璐存澘(self:鍙栭€変腑鏂囨湰())
+.\Core\Game\ggeui\输入类.lua:413:					self:_鍒犻櫎閫変腑()
+.\Core\Game\ggeui\输入类.lua:414:				elseif c == 26 then--鎾ら攢
+.\Core\Game\ggeui\输入类.lua:416:			elseif c == 8 then--閫€鏍?
+.\Core\Game\ggeui\输入类.lua:417:				if self._閫変腑 then
+.\Core\Game\ggeui\输入类.lua:418:				    self:_鍒犻櫎閫変腑()
+.\Core\Game\ggeui\输入类.lua:419:				elseif self._鍏夋爣浣嶇疆 > 1 then
+.\Core\Game\ggeui\输入类.lua:420:				    table.remove(self._鍐呭,self._鍏夋爣浣嶇疆-1)
+.\Core\Game\ggeui\输入类.lua:421:				    table.remove(self._鍐呭闀垮害,self._鍏夋爣浣嶇疆-1)
+.\Core\Game\ggeui\输入类.lua:422:				    self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆 -1
+.\Core\Game\ggeui\输入类.lua:423:				    self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:424:				    self._鍏夋爣鍙 = true
+.\Core\Game\ggeui\输入类.lua:427:			elseif c <= 28 then --鐗规畩
+.\Core\Game\ggeui\输入类.lua:429:				self:_鍒犻櫎閫変腑()
+.\Core\Game\ggeui\输入类.lua:430:				if self._瀛楃鎬绘暟 + 1 <= self._闄愬埗瀛楁暟 and not self:_妯″紡闄愬埗(c) then
+.\Core\Game\ggeui\输入类.lua:432:					self:_娣诲姞瀛楃(b,self._鏂囧瓧澶у皬/2 )
+.\Core\Game\ggeui\输入类.lua:435:			return self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\输入类.lua:437:	elseif 绫诲瀷 == '杈撳叆涓枃' then
+.\Core\Game\ggeui\输入类.lua:438:		if self._杈撳叆鐒︾偣 and self._瀛楃鎬绘暟 + 2 <= self._闄愬埗瀛楁暟 and self._杈撳叆妯″紡~=2  then
+.\Core\Game\ggeui\输入类.lua:439:			self:_鍒犻櫎閫変腑()
+.\Core\Game\ggeui\输入类.lua:440:			self:_娣诲姞瀛楃(b,self._鏂囧瓧澶у皬)
+.\Core\Game\ggeui\输入类.lua:441:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\输入类.lua:443:	elseif 绫诲瀷 == '鎸夐敭鎸変笅' then
+.\Core\Game\ggeui\输入类.lua:444:		if self._杈撳叆鐒︾偣 then
+.\Core\Game\ggeui\输入类.lua:446:				if self._鍏夋爣浣嶇疆 >1 then
+.\Core\Game\ggeui\输入类.lua:447:					self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆 -1
+.\Core\Game\ggeui\输入类.lua:448:					if string.byte(self._鍐呭[self._鍏夋爣浣嶇疆]) < 127 then
+.\Core\Game\ggeui\输入类.lua:449:					    self._鍏夋爣鍋忕Щ = self._鍏夋爣鍋忕Щ -self._鏂囧瓧澶у皬/2
+.\Core\Game\ggeui\输入类.lua:451:						self._鍏夋爣鍋忕Щ = self._鍏夋爣鍋忕Щ -self._鏂囧瓧澶у皬
+.\Core\Game\ggeui\输入类.lua:453:					if self._鍏夋爣鍋忕Щ < 0 then
+.\Core\Game\ggeui\输入类.lua:454:					    self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:456:					self._鍏夋爣鍙 = true
+.\Core\Game\ggeui\输入类.lua:459:				if self._鍏夋爣浣嶇疆 <= #self._鍐呭 then
+.\Core\Game\ggeui\输入类.lua:460:					if string.byte(self._鍐呭[self._鍏夋爣浣嶇疆]) < 127 then
+.\Core\Game\ggeui\输入类.lua:461:					    self._鍏夋爣鍋忕Щ = self._鍏夋爣鍋忕Щ +self._鏂囧瓧澶у皬/2
+.\Core\Game\ggeui\输入类.lua:463:						self._鍏夋爣鍋忕Щ = self._鍏夋爣鍋忕Щ +self._鏂囧瓧澶у皬
+.\Core\Game\ggeui\输入类.lua:465:					self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆 +1
+.\Core\Game\ggeui\输入类.lua:466:					if self._鍏夋爣鍋忕Щ > self._闀垮害 then
+.\Core\Game\ggeui\输入类.lua:467:						self._璧峰浣嶇疆 = self._璧峰浣嶇疆+1
+.\Core\Game\ggeui\输入类.lua:468:					    self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类.lua:470:					self._鍏夋爣鍙 = true
+.\Core\Game\ggeui\输入类.lua:480:	elseif 绫诲瀷 == '鎸夐敭鎸変綇' then
+.\Core\Game\ggeui\输入类.lua:481:		-- if self._杈撳叆鐒︾偣 then
+.\Core\Game\ggeui\输入类.lua:483:		-- 		self:_娑堟伅浜嬩欢('鎸夐敭鎸変笅',b,c)
+.\Core\Game\ggeui\输入类.lua:485:		-- 		self:_娑堟伅浜嬩欢('鎸夐敭鎸変笅',b,c)
+.\Core\Game\ggeui\输入类.lua:488:	elseif 绫诲瀷 == '榧犳爣绉诲姩' then
+.\Core\Game\ggeui\输入类.lua:489:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\输入类.lua:490:			tp.榧犳爣.缃紶鏍?"杈撳叆")
+.\Core\Game\ggeui\输入类.lua:491:			if not self._宸茬鎾?then
+.\Core\Game\ggeui\输入类.lua:492:			    self._宸茬鎾?= true
+.\Core\Game\ggeui\输入类.lua:493:			    self:鍙戦€佹秷鎭?'纰版挒浜嬩欢')
+.\Core\Game\ggeui\输入类.lua:495:		elseif self._宸茬鎾?then
+.\Core\Game\ggeui\输入类.lua:496:			self._宸茬鎾?= false
+.\Core\Game\ggeui\输入类.lua:497:			self:鍙戦€佹秷鎭?'鍙栨秷纰版挒')
+.\Core\Game\ggeui\输入类.lua:499:			tp.榧犳爣.缃紶鏍?"鏅€?)
+.\Core\Game\ggeui\输入类.lua:501:		if self._榧犳爣鎸変笅 then
+.\Core\Game\ggeui\输入类.lua:502:			self:_鏇存柊浣嶇疆(x - self._x)
+.\Core\Game\ggeui\输入类.lua:503:			self._閫変腑绮剧伒:缃尯鍩?0,0,self._鍏夋爣鍋忕Щ-self._鎸変笅鍋忕Щ,self._楂樺害)
+.\Core\Game\ggeui\输入类.lua:505:		if self:妫€鏌ョ偣(x,y) then self:鍙戦€佹秷鎭?绫诲瀷,x,y);return true end
+.\Core\Game\ggeui\输入类.lua:506:	elseif 绫诲瀷 == '宸﹂敭鎸変笅' then
+.\Core\Game\ggeui\输入类.lua:507:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\输入类.lua:508:			self:_鏇存柊浣嶇疆(x - self._x)
+.\Core\Game\ggeui\输入类.lua:509:			self._榧犳爣鎸変笅 = true
+.\Core\Game\ggeui\输入类.lua:510:			self._鎸変笅鍋忕Щ = self._鍏夋爣鍋忕Щ
+.\Core\Game\ggeui\输入类.lua:511:			self._鎸変笅浣嶇疆 = self._鍏夋爣浣嶇疆
+.\Core\Game\ggeui\输入类.lua:513:			self._閫変腑绮剧伒:缃尯鍩?0,0,0,self._楂樺害)
+.\Core\Game\ggeui\输入类.lua:514:			self:缃劍鐐?true)
+.\Core\Game\ggeui\输入类.lua:515:			self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\输入类.lua:518:	elseif 绫诲瀷 == '宸﹂敭寮硅捣' then
+.\Core\Game\ggeui\输入类.lua:519:		if self._榧犳爣鎸変笅 then
+.\Core\Game\ggeui\输入类.lua:520:			self._榧犳爣鎸変笅 = false
+.\Core\Game\ggeui\输入类.lua:521:			self._閫変腑 = (self._鍏夋爣浣嶇疆-self._鎸変笅浣嶇疆 ~= 0)
+.\Core\Game\ggeui\输入类.lua:523:		if self:妫€鏌ョ偣(x,y) then self:鍙戦€佹秷鎭?绫诲瀷,x,y);return true end
+.\Core\Game\ggeui\输入类.lua:524:	elseif 绫诲瀷 == '绐楀彛绉诲姩' then
+.\Core\Game\ggeui\输入类.lua:526:		self._鍖呭洿鐩?缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\输入类.lua:527:		self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\输入类.lua:528:	elseif 绫诲瀷 == '鍙抽敭鎸変笅' or 绫诲瀷 == '鍙抽敭寮硅捣'  then
+.\Core\Game\ggeui\输入类.lua:529:		if self:妫€鏌ョ偣(x,y) then
+.\Core\Game\ggeui\输入类.lua:533:		self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\输入类.lua:538:function GUI杈撳叆绫?寮€濮嬭繖缃?x,y)
+.\Core\Game\ggeui\输入类.lua:540:	-- self._鍖呭洿鐩?缃潗鏍?self._x,self._y)
+.\Core\Game\ggeui\输入类.lua:541:	-- self:鍙戦€佹秷鎭?绫诲瀷,x,y)
+.\Core\Game\ggeui\输入类.lua:544:return GUI杈撳叆绫?
+.\Core\Game\ggeui\输入类1.lua:2:local 寮曟搸 	 = require("engine")
+.\Core\Game\ggeui\输入类1.lua:3:local F鍑芥暟  = require("ffi_function")
+.\Core\Game\ggeui\输入类1.lua:4:local GUI杈撳叆绫?= class(require("ggeui/base_class"))
+.\Core\Game\ggeui\输入类1.lua:5:rawset(GUI杈撳叆绫? '鍒楄〃', {})
+.\Core\Game\ggeui\输入类1.lua:6:--GUI杈撳叆绫?鍒楄〃 = {}--鍏ㄥ眬杈撳叆鎺т欢
+.\Core\Game\ggeui\输入类1.lua:8:local function _鍒嗗壊瀛楃(str,tv,ltv,idx,瀛椾綋)
+.\Core\Game\ggeui\输入类1.lua:11:	local 鏂囧瓧 = 瀛椾綋
+.\Core\Game\ggeui\输入类1.lua:20:				table.insert(lt,idx,鏂囧瓧:鍙栧搴?string.sub(str, i, i)))
+.\Core\Game\ggeui\输入类1.lua:25:				table.insert(lt,idx,鏂囧瓧:鍙栧ぇ灏?))
+.\Core\Game\ggeui\输入类1.lua:36:function GUI杈撳叆绫?鍒濆鍖?鏍囪,x,y,瀹藉害,楂樺害,棰滆壊)
+.\Core\Game\ggeui\输入类1.lua:39:	self._瀹藉害 		= 瀹藉害 or 200
+.\Core\Game\ggeui\输入类1.lua:40:	self._楂樺害 		= 楂樺害 or 16
+.\Core\Game\ggeui\输入类1.lua:41:	self._绫诲瀷 		= '杈撳叆'
+.\Core\Game\ggeui\输入类1.lua:42:	self._鏂囧瓧 		= require("gge_text_class")()
+.\Core\Game\ggeui\输入类1.lua:43:	self._鏂囧瓧澶у皬 	= self._鏂囧瓧:鍙栧ぇ灏?)
+.\Core\Game\ggeui\输入类1.lua:44:	self._鍏夋爣 		= require("Core/Game/gge_sprite_class")(0,0,0,2,self._楂樺害):缃鑹?0xFFFF0000)
+.\Core\Game\ggeui\输入类1.lua:45:	self._閫変腑绮剧伒 	= require("Core/Game/gge_sprite_class")(0,0,0,0,self._楂樺害):缃鑹?0xFF0000FF)
+.\Core\Game\ggeui\输入类1.lua:46:	self._閫変腑 		= false --鏄惁閫変腑鏂囨湰
+.\Core\Game\ggeui\输入类1.lua:47:	self._鎸変笅鍋忕Щ 	= 0
+.\Core\Game\ggeui\输入类1.lua:48:	self._鎸変笅浣嶇疆 	= 0
+.\Core\Game\ggeui\输入类1.lua:49:	self._闂儊闂撮殧 	= 0.6
+.\Core\Game\ggeui\输入类1.lua:50:	self._闂儊璁℃椂 	= 0
+.\Core\Game\ggeui\输入类1.lua:52:	self._鍏夋爣鍙 	= false
+.\Core\Game\ggeui\输入类1.lua:53:	self._鍐呭 		= {}--璁板綍瀛楃
+.\Core\Game\ggeui\输入类1.lua:54:	self._鍐呭闀垮害 	= {}--璁板綍瀛楃闀垮害
+.\Core\Game\ggeui\输入类1.lua:55:	self._瀛楃鎬绘暟 	= 0 --璁板綍闄愬埗瀛楁暟
+.\Core\Game\ggeui\输入类1.lua:56:	self._鏈€澶у瓧绗︽暟 = math.floor(self._瀹藉害/(self._鏂囧瓧澶у皬/2))
+.\Core\Game\ggeui\输入类1.lua:57:	self._闀垮害 		= 0 --鍏夋爣鍋忕Щ
+.\Core\Game\ggeui\输入类1.lua:58:	self._闄愬埗瀛楁暟 	= 999
+.\Core\Game\ggeui\输入类1.lua:60:	self._鍏夋爣鍋忕Щ 	= 0
+.\Core\Game\ggeui\输入类1.lua:61:	self._鍏夋爣浣嶇疆 	= 1
+.\Core\Game\ggeui\输入类1.lua:62:	self._璧峰浣嶇疆 	= 1
+.\Core\Game\ggeui\输入类1.lua:63:	self._缁撴潫浣嶇疆  = 1
+.\Core\Game\ggeui\输入类1.lua:64:	self._鏄剧ず鍐呭 	= ""
+.\Core\Game\ggeui\输入类1.lua:65:    if 棰滆壊==nil then
+.\Core\Game\ggeui\输入类1.lua:66:	 self._棰滆壊 		= 榛戣壊
+.\Core\Game\ggeui\输入类1.lua:68:     self._棰滆壊 		= 棰滆壊
+.\Core\Game\ggeui\输入类1.lua:72:	self._杈撳叆妯″紡 	= 0
+.\Core\Game\ggeui\输入类1.lua:73:	self._杈撳叆鐒︾偣 	= false
+.\Core\Game\ggeui\输入类1.lua:74:	self._瀵嗙爜绗﹀彿 	= "*"
+.\Core\Game\ggeui\输入类1.lua:75:	 self.瓒呬赴瀵屾枃鏈?= require("rich_text_class_2")(300,150)
+.\Core\Game\ggeui\输入类1.lua:76: :缃枃瀛?self._鏂囧瓧)
+.\Core\Game\ggeui\输入类1.lua:77: self.瓒呬赴瀵屾枃鏈?娣诲姞鍏冪礌("w",0xFFFFFFFF)
+.\Core\Game\ggeui\输入类1.lua:78: self.瓒呬赴瀵屾枃鏈?娣诲姞鍏冪礌("h",0xFF000000)
+.\Core\Game\ggeui\输入类1.lua:79: self.瓒呬赴瀵屾枃鏈?娣诲姞鍏冪礌("y",0xFFFFFF00)
+.\Core\Game\ggeui\输入类1.lua:80: self.瓒呬赴瀵屾枃鏈?娣诲姞鍏冪礌("r",绾㈣壊)
+.\Core\Game\ggeui\输入类1.lua:81: self.瓒呬赴瀵屾枃鏈?娣诲姞鍏冪礌("b",0xFF0000FF)
+.\Core\Game\ggeui\输入类1.lua:82: self.瓒呬赴瀵屾枃鏈?娣诲姞鍏冪礌("g",0xFF00FF00)
+.\Core\Game\ggeui\输入类1.lua:84:function GUI杈撳叆绫?鍙栨枃瀛?)
+.\Core\Game\ggeui\输入类1.lua:85:	return self._鏂囧瓧
+.\Core\Game\ggeui\输入类1.lua:87:function GUI杈撳叆绫?缃枃瀛?v)
+.\Core\Game\ggeui\输入类1.lua:88:	self._鏂囧瓧 = v
+.\Core\Game\ggeui\输入类1.lua:89:	self._鏂囧瓧澶у皬 	= self._鏂囧瓧:鍙栧ぇ灏?)
+.\Core\Game\ggeui\输入类1.lua:92:function GUI杈撳叆绫?鍙栧厜鏍囩簿鐏?)
+.\Core\Game\ggeui\输入类1.lua:93:	return self._鍏夋爣
+.\Core\Game\ggeui\输入类1.lua:95:function GUI杈撳叆绫?缃厜鏍囩簿鐏?v)
+.\Core\Game\ggeui\输入类1.lua:96:	self._鍏夋爣 = v
+.\Core\Game\ggeui\输入类1.lua:99:function GUI杈撳叆绫?鍙栭€変腑绮剧伒()
+.\Core\Game\ggeui\输入类1.lua:100:	return self._閫変腑绮剧伒
+.\Core\Game\ggeui\输入类1.lua:102:function GUI杈撳叆绫?缃€変腑绮剧伒(v)
+.\Core\Game\ggeui\输入类1.lua:103:	self._閫変腑绮剧伒 = v
+.\Core\Game\ggeui\输入类1.lua:106:function GUI杈撳叆绫?缃甯告ā寮?)
+.\Core\Game\ggeui\输入类1.lua:107:	self._杈撳叆妯″紡 = 0
+.\Core\Game\ggeui\输入类1.lua:110:function GUI杈撳叆绫?缃瘑鐮佹ā寮?v)
+.\Core\Game\ggeui\输入类1.lua:111:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,1)
+.\Core\Game\ggeui\输入类1.lua:112:	self._瀵嗙爜绗﹀彿 = v or "*"
+.\Core\Game\ggeui\输入类1.lua:115:function GUI杈撳叆绫?缃暟瀛楁ā寮?)
+.\Core\Game\ggeui\输入类1.lua:116:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,2)
+.\Core\Game\ggeui\输入类1.lua:119:function GUI杈撳叆绫?缃嫳鏂囨ā寮?)
+.\Core\Game\ggeui\输入类1.lua:120:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,4)
+.\Core\Game\ggeui\输入类1.lua:123:function GUI杈撳叆绫?缃皬鏁版ā寮?)
+.\Core\Game\ggeui\输入类1.lua:124:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,8)
+.\Core\Game\ggeui\输入类1.lua:127:function GUI杈撳叆绫?缃笎鍙锋ā寮?)
+.\Core\Game\ggeui\输入类1.lua:128:	self._杈撳叆妯″紡 = bit.bor(self._杈撳叆妯″紡,16)
+.\Core\Game\ggeui\输入类1.lua:131:function GUI杈撳叆绫?缃檺鍒跺瓧鏁?v)
+.\Core\Game\ggeui\输入类1.lua:132:	self._闄愬埗瀛楁暟 = v
+.\Core\Game\ggeui\输入类1.lua:136:function GUI杈撳叆绫?鍙栫劍鐐?v)
+.\Core\Game\ggeui\输入类1.lua:138:  return self._杈撳叆鐒︾偣
+.\Core\Game\ggeui\输入类1.lua:142:function GUI杈撳叆绫?缃劍鐐?v)
+.\Core\Game\ggeui\输入类1.lua:143:	self._杈撳叆鐒︾偣 	= v
+.\Core\Game\ggeui\输入类1.lua:145:		for i,v in ipairs(GUI杈撳叆绫?鍒楄〃) do
+.\Core\Game\ggeui\输入类1.lua:147:			    v:缃劍鐐?false)
+.\Core\Game\ggeui\输入类1.lua:150:		self._鍏夋爣鍙 	= true
+.\Core\Game\ggeui\输入类1.lua:152:		self._鍏夋爣鍙 	= false
+.\Core\Game\ggeui\输入类1.lua:153:		self._閫変腑 = false
+.\Core\Game\ggeui\输入类1.lua:154:		self._閫変腑绮剧伒:缃尯鍩?0,0,0,self._楂樺害)
+.\Core\Game\ggeui\输入类1.lua:158:function GUI杈撳叆绫?娣诲姞鏂囨湰(v)
+.\Core\Game\ggeui\输入类1.lua:159:	self._鍏夋爣浣嶇疆 = _鍒嗗壊瀛楃(v,self._鍐呭,self._鍐呭闀垮害,self._鍏夋爣浣嶇疆,self._鏂囧瓧)--鍒嗗壊骞跺姞鍏?
+.\Core\Game\ggeui\输入类1.lua:160:	self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类1.lua:162:function GUI杈撳叆绫?缃枃鏈?v)
+.\Core\Game\ggeui\输入类1.lua:164:		self._鍐呭 = {}
+.\Core\Game\ggeui\输入类1.lua:165:		self._鍐呭闀垮害 = {}
+.\Core\Game\ggeui\输入类1.lua:166:		self._鍏夋爣浣嶇疆 = _鍒嗗壊瀛楃(v,self._鍐呭,self._鍐呭闀垮害,1,self._鏂囧瓧)--鍒嗗壊骞跺姞鍏?
+.\Core\Game\ggeui\输入类1.lua:167:		self._璧峰浣嶇疆 = self._鍏夋爣浣嶇疆
+.\Core\Game\ggeui\输入类1.lua:168:		self:_鐢熸垚鏂囨湰()
+.\Core\Game\ggeui\输入类1.lua:170:	--se = self._闀垮害
+.\Core\Game\ggeui\输入类1.lua:173:function GUI杈撳叆绫?鍙栨枃鏈?)
+.\Core\Game\ggeui\输入类1.lua:174:	return table.concat(self._鍐呭)
+.\Core\Game\ggeui\输入类1.lua:176:function GUI杈撳叆绫?鍙栭€変腑鏂囨湰()
+.\Core\Game\ggeui\输入类1.lua:177:	if bit.band(self._杈撳叆妯″紡,1) ~= 1 then--瀵嗙爜妯″紡
+.\Core\Game\ggeui\输入类1.lua:178:		if self._鎸変笅浣嶇疆 > self._鍏夋爣浣嶇疆 then
+.\Core\Game\ggeui\输入类1.lua:179:		    self._鎸変笅浣嶇疆,self._鍏夋爣浣嶇疆 = self._鍏夋爣浣嶇疆,self._鎸変笅浣嶇疆
+.\Core\Game\ggeui\输入类1.lua:181:		return table.concat(self._鍐呭,nil,self._鎸変笅浣嶇疆,self._鍏夋爣浣嶇疆-1)
+.\Core\Game\ggeui\输入类1.lua:184:function GUI杈撳叆绫?_鏇存柊(dt,x,y)
+.\Core\Game\ggeui\输入类1.lua:185:	if not self._绂佹 then
+.\Core\Game\ggeui\输入类1.lua:186:		if self._杈撳叆鐒︾偣 then--鍏夋爣闂儊璁＄畻
+.\Core\Game\ggeui\输入类1.lua:187:			self._闂儊璁℃椂 = self._闂儊璁℃椂 +dt
+.\Core\Game\ggeui\输入类1.lua:188:			if self._闂儊璁℃椂 >= self._闂儊闂撮殧 then
+.\Core\Game\ggeui\输入类1.lua:189:				self._闂儊璁℃椂  = 0
+.\Core\Game\ggeui\输入类1.lua:190:			    self._鍏夋爣鍙 = not self._鍏夋爣鍙
+.\Core\Game\ggeui\输入类1.lua:195:function GUI杈撳叆绫?_鏄剧ず(x,y)
+.\Core\Game\ggeui\输入类1.lua:196:	self._閫変腑绮剧伒:鏄剧ず(self._x+self._鎸変笅鍋忕Щ,self._y)
+.\Core\Game\ggeui\输入类1.lua:198:	--self._鏂囧瓧:缃鑹?self._棰滆壊):鏄剧ず(self._x,self._y,self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类1.lua:199:	self.瓒呬赴瀵屾枃鏈?鏄剧ず(self._x,self._y)
+.\Core\Game\ggeui\输入类1.lua:200:	if self._璋冭瘯 then self._鍖呭洿鐩?鏄剧ず() end
+.\Core\Game\ggeui\输入类1.lua:201:	if self._鍏夋爣鍙 then
+.\Core\Game\ggeui\输入类1.lua:202:	    self._鍏夋爣:鏄剧ず(self._x+self._鍏夋爣鍋忕Щ,self._y)
+.\Core\Game\ggeui\输入类1.lua:205:function GUI杈撳叆绫?_鐢熸垚鍋忕Щ()
+.\Core\Game\ggeui\输入类1.lua:206:	local 闀垮害 = 0
+.\Core\Game\ggeui\输入类1.lua:207:    for i=self._璧峰浣嶇疆,self._鍏夋爣浣嶇疆-1 do--浣嶇疆鍒板厜鏍囦綅缃殑瀹藉害
+.\Core\Game\ggeui\输入类1.lua:208:    	闀垮害 = 闀垮害 +self._鍐呭闀垮害[i]
+.\Core\Game\ggeui\输入类1.lua:210:    return 闀垮害
+.\Core\Game\ggeui\输入类1.lua:212:function GUI杈撳叆绫?_鐢熸垚鏂囨湰() -- 鐢熸垚鐢ㄤ簬鏄剧ず鐨勬枃鏈?
+.\Core\Game\ggeui\输入类1.lua:213:    --self._鍏夋爣鍙 = true
+.\Core\Game\ggeui\输入类1.lua:214:    self.瓒呬赴瀵屾枃鏈?娓呯┖()
+.\Core\Game\ggeui\输入类1.lua:215:    if bit.band(self._杈撳叆妯″紡,1) == 1 then--瀵嗙爜妯″紡
+.\Core\Game\ggeui\输入类1.lua:216:    	self._鏄剧ず鍐呭 = string.rep(self._瀵嗙爜绗﹀彿, #table.concat(self._鍐呭))
+.\Core\Game\ggeui\输入类1.lua:218:    	self._鏄剧ず鍐呭 = table.concat(self._鍐呭)
+.\Core\Game\ggeui\输入类1.lua:220:    self._闀垮害 		= self._鏂囧瓧:鍙栧搴?self._鏄剧ず鍐呭)
+.\Core\Game\ggeui\输入类1.lua:221:    self._瀛楃鎬绘暟 	= #self._鍐呭--self._闀垮害/(self._鏂囧瓧澶у皬/2)
+.\Core\Game\ggeui\输入类1.lua:223:    if self._璧峰浣嶇疆 > self._鍏夋爣浣嶇疆 then--宸﹀悜鍓嶅垹闄?
