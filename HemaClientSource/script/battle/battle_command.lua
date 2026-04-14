@@ -99,9 +99,9 @@ function 战斗命令类:初始化(根)
   		[6] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"召还"),
   		[7] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"捕捉"),
   		[8] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"逃跑"),
-  		[9] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"自动"),
+  		--[9] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"自动"),
   	}
-    for i=1,9 do
+    for i=1,8 do
       self.人物资源组[i]:置偏移(3,-3)
     end
   	self.召唤兽资源组 = {
@@ -109,9 +109,9 @@ function 战斗命令类:初始化(根)
       [2] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"道具"),
       [3] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"防御"),
       [4] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"保护"),
-      [5] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"自动"),
+      --[5] = 按钮(自适应.创建(12,4,60,26,1,3),0,0,3,true,true,"自动"),
   	}
-    for i=1,5 do
+    for i=1,4 do
       self.召唤兽资源组[i]:置偏移(3,-3)
     end
   self.指令 = nil
@@ -507,7 +507,7 @@ function 战斗命令类:更新(dt,x,y,类型)
       self.人物资源组[6]:更新1(x,y)
       self.人物资源组[7]:更新1(x,y)
       self.人物资源组[8]:更新1(x,y)
-      self.人物资源组[9]:更新1(x,y)
+      --self.人物资源组[9]:更新1(x,y)
       if 战斗快捷键按住("S") then
         if 战斗类.战斗快捷键法术[操作id]~=nil and type(战斗类.战斗快捷键法术[操作id])=="table" then
           战斗类.战斗指令:设置法术参数(战斗类.战斗快捷键法术[操作id])
@@ -548,8 +548,8 @@ function 战斗命令类:更新(dt,x,y,类型)
         --self:关闭其它界面()
       elseif self.人物资源组[8]:事件判断() then
         self:设置逃跑()
-      elseif self.人物资源组[9]:事件判断() then
-		切换自动战斗状态()
+      --elseif self.人物资源组[9]:事件判断() then
+		--切换自动战斗状态()
       elseif self.人物资源组[7]:事件判断() or 战斗快捷键按住("G")  then
         self:设置捕捉(法术)
       end
@@ -560,7 +560,7 @@ function 战斗命令类:更新(dt,x,y,类型)
         self.召唤兽资源组[2]:更新1(x,y)
         self.召唤兽资源组[3]:更新1(x,y)
         self.召唤兽资源组[4]:更新1(x,y)
-        self.召唤兽资源组[5]:更新1(x,y)
+        --self.召唤兽资源组[5]:更新1(x,y)
         if 战斗快捷键按住("S") then
           if 战斗类.宠物战斗快捷键法术[操作id]~=nil and type(战斗类.宠物战斗快捷键法术[操作id])=="number" and 当前单位~=nil and 当前单位.主动技能~=nil then
             if 当前单位.主动技能[战斗类.宠物战斗快捷键法术[操作id]]~=nil and 当前单位.主动技能[战斗类.宠物战斗快捷键法术[操作id]].名称~=nil then
@@ -595,8 +595,8 @@ function 战斗命令类:更新(dt,x,y,类型)
           self.命令版面=false
           self.命令类型="保护"
           tp.鼠标.置鼠标("保护")
-		elseif self.召唤兽资源组[5]:事件判断() then
-			切换自动战斗状态()
+		--elseif self.召唤兽资源组[5]:事件判断() then
+			--切换自动战斗状态()
         end
       end
     end
@@ -677,9 +677,9 @@ function 战斗命令类:按钮重叠(x,y)
   if self.人物资源组[8]:是否选中(x,y) then
     return true
   end
-  if self.人物资源组[9]:是否选中(x,y) then
-    return true
-  end
+  --if self.人物资源组[9]:是否选中(x,y) then
+  --  return true
+  --end
   if self.召唤兽资源组[1]:是否选中(x,y) then
     return true
   end
@@ -692,9 +692,9 @@ function 战斗命令类:按钮重叠(x,y)
   if self.召唤兽资源组[4]:是否选中(x,y) then
     return true
   end
-  if self.召唤兽资源组[5]:是否选中(x,y) then
-	return true
-  end
+  --if self.召唤兽资源组[5]:是否选中(x,y) then
+	--return true
+  --end
 return false
 end
 function 战斗命令类:界面重叠(x,y)
@@ -810,12 +810,12 @@ function 战斗命令类:显示(dt,x,y,类型)
    local 显示单位类型 = type(显示单位) == "table" and type(显示单位.数据) == "table" and 显示单位.数据.类型 or nil
    local 显示单位自动 = type(显示单位) == "table" and type(显示单位.数据) == "table" and 显示单位.数据.自动战斗 == true
    if 显示单位类型=="角色" and not 显示单位自动 then ----加招募
-	  for i = 1, 9 do
+	  for i = 1, 8 do
 		local 按钮x, 按钮y = 战斗界面布局.取命令按钮坐标("人物", i)
 		self.人物资源组[i]:显示(按钮x, 按钮y, nil, 3)
 	  end
   elseif 显示单位类型=="bb" and not 显示单位自动 then
-	  for i = 1, 5 do
+	  for i = 1, 4 do
 		local 按钮x, 按钮y = 战斗界面布局.取命令按钮坐标("召唤兽", i)
 		self.召唤兽资源组[i]:显示(按钮x, 按钮y, nil, 3)
 	  end

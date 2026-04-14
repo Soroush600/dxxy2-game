@@ -2840,8 +2840,13 @@ function 战斗类:显示(dt,x,y)
 	else
 		if self.我方位置 then
 			local 自动按钮x = 战斗界面布局.取主场景控件坐标("自动战斗按钮")
+			local btnX = 适配战斗横坐标(自动按钮x,布局)
+			local btnY = self.我方位置[1].y
 			self.自动战斗按钮[1]:更新1(x,y)
 			self.自动战斗按钮[1]:显示(适配战斗横坐标(自动按钮x,布局),self.我方位置[1].y,nil,3)
+			-- 手绘“自动”
+			zts2:置颜色(0xFFFFD24A):显示(btnX + 12, btnY , "自动")
+
 			for i=1,4 do
 				if  tp.招募信息~= nil and #tp.招募信息 >= i  then
 					self.自动战斗按钮[i+1]:更新1(x,y)

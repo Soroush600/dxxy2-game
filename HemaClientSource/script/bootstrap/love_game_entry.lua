@@ -2869,7 +2869,7 @@ local function drawClassicBattleAssist()
     if font then
         love.graphics.setFont(font)
     end
-    drawBattleCommandAssist(battle) -- M25: 原始命令栏已足够清晰，且与 LOVE overlay 切换时位置不固定，暂不重复绘制
+    drawBattleCommandAssist(battle) -- M25: 只绘制文字提示，按钮交由原始界面
     drawBattleAutoAssist(battle)
     if type(battle.战斗指令) == "table" then
         drawBattleSkillAssist(battle.战斗指令)
