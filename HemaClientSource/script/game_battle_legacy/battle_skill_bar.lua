@@ -13,6 +13,23 @@ local zts2
 local ta = {"法\n门","天\n赋","其\n他"}
 local qz=math.floor
 local bw = require("gge_bounding_box")(0,0,100,18)
+local 战斗界面布局 = require("script/battle/battle_ui_layout")
+local 战斗基准宽度 = 840
+local 战斗基准高度 = 620
+
+local function 适配战斗窗口坐标(x, y)
+	local 宽度 = tonumber(rawget(_G, "全局游戏宽度")) or 战斗基准宽度
+	local 高度 = tonumber(rawget(_G, "全局游戏高度")) or 战斗基准高度
+	local 缩放x = 宽度 / 战斗基准宽度
+	local 缩放y = 高度 / 战斗基准高度
+	return qz((tonumber(x) or 0) * 缩放x), qz((tonumber(y) or 0) * 缩放y)
+end
+
+local function 取战斗窗口居中坐标(窗口宽度, 窗口高度)
+	local 宽度 = tonumber(rawget(_G, "全局游戏宽度")) or 战斗基准宽度
+	local 高度 = tonumber(rawget(_G, "全局游戏高度")) or 战斗基准高度
+	return qz((宽度 - (tonumber(窗口宽度) or 0)) / 2), qz((高度 - (tonumber(窗口高度) or 0)) / 2)
+end
 
 local function 创建空技能图标()
 	local 图标 = {名称 = "", 信息 = {名称 = "", 消耗 = 0}}
@@ -73,8 +90,8 @@ function 场景类_战斗技能栏:初始化(根)
     self.更新技能={}
     ----------------
 	self.ID = 103
-	self.x = 172
-	self.y = 137
+	local 默认x, 默认y = 战斗界面布局.取窗口默认位置("法术栏")
+	self.x, self.y = 适配战斗窗口坐标(默认x, 默认y)
 	self.xx = 0
 	self.yy = 0
 	self.注释 = "战斗"
@@ -245,6 +262,11 @@ function 场景类_战斗技能栏:打开(id,技能组,法术类型,人物或宠
 		end
 
 		tp.运行时间 = tp.运行时间 + 1
+		if self.当前类型 == "宠物" then
+			self.x, self.y = 取战斗窗口居中坐标(290,290)
+		else
+			self.x, self.y = 取战斗窗口居中坐标(420,350)
+		end
 	  	self.窗口时间 = tp.运行时间
 	  	self.可视 = true
 	  	战斗类.战斗指令.法术开关=true

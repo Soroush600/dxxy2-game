@@ -8,6 +8,16 @@ local qyx =引擎.临时取音效
 local yxs = require("script/resources/FSB")
 local qz = math.floor
 local zts
+local 战斗基准宽度 = 840
+local 战斗基准高度 = 620
+
+local function 取战斗HUD坐标(x, y)
+  local 宽度 = tonumber(引擎 ~= nil and 引擎.宽度) or tonumber(全局游戏宽度) or 战斗基准宽度
+  local 高度 = tonumber(引擎 ~= nil and 引擎.高度) or tonumber(全局游戏高度) or 战斗基准高度
+  local 缩放x = 宽度 / 战斗基准宽度
+  local 缩放y = 高度 / 战斗基准高度
+  return qz((x or 0) * 缩放x), qz((y or 0) * 缩放y)
+end
 
 local function 创建空图片资源()
   local 资源 = {}
@@ -1075,10 +1085,12 @@ function 战斗单位类:孩子施法完毕()
 end
 function 战斗单位类:显示(dt,x,y)
   if self.id~=nil and self.id==tp.队伍[1].数字id and self.类型=="角色" then
+    local 怨值x, 怨值y = 取战斗HUD坐标(370,10)
+    local 怒值x, 怒值y = 取战斗HUD坐标(427,10)
     zts:置颜色(0xFFbd8ece)
-    zts:显示(370,10,self.怨气)
+    zts:显示(怨值x,怨值y,self.怨气)
     zts:置颜色(0xFFffc794)
-    zts:显示(427,10,self.怒气)
+    zts:显示(怒值x,怒值y,self.怒气)
     zts:置颜色(白色)
   end
 

@@ -2746,14 +2746,28 @@ local function drawBattleAutoAssist(battle)
     drawAssistButton(x + settingX, y + settingY, 28, 20, "设", false, {0.72, 0.9, 1})
 end
 
+local function adaptBattleAssistPosition(x, y)
+    local targetW = tonumber(rawget(_G, "全局游戏宽度")) or (love.graphics and love.graphics.getWidth and love.graphics.getWidth()) or 840
+    local targetH = tonumber(rawget(_G, "全局游戏高度")) or (love.graphics and love.graphics.getHeight and love.graphics.getHeight()) or 620
+    local sx = targetW / 840
+    local sy = targetH / 620
+    return math.floor((tonumber(x) or 0) * sx), math.floor((tonumber(y) or 0) * sy)
+end
+
 local function drawBattleSkillAssist(command)
     local skillBar = command and command.法术界面
     if type(skillBar) ~= "table" or skillBar.可视 ~= true then
         return
     end
-    local x = tonumber(skillBar.x) or 172
-    local y = tonumber(skillBar.y) or 137
-    drawAssistBox(x, y, 420, 350, "法术栏", {0.7, 0.9, 1})
+    local boxW, boxH = 420, 350
+    if tostring(skillBar.当前类型 or "") == "宠物" then
+        boxW, boxH = 290, 290
+    end
+    local sw = tonumber(rawget(_G, "全局游戏宽度")) or (love.graphics and love.graphics.getWidth and love.graphics.getWidth()) or 840
+    local sh = tonumber(rawget(_G, "全局游戏高度")) or (love.graphics and love.graphics.getHeight and love.graphics.getHeight()) or 620
+    local x = math.floor((sw - boxW) / 2)
+    local y = math.floor((sh - boxH) / 2)
+    drawAssistBox(x, y, boxW, boxH, "法术栏", {0.7, 0.9, 1})
     local categories = {"法门", "天赋", "其他"}
     for i = 1, #categories do
         drawAssistButton(x + 16 + (i - 1) * 58, y + 40, 50, 24, categories[i], i == 1, {0.72, 0.92, 1})
@@ -2872,7 +2886,7 @@ local function drawClassicBattleAssist()
     drawBattleCommandAssist(battle) -- M25: 只绘制文字提示，按钮交由原始界面
     drawBattleAutoAssist(battle)
     if type(battle.战斗指令) == "table" then
-        drawBattleSkillAssist(battle.战斗指令)
+        --drawBattleSkillAssist(battle.战斗指令)
         drawBattleItemAssist(battle.战斗指令)
         drawBattleSummonAssist(battle.战斗指令)
     end

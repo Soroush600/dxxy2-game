@@ -48,9 +48,13 @@ end
 local function 取战斗布局参数(战斗背景)
 	local 可视宽度, 可视高度 = 取战斗可视宽高()
 	local 背景宽度, 背景高度 = 取战斗背景宽高(战斗背景)
+	local 缩放x = 可视宽度 / 战斗基准宽度
+	local 缩放y = 可视高度 / 战斗基准高度
 	return {
 		偏移x = 0,
 		偏移y = 0,
+		缩放x = 缩放x,
+		缩放y = 缩放y,
 		可视宽度 = 可视宽度,
 		可视高度 = 可视高度,
 		背景宽度 = 背景宽度,
@@ -60,17 +64,21 @@ end
 
 local function 适配战斗坐标(x, y, 布局)
 	布局 = 布局 or 取战斗布局参数()
-	return qz((x or 0) + 布局.偏移x), qz((y or 0) + 布局.偏移y)
+	local 缩放x = tonumber(布局.缩放x) or 1
+	local 缩放y = tonumber(布局.缩放y) or 1
+	return qz((x or 0) * 缩放x + 布局.偏移x), qz((y or 0) * 缩放y + 布局.偏移y)
 end
 
 local function 适配战斗横坐标(x, 布局)
 	布局 = 布局 or 取战斗布局参数()
-	return qz((x or 0) + 布局.偏移x)
+	local 缩放x = tonumber(布局.缩放x) or 1
+	return qz((x or 0) * 缩放x + 布局.偏移x)
 end
 
 local function 适配战斗纵坐标(y, 布局)
 	布局 = 布局 or 取战斗布局参数()
-	return qz((y or 0) + 布局.偏移y)
+	local 缩放y = tonumber(布局.缩放y) or 1
+	return qz((y or 0) * 缩放y + 布局.偏移y)
 end
 
 local function 加载战斗背景资源(资源管理器, 地图编号)
