@@ -32,6 +32,8 @@ function love_sprite:初始化(texture, x, y, width, height)
     self._width = width or 0
     self._height = height or 0
     self._blend = "alpha"
+    -- 未显式置区域时, 换纹理应自动跟随新纹理尺寸, 避免动画帧被旧尺寸裁切
+    self._manualRegion = (tonumber(width) or 0) > 0 or (tonumber(height) or 0) > 0
     self.包围盒 = require("gge_bounding_box")(0, 0, 0, 0)
 
     if type(texture) == "table" then
@@ -130,22 +132,39 @@ function love_sprite:置纹理(texture)
     if texture then
         local img = texture:取LoveImage()
         if img then
-            if self._regionW == 0 then
+            if not self._manualRegion then
                 self._regionW = texture:取宽度()
                 self._width = self._regionW
-            end
-            if self._regionH == 0 then
                 self._regionH = texture:取高度()
                 self._height = self._regionH
+                self._regionX = 0
+                self._regionY = 0
+                self.区域x = self._regionX
+                self.区域y = self._regionY
+                self.区域w = self._regionW
+                self.区域h = self._regionH
+            else
+                if self._regionW == 0 then
+                    self._regionW = texture:取宽度()
+                    self._width = self._regionW
+                end
+                if self._regionH == 0 then
+                    self._regionH = texture:取高度()
+                    self._height = self._regionH
+                end
             end
             self.宽度 = self._width
             self.高度 = self._height
+            if self.包围盒 and self.包围盒.置宽高 then
+                self.包围盒:置宽高(self._width, self._height)
+            end
             self:_rebuildQuad(img)
         end
     end
 end
 
 function love_sprite:置区域(x, y, w, h)
+    self._manualRegion = true
     self._regionX = x or 0
     self._regionY = y or 0
     self._regionW = w or self._regionW
