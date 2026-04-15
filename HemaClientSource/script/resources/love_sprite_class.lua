@@ -4,6 +4,19 @@
 local love_sprite = {}
 love_sprite.__index = love_sprite
 
+local function 解析混合模式(mode)
+    if type(mode) == "number" then
+        if mode == 1 then
+            return "add"
+        end
+        return "alpha"
+    end
+    if type(mode) == "string" and mode ~= "" then
+        return mode
+    end
+    return "alpha"
+end
+
 function love_sprite:初始化(texture, x, y, width, height)
     self._texture = texture  -- love_texture_class 实例
     self._quad = nil
@@ -215,6 +228,13 @@ function love_sprite:显示(x, y, scale)
         y = math.floor(self._stretch.y + 0.5)
     end
 
+    local prevBlend, prevAlphaMode = love.graphics.getBlendMode()
+    local blendMode = 解析混合模式(self._blend)
+    if prevAlphaMode ~= nil then
+        love.graphics.setBlendMode(blendMode, prevAlphaMode)
+    else
+        love.graphics.setBlendMode(blendMode)
+    end
     love.graphics.setColor(self._color)
 
     if self._quad then
@@ -223,6 +243,11 @@ function love_sprite:显示(x, y, scale)
         love.graphics.draw(img, x, y, 0, sx, sy, self._centerX, self._centerY)
     end
 
+    if prevAlphaMode ~= nil then
+        love.graphics.setBlendMode(prevBlend, prevAlphaMode)
+    else
+        love.graphics.setBlendMode(prevBlend)
+    end
     love.graphics.setColor(1, 1, 1, 1)
 end
 

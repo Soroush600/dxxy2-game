@@ -111,7 +111,15 @@ function 动画类:取中间() return ceil((self.结束帧 - self.开始帧)/2) 
 
 function 动画类:置差异(v) self.差异 = v end
 function 动画类:置灰亮(v) self:置混合(0) self:置颜色(0XFF988b8b) end
-function 动画类:置高亮(v) self:置混合(1) self:置颜色(-13158601) end
+function 动画类:置高亮(v)
+	self:置混合(1)
+	if love and love.graphics then
+		-- LOVE 下使用不透明加亮色, 保持“加亮”同时避免过曝
+		self:置颜色(0xFF2C2C2C)
+	else
+		self:置颜色(-13158601)
+	end
+end
 
 function 动画类:置高亮模式(a) self:置混合(1) self:置颜色(a) end
 
