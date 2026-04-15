@@ -1330,6 +1330,40 @@ function 战斗单位类:血条显示(x,y)
 
 end
 
+function 战斗单位类:右键补满血法(x,y)
+  if self.是否显示 == false or self.水中探月 == true then
+    return false
+  end
+  if not (self.敌我 == 1 or self.气血显示 == true) then
+    return false
+  end
+  local 基准x, 基准y
+  if self.躲避开关 then
+    基准x = floor(self.躲避xy.x + self.躲避参数 + self.附加.x - 39)
+    基准y = floor(self.躲避xy.y + self.躲避参数 + self.附加.y - self.高度 + 6)
+  else
+    基准x = floor(self.显示xy.x + self.抖动数据.x + self.附加.x - 39)
+    基准y = floor(self.显示xy.y + self.抖动数据.y + self.附加.y - self.高度 + 6)
+  end
+  local 命中血条 = x >= 基准x and x <= 基准x + 58 and y >= 基准y and y <= 基准y + 4
+  local 命中法条 = x >= 基准x and x <= 基准x + 58 and y >= 基准y + 6 and y <= 基准y + 10
+  if 命中血条 then
+    local 最大气血 = tonumber(self.最大气血 or 0) or 0
+    if 最大气血 > 0 then
+      self.气血 = 最大气血
+    end
+    return true
+  end
+  if 命中法条 then
+    local 最大魔法 = tonumber(self.最大魔法 or 0) or 0
+    if 最大魔法 > 0 then
+      self.魔法 = 最大魔法
+    end
+    return true
+  end
+  return false
+end
+
 function 战斗单位类:血蓝显示()
 
   self.血蓝.气血=self.气血

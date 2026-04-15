@@ -19,6 +19,80 @@ local min = math.min
 local 矩阵 = require("gge_bounding_box")(595+全局游戏x差,1,228,50)
 local qwp = 引擎.取物品功效
 
+local function 取单机服务()
+	local service = rawget(_G, "单机服务")
+	if type(service) == "table" then
+		return service
+	end
+	local flow = package.loaded["script.bootstrap.love_flow_adapter"]
+	if type(flow) ~= "table" then
+		local ok, mod = pcall(require, "script.bootstrap.love_flow_adapter")
+		if ok then
+			flow = mod
+		end
+	end
+	if type(flow) == "table" and type(flow.getLocalService) == "function" then
+		local ok, svc = pcall(flow.getLocalService)
+		if ok and type(svc) == "table" then
+			return svc
+		end
+	end
+	return nil
+end
+
+local function 同步人物补给数值(字段名, 数值)
+	if tp == nil or type(tp.队伍) ~= "table" or type(tp.队伍[1]) ~= "table" then
+		return
+	end
+	tp.队伍[1][字段名] = 数值
+	local service = 取单机服务()
+	if type(service) ~= "table" or type(service.状态) ~= "table" then
+		return
+	end
+	local svcRole = nil
+	if type(service.状态.取角色) == "function" then
+		svcRole = service.状态:取角色()
+	end
+	if type(svcRole) ~= "table" then
+		svcRole = tp.队伍[1]
+		if type(service.状态.设置角色) == "function" then
+			pcall(service.状态.设置角色, service.状态, svcRole)
+		end
+	end
+	if type(svcRole) == "table" then
+		svcRole[字段名] = 数值
+	end
+	if type(service.保存当前角色) == "function" then
+		pcall(service.保存当前角色, service)
+	end
+end
+
+local function 播放补给表现(动画名称)
+	local love入口 = package.loaded["script.bootstrap.love_game_entry"]
+	if type(love入口) == "table" then
+		local 播放函数 = love入口.播放补给表现 or love入口.playQuickRecoverFx
+		if type(播放函数) == "function" then
+			local ok, 已处理 = pcall(播放函数, 动画名称)
+			if ok and 已处理 ~= false then
+				return
+			end
+		end
+	end
+	if tp == nil then
+		return
+	end
+	if tp.音效开启 and tp.资源 ~= nil then
+		local 音效 = tp.资源:载入(wdf配置.."/Audio/药品.mp3","音乐",nil)
+		if 音效 ~= nil then
+			音效:播放()
+			音效:置音量(游戏音效)
+		end
+	end
+	if tp.场景 ~= nil and tp.场景.人物 ~= nil and tp.场景.人物.加入动画 ~= nil then
+		tp.场景.人物:加入动画(动画名称)
+	end
+end
+
 function 系统类_人物框:初始化(根)
 	tp = 根
 	local 资源 = 根.资源
@@ -202,15 +276,24 @@ function 系统类_人物框:显示(dt,x,y)
 	    self.头像框[1]:显示(706+全局游戏x差,0,true)
 	 end
 
-	if self.人物血条:是否选中(x,y) and not tp.选中UI then
+	local 人物血条固定命中 = x >= 758+全局游戏x差 and x <= 758+全局游戏x差+78 and y >= 20 and y <= 32
+	if (self.人物血条:是否选中(x,y) or 人物血条固定命中) and not tp.选中UI then
 		tp.提示:自定义(x-42,y+27,format("#Y/气血：%d/%d",tp.队伍[1].气血,tp.队伍[1].最大气血))
-		if mouseb(1) and not tp.战斗中 and not tp.消息栏焦点 then
-			发送数据(3727,{类型=1})
+		if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
+			local 最大气血值 = tonumber(tp.队伍[1].最大气血 or 0) or 0
+			if 最大气血值 > 0 then
+				同步人物补给数值("气血", 最大气血值)
+				播放补给表现("加血")
+			end
 		end
 	elseif self.人物蓝条:是否选中(x,y) and not tp.选中UI then
 		tp.提示:自定义(x-42,y+27,format("#Y/魔法：%d/%d",tp.队伍[1].魔法,tp.队伍[1].最大魔法))
-		if mouseb(1) and not tp.战斗中 and not tp.消息栏焦点 then
-			发送数据(3728,{类型=1})
+		if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
+			local 最大魔法值 = tonumber(tp.队伍[1].最大魔法 or 0) or 0
+			if 最大魔法值 > 0 then
+				同步人物补给数值("魔法", 最大魔法值)
+				播放补给表现("加蓝")
+			end
 		end
 	elseif self.人物绿条:是否选中(x,y) and not tp.选中UI then
 		--print(string.format("%.2f",9979999999*0.00000001).."亿")
@@ -287,15 +370,21 @@ function 系统类_人物框:显示(dt,x,y)
 
 		if self.bb血条:是否选中(x,y) and not tp.选中UI then
 			tp.提示:自定义(x-42,y+27,format("#Y/气血：%d/%d",cz.气血,cz.最大气血))
-			if mouseb(1) and not tp.战斗中 and not tp.消息栏焦点 then
-				--self:快捷吃药(1)
-				发送数据(3727,{类型=2})
+			if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
+				local 宝宝最大气血值 = tonumber(cz.最大气血 or 0) or 0
+				if 宝宝最大气血值 > 0 then
+					cz.气血 = 宝宝最大气血值
+					播放补给表现("加血")
+				end
 			end
 		elseif self.bb蓝条:是否选中(x,y) and not tp.选中UI then
 			tp.提示:自定义(x-42,y+27,format("#Y/魔法：%d/%d",cz.魔法,cz.最大魔法))
-			if mouseb(1) and not tp.战斗中 and not tp.消息栏焦点 then
-
-			 发送数据(3728,{类型=2})
+			if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
+				local 宝宝最大魔法值 = tonumber(cz.最大魔法 or 0) or 0
+				if 宝宝最大魔法值 > 0 then
+					cz.魔法 = 宝宝最大魔法值
+					播放补给表现("加蓝")
+				end
 			end
 		elseif self.bb绿条:是否选中(x,y) and not tp.选中UI then
 			tp.提示:自定义(x-42,y+27,format("#Y/经验：%d/%d",cz.当前经验,cz.最大经验))

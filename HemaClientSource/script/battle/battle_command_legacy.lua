@@ -574,7 +574,7 @@ function 战斗命令类:更新(dt,x,y,类型)
       end
     end
   end
-  if 引擎.鼠标弹起(右键) then
+  if 引擎.鼠标弹起(右键) and not (战斗类 ~= nil and 战斗类._右键已处理 == true) then
     if self.命令类型=="保护" or self.命令类型=="捕捉" or self.命令类型=="法术" or self.命令类型=="道具"  then
       self.命令版面=true
       self.命令类型="攻击"

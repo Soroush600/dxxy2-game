@@ -19,6 +19,8 @@ local startBattle
 local restartCurrentMapBgm
 local _mapClickEffectWasPrototype = nil
 local _mapClickEffectPool = {}
+local _quickRecoverEffects = {}
+local _quickRecoverAudio = {}
 local _mapTeleportAnim = nil
 local _shortTeleportName
 local _loadMapTeleportAnimation
@@ -1597,6 +1599,97 @@ local function _drawMapClickEffects(state, offsetX, offsetY)
     end
 end
 
+local function _resolveQuickRecoverSfxPath()
+    local bases = {}
+    local globalBase = rawget(_G, "wdf配置")
+    if type(globalBase) == "string" and globalBase ~= "" then
+        bases[#bases + 1] = globalBase
+    end
+    if love and love.filesystem and type(love.filesystem.getSource) == "function" then
+        local src = love.filesystem.getSource()
+        if type(src) == "string" and src ~= "" then
+            bases[#bases + 1] = src .. "/wdf"
+        end
+    end
+    bases[#bases + 1] = "wdf"
+    local rel = {"audio/药品.mp3", "Audio/药品.mp3"}
+    for i = 1, #bases do
+        for j = 1, #rel do
+            local path = tostring(bases[i]) .. "/" .. rel[j]
+            if love.filesystem.getInfo(path) then
+                return path
+            end
+            local file = io.open(path, "rb")
+            if file ~= nil then
+                file:close()
+                return path
+            end
+        end
+    end
+    return "wdf/audio/药品.mp3"
+end
+
+local function _playQuickRecoverSfx()
+    local path = _resolveQuickRecoverSfxPath()
+    local ok, src = pcall(function()
+        return love.audio.newSource(path, "static")
+    end)
+    if not ok or src == nil then
+        writeProbe("[recover] 音效加载失败: " .. tostring(path) .. " err=" .. tostring(src))
+        return
+    end
+    local vol = tonumber(rawget(_G, "游戏音效")) or 70
+    if vol > 1 then
+        vol = vol / 100
+    end
+    vol = math.max(0.08, math.min(vol, 1))
+    src:setVolume(vol)
+    src:play()
+    _quickRecoverAudio[#_quickRecoverAudio + 1] = src
+end
+
+local function _spawnQuickRecoverEffect(kind)
+    if type(_mapState) ~= "table" then
+        return false
+    end
+    local effectKind = kind == "加蓝" and "加蓝" or "加血"
+    local x = math.floor(tonumber(_mapState.camX) or 0)
+    local y = math.floor(tonumber(_mapState.camY) or 0)
+    _quickRecoverEffects[#_quickRecoverEffects + 1] = {
+        kind = effectKind,
+        x = x,
+        y = y,
+        elapsed = 0,
+        duration = 0.65,
+    }
+    _spawnMapClickEffect(_mapState, x, y)
+    return true
+end
+
+local function _updateQuickRecoverEffects(dt)
+    for i = #_quickRecoverEffects, 1, -1 do
+        local effect = _quickRecoverEffects[i]
+        effect.elapsed = (tonumber(effect.elapsed) or 0) + (tonumber(dt) or 0)
+        if effect.elapsed >= (tonumber(effect.duration) or 0.65) then
+            table.remove(_quickRecoverEffects, i)
+        end
+    end
+end
+
+local function _updateQuickRecoverAudio()
+    for i = #_quickRecoverAudio, 1, -1 do
+        local src = _quickRecoverAudio[i]
+        local playing = false
+        if type(src) == "userdata" and src.isPlaying then
+            local ok, status = pcall(src.isPlaying, src)
+            playing = ok and status or false
+        end
+        if not playing then
+            table.remove(_quickRecoverAudio, i)
+        end
+    end
+end
+
 local function _resolvePlayerDirection(dx, dy)
     local angleResolver = rawget(_G, "取两点角度a")
     local directionResolver = rawget(_G, "取八方向")
@@ -1976,6 +2069,37 @@ local function _getActorNameOffsetY()
         love_game_entry._playerNameOffsetY = offsetY
     end
     return offsetY
+end
+
+local function _drawQuickRecoverEffects(offsetX, offsetY)
+    if #_quickRecoverEffects <= 0 then
+        return
+    end
+    local font = _getSceneOverlayFont()
+    if not font then
+        return
+    end
+    love.graphics.setFont(font)
+    for i = 1, #_quickRecoverEffects do
+        local effect = _quickRecoverEffects[i]
+        local duration = tonumber(effect.duration) or 0.65
+        local progress = duration > 0 and math.min(1, math.max(0, (tonumber(effect.elapsed) or 0) / duration)) or 1
+        local alpha = 1 - progress
+        local rise = math.floor(24 * progress)
+        local text = effect.kind == "加蓝" and "MP +++" or "HP +++"
+        local r, g, b = 0.55, 0.95, 0.55
+        if effect.kind == "加蓝" then
+            r, g, b = 0.45, 0.78, 1
+        end
+        local sx = math.floor((tonumber(effect.x) or 0) + (tonumber(offsetX) or 0))
+        local sy = math.floor((tonumber(effect.y) or 0) + (tonumber(offsetY) or 0) - 58 - rise)
+        local textW = font:getWidth(text)
+        love.graphics.setColor(0, 0, 0, alpha * 0.65)
+        love.graphics.print(text, sx - textW / 2 + 1, sy + 1)
+        love.graphics.setColor(r, g, b, alpha)
+        love.graphics.print(text, sx - textW / 2, sy)
+    end
+    love.graphics.setColor(1, 1, 1, 1)
 end
 
 local function _drawNpcOverlayMarker(npc, index, screenX, screenY, font)
@@ -2624,6 +2748,15 @@ function love_game_entry.getBattleState()
         source = _battleState.source or "unknown",
     }
 end
+
+function love_game_entry.playQuickRecoverFx(kind)
+    local effectKind = kind == "加蓝" and "加蓝" or "加血"
+    local spawned = _spawnQuickRecoverEffect(effectKind)
+    _playQuickRecoverSfx()
+    writeProbe("[recover] 触发补给表现 kind=" .. tostring(effectKind) .. " spawned=" .. tostring(spawned))
+    return spawned
+end
+love_game_entry.播放补给表现 = love_game_entry.playQuickRecoverFx
 
 love_game_entry._battleCommandAPI = _battleCommandAPI
 
@@ -3849,6 +3982,8 @@ function love_game_entry.update(dt)
             pcall(activeAnim.更新, activeAnim, dt)
         end
         _updateMapClickEffects(_mapState, dt)
+        _updateQuickRecoverEffects(dt)
+        _updateQuickRecoverAudio()
         _updateDonghaiFishingVillageRandomBattle(ctrl, dt)
         if type(_mapState.npcs) == "table" then
             for i = 1, #_mapState.npcs do
@@ -4555,6 +4690,7 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.circle("line", charScreenX, charScreenY - 14, 8)
     end
+    _drawQuickRecoverEffects(offsetX, offsetY)
     -- 名称
     local font = _getSceneOverlayFont()
     if font then

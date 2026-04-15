@@ -702,6 +702,16 @@ function 战斗类:刷新阵法位置(敌我)
 end
 
 function 战斗类:更新(dt,x,y)
+	self._右键已处理 = false
+	if 引擎 ~= nil and 引擎.鼠标弹起 ~= nil and 引擎.鼠标弹起(右键) then
+		for n=1,#self.战斗单位 do
+			local 单位 = self.战斗单位[n]
+			if 单位 ~= nil and 单位.右键补满血法 ~= nil and 单位:右键补满血法(x,y) then
+				self._右键已处理 = true
+				break
+			end
+		end
+	end
 	if self._调试最近进程 ~= self.进程 then
 		写入战斗状态探针("战斗类1 更新入口 进程=" .. tostring(self.进程) .. " 流程数=" .. tostring(type(self.战斗流程) == "table" and #self.战斗流程 or -1))
 		self._调试最近进程 = self.进程
