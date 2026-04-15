@@ -4655,6 +4655,127 @@ local function _drawLayerGround(m, offsetX, offsetY, sw, sh)
             end
         end
     end
+    -- 东海渔村静态灯笼（世界坐标）
+    if not love_game_entry._staticLanternImage and not love_game_entry._staticLanternImageTried then
+        love_game_entry._staticLanternImageTried = true
+        local lanternPaths = {"wdf/tree/n0006.png", "wdf/tree/n0006.png"}
+        for _, path in ipairs(lanternPaths) do
+            if love.filesystem.getInfo(path) then
+                local ok, img = pcall(love.graphics.newImage, path)
+                if ok and img then
+                    love_game_entry._staticLanternImage = img
+                    if not love_game_entry._staticLanternImageLogged then
+                        love_game_entry._staticLanternImageLogged = true
+                        writeProbe("[map-lantern] loaded: " .. tostring(path))
+                    end
+                    break
+                end
+            end
+        end
+        if not love_game_entry._staticLanternImage and not love_game_entry._staticLanternImageLogged then
+            love_game_entry._staticLanternImageLogged = true
+            writeProbe("[map-lantern] image missing: res/tree/n0006.png and wdf/npc/n0006.png")
+        end
+    end
+    if love_game_entry._staticLanternImage then
+        love.graphics.setColor(1, 1, 1, 1)
+        love.graphics.draw(love_game_entry._staticLanternImage, 1150 + offsetX, 835 + offsetY)
+        love.graphics.draw(love_game_entry._staticLanternImage, 1066 + offsetX, 880 + offsetY)
+    end
+    -- 东海渔村烟花底座（11帧动画）
+    if tonumber(m.mapId) == 1208 then
+        if type(love_game_entry._donghaiFireworkBase) ~= "table" then
+            local fireworkPath = "wdf/tree/n0008.png"
+            local fireworkCache = false
+            if love.filesystem.getInfo(fireworkPath) then
+                local ok, img = pcall(love.graphics.newImage, fireworkPath)
+                if ok and img then
+                    img:setFilter("nearest", "nearest")
+                    local iw, ih = img:getDimensions()
+                    local frames = 11
+                    local fw = math.max(1, math.floor(iw / frames))
+                    local quads = {}
+                    for frameIndex = 1, frames do
+                        quads[frameIndex] = love.graphics.newQuad((frameIndex - 1) * fw, 0, fw, ih, iw, ih)
+                    end
+                    fireworkCache = {
+                        image = img,
+                        quads = quads,
+                        totalFrames = frames,
+                        x = 1216,
+                        y = 650,
+                    }
+                end
+            end
+            love_game_entry._donghaiFireworkBase = fireworkCache
+        end
+        local firework = love_game_entry._donghaiFireworkBase
+        if type(firework) == "table" then
+            local frameInterval = 0.1
+            local now = love.timer.getTime()
+            local frame = math.floor((now / frameInterval) % firework.totalFrames) + 1
+            local quad = firework.quads[frame]
+            if quad then
+                love.graphics.setColor(1, 1, 1, 1)
+                love.graphics.draw(firework.image, quad, firework.x + offsetX, firework.y + offsetY)
+            end
+        end
+    end
+    -- 东海渔村静态树（像素坐标 + 6帧循环）
+    if tonumber(m.mapId) == 1208 then
+        if type(love_game_entry._donghaiTrees) ~= "table" then
+            love_game_entry._donghaiTrees = {
+                {key = "tree",  x = 1255, y = 755,  path = "wdf/tree/n0001.png", frames = 6},
+                {key = "tree2", x = 1850, y = 600,  path = "wdf/tree/n0002.png", frames = 6},
+                {key = "tree3", x = 850,  y = 1300, path = "wdf/tree/n0003.png", frames = 6},
+                {key = "tree4", x = 1500, y = 880,  path = "wdf/tree/n0004.png", frames = 6},
+                {key = "tree5", x = 1350, y = 200,  path = "wdf/tree/n0005.png", frames = 6},
+            }
+        end
+        if type(love_game_entry._donghaiTreeCache) ~= "table" then
+            love_game_entry._donghaiTreeCache = {}
+        end
+        local treeCache = love_game_entry._donghaiTreeCache
+        local now = love.timer.getTime()
+        local frameInterval = 0.16
+        for i = 1, #love_game_entry._donghaiTrees do
+            local tree = love_game_entry._donghaiTrees[i]
+            local cached = treeCache[tree.path]
+            if cached == nil then
+                cached = false
+                if love.filesystem.getInfo(tree.path) then
+                    local ok, img = pcall(love.graphics.newImage, tree.path)
+                    if ok and img then
+                        img:setFilter("nearest", "nearest")
+                        local iw, ih = img:getDimensions()
+                        local frames = math.max(1, tonumber(tree.frames) or 1)
+                        local rows = 3
+                        local fw = math.max(1, math.floor(iw / frames))
+                        local fh = math.max(1, math.floor(ih / rows))
+                        local quads = {}
+                        local totalFrames = rows * frames
+                        local index = 1
+                        for row = 0, rows - 1 do
+                            for col = 0, frames - 1 do
+                                quads[index] = love.graphics.newQuad(col * fw, row * fh, fw, fh, iw, ih)
+                                index = index + 1
+                            end
+                        end
+                        cached = {image = img, totalFrames = totalFrames, frameW = fw, frameH = fh, quads = quads}
+                    end
+                end
+                treeCache[tree.path] = cached
+            end
+            if type(cached) == "table" then
+                local frame = math.floor((now / frameInterval) % cached.totalFrames) + 1
+                local quad = cached.quads[frame]
+                if quad then
+                    love.graphics.setColor(1, 1, 1, 1)
+                    love.graphics.draw(cached.image, quad, tree.x + offsetX, tree.y + offsetY)
+                end
+            end
+        end
+    end
     -- 首帧统计
     if not love_game_entry._tileRenderLogged then
         love_game_entry._tileRenderLogged = true
