@@ -518,7 +518,7 @@ local function 创建敌人战斗数据()
 end
 
 local function 创建试炼敌方队伍()
-  return {
+  local 队伍 = {
     创建敌人战斗数据(),
     {
       名称 = "勾魂魅影",
@@ -557,6 +557,37 @@ local function 创建试炼敌方队伍()
       自动战斗 = false
     }
   }
+  local 扩展模型 = {"剑侠客", "骨精灵", "逍遥生", "飞剑侠", "狐美人", "神天兵", "虎头怪"}
+  local 扩展名称 = {"幽魂", "怨影", "妖灵", "煞星", "魔兵", "邪祟", "残像"}
+  while #队伍 < 10 do
+    local 序号 = #队伍 + 1
+    local 基准 = 队伍[((序号 - 1) % 3) + 1]
+    local 气血 = math.max(100, (tonumber(基准.最大气血 or 150) or 150) + (序号 - 5) * 12)
+    local 魔法 = math.max(40, (tonumber(基准.最大魔法 or 70) or 70) + (序号 - 5) * 6)
+    队伍[序号] = {
+      名称 = "试炼" .. 扩展名称[((序号 - 1) % #扩展名称) + 1] .. tostring(序号),
+      模型 = 扩展模型[((序号 - 1) % #扩展模型) + 1],
+      类型 = "怪物",
+      门派 = "无门派",
+      转生 = 0,
+      飞升 = nil,
+      气血 = 气血,
+      最大气血 = 气血,
+      魔法 = 魔法,
+      最大魔法 = 魔法,
+      队伍 = 2,
+      id = 900000 + 序号,
+      位置 = 序号,
+      染色方案 = 0,
+      染色组 = 0,
+      自动战斗 = false
+    }
+  end
+  for i = 1, #队伍 do
+    队伍[i].位置 = i
+    队伍[i].id = 900000 + i
+  end
+  return 队伍
 end
 
 local function 创建召唤兽战斗数据(角色, 指定索引)
@@ -732,6 +763,18 @@ local function 创建地图遇怪敌方队伍(配置)
       队伍[i].位置 = i
       队伍[i].id = 900000 + i
     end
+    if tostring(配置.地图名 or "") == "东海渔村" then
+      return 队伍
+    end
+    while #队伍 < 10 do
+      local 序号 = #队伍 + 1
+      local 参考 = 队伍[((序号 - 1) % math.max(1, #队伍)) + 1]
+      local 气血 = math.max(80, math.floor((tonumber(参考.最大气血 or 180) or 180) * (0.90 + (序号 % 3) * 0.05)))
+      local 魔法 = math.max(30, math.floor((tonumber(参考.最大魔法 or 80) or 80) * (0.90 + (序号 % 2) * 0.08)))
+      队伍[序号] = 创建野怪战斗数据(tostring(参考.名称 or "野怪") .. "分身" .. tostring(序号), 参考.模型, 气血, 魔法)
+      队伍[序号].位置 = 序号
+      队伍[序号].id = 900000 + 序号
+    end
     return 队伍
   end
   local 主怪气血 = tonumber(配置.气血 or 180) or 180
@@ -744,6 +787,15 @@ local function 创建地图遇怪敌方队伍(配置)
   for i = 1, #队伍 do
     队伍[i].位置 = i
     队伍[i].id = 900000 + i
+  end
+  while #队伍 < 10 do
+    local 序号 = #队伍 + 1
+    local 参考 = 队伍[((序号 - 1) % #队伍) + 1]
+    local 气血 = math.max(80, math.floor((tonumber(参考.最大气血 or 主怪气血) or 主怪气血) * (0.88 + (序号 % 4) * 0.04)))
+    local 魔法 = math.max(30, math.floor((tonumber(参考.最大魔法 or 主怪魔法) or 主怪魔法) * (0.86 + (序号 % 3) * 0.05)))
+    队伍[序号] = 创建野怪战斗数据(tostring(配置.名称 or "野怪") .. "分身" .. tostring(序号), 配置.模型, 气血, 魔法)
+    队伍[序号].位置 = 序号
+    队伍[序号].id = 900000 + 序号
   end
   return 队伍
 end
@@ -791,10 +843,18 @@ local function 取地图遇怪配置(地图编号)
   local function 创建地图遇怪配置(地图名, 怪物池, 气血, 魔法, 经验, 银子)
     怪物池 = type(怪物池) == "table" and 怪物池 or {"野怪"}
     local 队伍 = {}
-    local 队伍规模 = math.min(5, math.max(3, #怪物池))
+    local 是否东海渔村 = tostring(地图名 or "") == "东海渔村"
+    local 队伍规模 = 是否东海渔村 and math.random(1, 10) or math.min(5, math.max(3, #怪物池))
     for i = 1, 队伍规模 do
       local 怪名 = 怪物池[((i - 1) % #怪物池) + 1]
+      if 是否东海渔村 then
+        怪名 = 怪物池[math.random(1, #怪物池)]
+      end
       local 系数 = (i == 1 and 1.0) or (i == 2 and 0.9) or 0.78
+      if 是否东海渔村 then
+        local 系数表 = {1.0, 0.94, 0.90, 0.86, 0.82, 0.78, 0.76, 0.74, 0.72, 0.70}
+        系数 = 系数表[i] or 0.70
+      end
       队伍[#队伍 + 1] = {
         名称 = 怪名,
         模型 = 怪名,

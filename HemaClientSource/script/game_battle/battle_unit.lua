@@ -1295,21 +1295,31 @@ function 战斗单位类:血条显示(x,y)
   if self.是否显示==false then  return  end
   if  self.水中探月==true then return  end
   if self.敌我==1 or self.气血显示==true then
-    local 最大魔法=self.最大魔法
-    if 最大魔法<1 then 最大魔法=1 end
+    local 最大气血 = tonumber(self.最大气血 or 0) or 0
+    local 当前气血 = tonumber(self.气血 or 0) or 0
+    local 最大魔法 = tonumber(self.最大魔法 or 0) or 0
+    local 当前魔法 = tonumber(self.魔法 or 0) or 0
+    if 最大气血 < 1 then 最大气血 = 1 end
+    if 最大魔法 < 1 then 最大魔法 = 1 end
+    if 当前气血 < 0 then 当前气血 = 0 end
+    if 当前气血 > 最大气血 then 当前气血 = 最大气血 end
+    if 当前魔法 < 0 then 当前魔法 = 0 end
+    if 当前魔法 > 最大魔法 then 当前魔法 = 最大魔法 end
+    local 气血宽度 = (当前气血 / 最大气血) * 58
+    local 魔法宽度 = (当前魔法 / 最大魔法) * 58
     if self.躲避开关 then
       战斗类.血条背景:显示(floor(self.躲避xy.x+self.躲避参数 + self.附加.x - 40),floor(self.躲避xy.y+self.躲避参数+ self.附加.y -self.高度+5))
       战斗类.血条背景:显示(floor(self.躲避xy.x+self.躲避参数 + self.附加.x - 40),floor(self.躲避xy.y+self.躲避参数+ self.附加.y -self.高度+11))
-      战斗类.血条栏:置区域(0,0,(self.气血 / self.最大气血) * 58,4)
+      战斗类.血条栏:置区域(0,0,气血宽度,4)
       战斗类.血条栏:显示(floor(self.躲避xy.x+self.躲避参数+ self.附加.x -39),floor(self.躲避xy.y+self.躲避参数 + self.附加.y -self.高度 + 6))
-      战斗类.魔法栏:置区域(0,0,(self.魔法 / 最大魔法) * 58,4)
+      战斗类.魔法栏:置区域(0,0,魔法宽度,4)
       战斗类.魔法栏:显示(floor(self.躲避xy.x+self.躲避参数+ self.附加.x -39),floor(self.躲避xy.y+self.躲避参数 + self.附加.y -self.高度 + 12))
     else
       战斗类.血条背景:显示(floor(self.显示xy.x+self.抖动数据.x + self.附加.x - 40),floor(self.显示xy.y +self.抖动数据.y+ self.附加.y -self.高度+5))
       战斗类.血条背景:显示(floor(self.显示xy.x+self.抖动数据.x + self.附加.x - 40),floor(self.显示xy.y +self.抖动数据.y+ self.附加.y -self.高度+11))
-      战斗类.血条栏:置区域(0,0,(self.气血 / self.最大气血) * 58,4)
+      战斗类.血条栏:置区域(0,0,气血宽度,4)
       战斗类.血条栏:显示(floor(self.显示xy.x +self.抖动数据.x+ self.附加.x -39),floor(self.显示xy.y+self.抖动数据.y + self.附加.y -self.高度 + 6))
-      战斗类.魔法栏:置区域(0,0,(self.魔法 / 最大魔法) * 58,4)
+      战斗类.魔法栏:置区域(0,0,魔法宽度,4)
       战斗类.魔法栏:显示(floor(self.显示xy.x +self.抖动数据.x+ self.附加.x -39),floor(self.显示xy.y+self.抖动数据.y + self.附加.y -self.高度 + 12))
     end
   end
@@ -1410,6 +1420,12 @@ function 战斗单位类:同步气血魔法(数额,类型)
     self.气血=数额
   else
     self.魔法=数额
+  end
+  if self.气血<0 then
+      self.气血=0
+  end
+  if self.魔法<0 then
+      self.魔法=0
   end
   if self.气血>self.最大气血 then
       self.气血=self.最大气血

@@ -3074,6 +3074,22 @@ local function startMinimalBattle(ctrl, source)
         return
     end
     local role = type(ctrl.队伍) == "table" and ctrl.队伍[1] or {}
+    local roleMaxHp = tonumber(role.最大气血)
+    local roleMaxMp = tonumber(role.最大魔法)
+    if roleMaxHp ~= nil and roleMaxHp > 0 then
+        role.气血 = roleMaxHp
+    end
+    if roleMaxMp ~= nil and roleMaxMp > 0 then
+        role.魔法 = roleMaxMp
+    end
+    local heroHp = tonumber(role.气血)
+    if heroHp == nil then
+        heroHp = 520
+    end
+    local heroMaxHp = tonumber(role.最大气血)
+    if heroMaxHp == nil or heroMaxHp <= 0 then
+        heroMaxHp = heroHp > 0 and heroHp or 520
+    end
     _battleState = {
         timer = 0,
         phase = "intro",
@@ -3081,8 +3097,8 @@ local function startMinimalBattle(ctrl, source)
         source = source or "manual",
         hero = {
             name = tostring(role.名称 or "测试玩家"),
-            hp = tonumber(role.气血 or 520) or 520,
-            maxHp = tonumber(role.最大气血 or role.气血 or 520) or 520,
+            hp = math.max(0, heroHp),
+            maxHp = math.max(1, heroMaxHp),
         },
         enemy = {
             name = "山贼头目",
@@ -3131,7 +3147,7 @@ local function updateMinimalBattle(dt, ctrl)
         state.timer = 0
         state.round = 2
     elseif state.phase == "counter" and state.timer >= 1.0 then
-        state.hero.hp = math.max(1, state.hero.hp - 60)
+        state.hero.hp = math.max(0, state.hero.hp - 60)
         appendBattleLog(state, state.enemy.name .. " 反击, 对 " .. state.hero.name .. " 造成 60 伤害")
         state.phase = "finish"
         state.timer = 0
