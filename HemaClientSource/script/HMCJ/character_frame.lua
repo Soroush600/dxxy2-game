@@ -277,6 +277,7 @@ function 系统类_人物框:显示(dt,x,y)
 	 end
 
 	local 人物血条固定命中 = x >= 758+全局游戏x差 and x <= 758+全局游戏x差+78 and y >= 20 and y <= 32
+	local 人物蓝条固定命中 = x >= 758+全局游戏x差 and x <= 758+全局游戏x差+78 and y >= 35 and y <= 47
 	if (self.人物血条:是否选中(x,y) or 人物血条固定命中) and not tp.选中UI then
 		tp.提示:自定义(x-42,y+27,format("#Y/气血：%d/%d",tp.队伍[1].气血,tp.队伍[1].最大气血))
 		if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
@@ -286,7 +287,7 @@ function 系统类_人物框:显示(dt,x,y)
 				播放补给表现("加血")
 			end
 		end
-	elseif self.人物蓝条:是否选中(x,y) and not tp.选中UI then
+	elseif (self.人物蓝条:是否选中(x,y) or 人物蓝条固定命中) and not tp.选中UI then
 		tp.提示:自定义(x-42,y+27,format("#Y/魔法：%d/%d",tp.队伍[1].魔法,tp.队伍[1].最大魔法))
 		if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
 			local 最大魔法值 = tonumber(tp.队伍[1].最大魔法 or 0) or 0

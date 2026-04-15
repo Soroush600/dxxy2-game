@@ -1500,10 +1500,23 @@ local function _setPlayerAnimationDirection(playerAnims, direction)
     end
 end
 
-local function _loadMapClickEffectAnimation()
-    local pooled = _mapClickEffectPool[#_mapClickEffectPool]
+local function _loadMapClickEffectAnimation(effectId)
+    effectId = tonumber(effectId) or 0x00000339
+    if type(_mapClickEffectPool) ~= "table" then
+        _mapClickEffectPool = {}
+    end
+    if type(_mapClickEffectWasPrototype) ~= "table" then
+        _mapClickEffectWasPrototype = {}
+    end
+    local effectKey = tostring(effectId)
+    local effectPool = _mapClickEffectPool[effectKey]
+    if type(effectPool) ~= "table" then
+        effectPool = {}
+        _mapClickEffectPool[effectKey] = effectPool
+    end
+    local pooled = effectPool[#effectPool]
     if pooled then
-        _mapClickEffectPool[#_mapClickEffectPool] = nil
+        effectPool[#effectPool] = nil
         pooled.已载入 = 0
         pooled.时间累积 = 0
         if type(pooled.置方向) == "function" then
@@ -1515,18 +1528,18 @@ local function _loadMapClickEffectAnimation()
     if type(ctrl) ~= "table" or type(ctrl.资源) ~= "table" or type(ctrl.资源.载入) ~= "function" then
         return nil
     end
-    if type(_mapClickEffectWasPrototype) ~= "table" then
+    if type(_mapClickEffectWasPrototype[effectKey]) ~= "table" then
         local ok, anim = pcall(function()
-            return ctrl.资源:载入("dhdh.wdf", "网易WDF动画", 0x00000339)
+            return ctrl.资源:载入("dhdh.wdf", "网易WDF动画", effectId)
         end)
         if not ok or type(anim) ~= "table" or type(anim.was) ~= "table" then
             return nil
         end
-        _mapClickEffectWasPrototype = cloneValue(anim.was)
+        _mapClickEffectWasPrototype[effectKey] = cloneValue(anim.was)
     end
     local animationClass = require("script/resources/animation_resource")
     local ok, anim = pcall(function()
-        return animationClass(nil, nil, cloneValue(_mapClickEffectWasPrototype), 2)
+        return animationClass(nil, nil, cloneValue(_mapClickEffectWasPrototype[effectKey]), 2)
     end)
     if ok and type(anim) == "table" then
         if type(anim.置方向) == "function" then
@@ -1537,11 +1550,12 @@ local function _loadMapClickEffectAnimation()
     return nil
 end
 
-local function _spawnMapClickEffect(state, x, y)
+local function _spawnMapClickEffect(state, x, y, effectId)
     if type(state) ~= "table" then
         return
     end
-    local anim = _loadMapClickEffectAnimation()
+    local finalEffectId = tonumber(effectId) or 0x00000339
+    local anim = _loadMapClickEffectAnimation(finalEffectId)
     if not anim then
         return
     end
@@ -1551,6 +1565,7 @@ local function _spawnMapClickEffect(state, x, y)
         y = math.floor(tonumber(y) or 0),
         anim = anim,
         lastFrame = tonumber(anim.当前帧 or anim.开始帧 or 0) or 0,
+        effectKey = tostring(finalEffectId),
     }
 end
 
@@ -1578,8 +1593,17 @@ local function _updateMapClickEffects(state, dt)
             finished = true
         end
         if finished then
-            if type(anim) == "table" and #_mapClickEffectPool < 16 then
-                _mapClickEffectPool[#_mapClickEffectPool + 1] = anim
+            local effectKey = type(effect) == "table" and tostring(effect.effectKey or "") or ""
+            local effectPool = type(_mapClickEffectPool) == "table" and _mapClickEffectPool[effectKey] or nil
+            if type(effectPool) ~= "table" then
+                effectPool = {}
+                if type(_mapClickEffectPool) ~= "table" then
+                    _mapClickEffectPool = {}
+                end
+                _mapClickEffectPool[effectKey] = effectPool
+            end
+            if type(anim) == "table" and #effectPool < 16 then
+                effectPool[#effectPool + 1] = anim
             end
             table.remove(state.clickEffects, i)
         end
@@ -1662,7 +1686,7 @@ local function _spawnQuickRecoverEffect(kind)
         elapsed = 0,
         duration = 0.65,
     }
-    _spawnMapClickEffect(_mapState, x, y)
+    _spawnMapClickEffect(_mapState, x, y, 0x00000017)
     return true
 end
 
