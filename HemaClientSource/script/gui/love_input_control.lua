@@ -254,7 +254,7 @@ function love_input:显示()
     end
 
     love.graphics.setColor(self._颜色)
-    love.graphics.print(displayText, x, y)
+    love.graphics.print(displayText, x, y-5)
 
     -- 显示光标
     if self._焦点 then

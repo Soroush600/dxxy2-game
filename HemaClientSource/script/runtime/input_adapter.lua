@@ -6,6 +6,39 @@ input_adapter.__index = input_adapter
 
 -- LOVE button mapping: 1=left, 2=right, 3=middle
 -- GGE button mapping: 1=left, 2=right, 3=middle (same)
+local loveKeyToLegacyCode = {
+    ["return"] = 0x0D,
+    ["kpenter"] = 0x0D,
+    ["escape"] = 0x1B,
+    ["backspace"] = 0x08,
+    ["tab"] = 0x09,
+    ["space"] = 0x20,
+    ["left"] = 0x25,
+    ["up"] = 0x26,
+    ["right"] = 0x27,
+    ["down"] = 0x28,
+    ["lshift"] = 0x10,
+    ["rshift"] = 0x10,
+    ["lctrl"] = 0x11,
+    ["rctrl"] = 0x11,
+    ["lalt"] = 0x12,
+    ["ralt"] = 0x12,
+}
+
+local function normalizeKeyAliases(key)
+    local aliases = {key}
+    if type(key) == "string" then
+        local lower = string.lower(key)
+        if lower ~= key then
+            aliases[#aliases + 1] = lower
+        end
+        local code = loveKeyToLegacyCode[lower]
+        if code ~= nil then
+            aliases[#aliases + 1] = code
+        end
+    end
+    return aliases
+end
 
 function input_adapter.new()
     local self = setmetatable({}, input_adapter)
@@ -26,7 +59,6 @@ end
 function input_adapter:beginFrame()
     -- Reset per-frame transients only; state snapshot is in endFrame
     self.wheelDelta = 0
-    self.textBuffer = ""
 end
 
 -- Call at the end of each frame (after love.draw)
@@ -51,11 +83,15 @@ end
 -- LOVE event callbacks (called from love_main.lua)
 --------------------------------------------------------------------
 function input_adapter:onKeyPressed(key)
-    self.currentKeys[key] = true
+    for _, alias in ipairs(normalizeKeyAliases(key)) do
+        self.currentKeys[alias] = true
+    end
 end
 
 function input_adapter:onKeyReleased(key)
-    self.currentKeys[key] = false
+    for _, alias in ipairs(normalizeKeyAliases(key)) do
+        self.currentKeys[alias] = false
+    end
 end
 
 function input_adapter:onMousePressed(button)
