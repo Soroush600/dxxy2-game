@@ -3764,6 +3764,19 @@ local function _isChatInputAreaHit(x, y)
     return x >= 0 and x <= 440 and y >= top and y <= bottom
 end
 
+function love_game_entry._isProc4ChatHit(ctrl, x, y)
+    if type(ctrl) == "table" and type(ctrl.窗口) == "table" and type(ctrl.窗口.消息框) == "table" then
+        local chatWin = ctrl.窗口.消息框
+        if type(chatWin.命中区域) == "function" then
+            local ok, hit = pcall(chatWin.命中区域, chatWin, x, y)
+            if ok and hit then
+                return true
+            end
+        end
+    end
+    return _isChatInputAreaHit(x, y)
+end
+
 function love_game_entry.update(dt)
     _enforceSoftwareCursorOnly()
     rawset(_G, "全局dt", dt)
@@ -4051,27 +4064,8 @@ function love_game_entry.update(dt)
         end
     end
 
-    -- Phase 9: 摄像机键盘移动
+    -- Phase 9: 鼠标点击移动
     if proc == 4 and _mapState and type(_mapState) == "table" and not _battleState then
-        local speed = 400 * dt
-        local deltaX = 0
-        local deltaY = 0
-        if love.keyboard.isDown("w") or love.keyboard.isDown("up") then
-            deltaY = deltaY - speed
-        end
-        if love.keyboard.isDown("s") or love.keyboard.isDown("down") then
-            deltaY = deltaY + speed
-        end
-        if love.keyboard.isDown("a") or love.keyboard.isDown("left") then
-            deltaX = deltaX - speed
-        end
-        if love.keyboard.isDown("d") or love.keyboard.isDown("right") then
-            deltaX = deltaX + speed
-        end
-        if deltaX ~= 0 or deltaY ~= 0 then
-            _clearMapMoveState(_mapState)
-            _applyManualMapMove(_mapState, deltaX, deltaY)
-        end
         -- 鼠标点击移动: 角色平滑移动到目标位置
         if _hasMoveTarget(_mapState) then
             local dx = _mapState.moveTargetX - _mapState.camX
@@ -5177,7 +5171,7 @@ function love_game_entry._drawMainWindows(ctrl)
 end
 
 function love_game_entry._isProc4UiHit(ctrl, x, y)
-    if not ctrl or ctrl.进程 ~= 4 or ctrl.隐藏UI then
+    if not ctrl or ctrl.进程 ~= 4 then
         return false
     end
     if type(ctrl.取鼠标所在窗口) ~= "function" then
@@ -5576,16 +5570,10 @@ function love_game_entry.onMousePressed(x, y, button)
             end
             return
         end
-        if type(ctrl.窗口) == "table" and type(ctrl.窗口.消息框) == "table" then
-            local chatWin = ctrl.窗口.消息框
-            if type(chatWin.命中区域) == "function" then
-                local ok, hit = pcall(chatWin.命中区域, chatWin, x, y)
-                if ok and hit then
-                    return
-                end
-            end
-        end
-        if _isChatInputAreaHit(x, y) then
+        if love_game_entry._isProc4ChatHit(ctrl, x, y) then
+            ctrl.隐藏UI = false
+            ctrl.恢复UI = false
+            ctrl.选中UI = true
             return
         end
 

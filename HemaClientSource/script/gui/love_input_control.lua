@@ -20,6 +20,7 @@ end
 
 local love_input = {}
 love_input.__index = love_input
+local trackedKeys = {"backspace", "delete", "left", "right", "home", "end"}
 
 -- 全局输入列表 (焦点互斥)
 love_input._allInputs = {}
@@ -46,8 +47,19 @@ function love_input.创建(名称, x, y, 宽度, 高度, 根)
     self._根 = 根
     self._字体 = love.graphics.getFont()
     self._文字大小 = 14
+    self._按键状态 = {}
     table.insert(love_input._allInputs, self)
     return self
+end
+
+function love_input:置坐标(x, y)
+    self._x = self._px + (x or 0)
+    self._y = self._py + (y or 0)
+    return self
+end
+
+function love_input:取坐标()
+    return self._x, self._y
 end
 
 function love_input:置文本(v)
@@ -120,6 +132,7 @@ function love_input:置焦点(v)
         for _, inp in ipairs(love_input._allInputs) do
             if inp ~= self then inp._焦点 = false end
         end
+        self._光标闪烁 = 0
     end
     self._焦点 = v
 end
@@ -142,6 +155,13 @@ end
 
 function love_input:是否禁止()
     return false
+end
+
+function love_input:屏蔽快捷键()
+end
+
+function love_input:检查点(mx, my)
+    return self:是否点击(mx, my)
 end
 
 function love_input:_检查模式(ch)
@@ -220,12 +240,10 @@ function love_input:处理鼠标(mx, my, button)
     return false
 end
 
-function love_input:显示(ox, oy)
+function love_input:显示()
     if not self._可视 then return end
-    ox = ox or 0
-    oy = oy or 0
-    local x = self._x + ox
-    local y = self._y + oy
+    local x = self._x
+    local y = self._y
 
     -- 显示文本
     local displayText
@@ -257,6 +275,27 @@ function love_input:显示(ox, oy)
 end
 
 function love_input:更新(dt, mx, my)
+    if not self._可视 then
+        return
+    end
+    if 引擎 and 引擎.取输入字符 and self._焦点 then
+        local text = 引擎.取输入字符()
+        if text and text ~= "" then
+            self:添加文本(text)
+            self._光标闪烁 = 0
+        end
+    end
+    if love and love.keyboard and love.keyboard.isDown then
+        for _, key in ipairs(trackedKeys) do
+            local isDown = love.keyboard.isDown(key)
+            local wasDown = self._按键状态[key] == true
+            self._按键状态[key] = isDown
+            if self._焦点 and isDown and not wasDown then
+                self:处理按键(key)
+                self._光标闪烁 = 0
+            end
+        end
+    end
     if self._焦点 then
         self._光标闪烁 = self._光标闪烁 + dt
     end
@@ -300,6 +339,21 @@ function love_gui_loader:创建控件(名称)
         return inp
     end
     function ctrl:更新(dt, x, y)
+        if 引擎 and 引擎.鼠标按下 and 引擎.鼠标按下(0) then
+            local handled = false
+            for _, v in ipairs(ctrl._子控件) do
+                if type(v) == "table" and v.处理鼠标 and v:处理鼠标(x, y, 0) then
+                    handled = true
+                end
+            end
+            if not handled then
+                for _, v in ipairs(ctrl._子控件) do
+                    if type(v) == "table" and v.置焦点 then
+                        v:置焦点(false)
+                    end
+                end
+            end
+        end
         for _, v in ipairs(ctrl._子控件) do
             if type(v) == "table" and v.更新 then v:更新(dt, x, y) end
         end

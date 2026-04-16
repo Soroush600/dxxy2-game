@@ -22,6 +22,11 @@ local mouseb = 引擎.鼠标弹起
 local keyb   = 引擎.按键按下
 local format = string.format
 local bbx = 引擎.画矩形
+local loaderFactory = require("ggeui/loader_class")
+
+if love and love.graphics then
+	loaderFactory = require("script/gui/love_input_control").new
+end
 
 local function 深拷贝数据(数据, 已拷贝)
   if type(数据) ~= "table" then
@@ -182,7 +187,7 @@ function 系统类_消息框:初始化(根)
 	self.表情开关.当前帧 = 2
 	self.表情开关:更新纹理()
 --	self.动作开关 = 按钮(资源:载入('dhdkt.wdf',"网易WDF动画",0x00000024),0,0,1,true)
-	self.控件类 = require("ggeui/loader_class")()
+	self.控件类 = loaderFactory()
 	local 总控件 = self.控件类:创建控件('创建控件')
 	总控件:置可视(true,true)
 	self.输入 = 总控件:创建输入("创建输入",47,600,330,14)
@@ -399,11 +404,14 @@ function 系统类_消息框:显示(dt,mx,my)
 
 	end
 	if not tp.隐藏UI then
+		self.输入:置坐标(0,全局游戏y差)
 		self.控件类:更新(dt,mx,my)
+		if self.输入.是否焦点 ~= nil and self.输入:是否焦点() then
+			tp.消息栏焦点 = true
+		end
 		self.输入背景:显示(41,575+20+全局游戏y差)
 		self.频道背景:显示(0,575+20+全局游戏y差)
 		self.控件类:显示(mx,my)
-		self.输入:置坐标(0,全局游戏y差)
 		self.表情开关:显示(423+全局游戏x差,572+48+全局游戏y差)
 --		self.动作开关:更新(mx,my)
 --		self.动作开关:显示(411,572+20+全局游戏y差)
