@@ -3677,7 +3677,51 @@ function love_game_entry.load()
 end
 
 -- LOVE2D 聊天气泡状态 (opcode 1017 → 玩家头上显示气泡)
-local _liveChatBubble = { text = nil, expireAt = 0 }
+love_game_entry._playerBubbleCfg = love_game_entry._playerBubbleCfg or {
+    maxCount = 5,
+    duration = 5.0,
+    fadeSeconds = 0.5,
+    padding = 6,
+    spacing = 4,
+    maxCharsPerLine = 10,
+    bgColor = {0, 0, 0, 0.3},
+    borderColor = {0.5, 1, 0.5, 0.5},
+    textColor = {1, 1, 1, 1},
+}
+love_game_entry._liveChatBubbles = love_game_entry._liveChatBubbles or {}
+
+function love_game_entry._stripColorCodes(text)
+    return tostring(text or ""):gsub("#[RGBYPCOW]", "")
+end
+
+function love_game_entry._getPlayerBubbleFont()
+    if love_game_entry._playerBubbleFont then
+        return love_game_entry._playerBubbleFont
+    end
+    local fontPath = "wdf/font/AlibabaPuHuiTi-3-55-Regular.ttf"
+    local font = love.filesystem.getInfo(fontPath) and love.graphics.newFont(fontPath, 14) or love.graphics.newFont(14)
+    love_game_entry._playerBubbleFont = font
+    return font
+end
+
+function love_game_entry._pushLiveChatBubble(text)
+    local cfg = love_game_entry._playerBubbleCfg or {}
+    local bubbles = love_game_entry._liveChatBubbles or {}
+    love_game_entry._liveChatBubbles = bubbles
+    local plainText = love_game_entry._stripColorCodes(text)
+    if plainText == "" then
+        return
+    end
+    local now = love.timer.getTime()
+    bubbles[#bubbles + 1] = {
+        text = plainText,
+        createdAt = now,
+        expireAt = now + (tonumber(cfg.duration) or 5.0),
+    }
+    while #bubbles > (tonumber(cfg.maxCount) or 5) do
+        table.remove(bubbles, 1)
+    end
+end
 
 local function _ensureProc4Shout(ctrl)
     if type(ctrl.喊话) == "table" and rawget(ctrl.喊话, "_isLove2dShout") then
@@ -3687,8 +3731,7 @@ local function _ensureProc4Shout(ctrl)
         _isLove2dShout = true,
         写入 = function(self, playerObj, animData, text)
             if type(text) == "string" and text ~= "" then
-                _liveChatBubble.text = text
-                _liveChatBubble.expireAt = love.timer.getTime() + 5.0
+                love_game_entry._pushLiveChatBubble(text)
                 writeProbe("[chat-bubble] 气泡已设置: " .. text)
             end
         end,
@@ -4844,24 +4887,73 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
         love.graphics.setColor(1, 1, 0.6, 1)
         love.graphics.print(roleName, charScreenX - nameW / 2, nameY)
     end
-    -- 聊天气泡 (opcode 1017)
-    if _liveChatBubble.text and love.timer.getTime() < _liveChatBubble.expireAt then
-        local bubFont = _getSceneOverlayFont()
-        if bubFont then
-            local bubText = _liveChatBubble.text
-            local textW = bubFont:getWidth(bubText)
-            local bubX = charScreenX - math.floor(textW / 2) - 6
-            local bubY = charScreenY - 100
-            love.graphics.setFont(bubFont)
-            love.graphics.setColor(0, 0, 0, 0.72)
-            love.graphics.rectangle("fill", bubX, bubY, textW + 12, 22, 4, 4)
-            love.graphics.setColor(0.85, 0.92, 1, 0.9)
-            love.graphics.rectangle("line", bubX, bubY, textW + 12, 22, 4, 4)
-            love.graphics.setColor(1, 1, 1, 1)
-            love.graphics.print(bubText, bubX + 6, bubY + 3)
+    -- 聊天气泡 (opcode 1017): 最多5条，换行10字，最后0.5秒淡出
+    local bubbleCfg = love_game_entry._playerBubbleCfg or {}
+    local liveChatBubbles = love_game_entry._liveChatBubbles or {}
+    if #liveChatBubbles > 0 then
+        local now = love.timer.getTime()
+        for i = #liveChatBubbles, 1, -1 do
+            if now >= (liveChatBubbles[i].expireAt or 0) then
+                table.remove(liveChatBubbles, i)
+            end
         end
-    elseif _liveChatBubble.text and love.timer.getTime() >= _liveChatBubble.expireAt then
-        _liveChatBubble.text = nil
+    end
+    if #liveChatBubbles > 0 then
+        local bubFont = love_game_entry._getPlayerBubbleFont()
+        if bubFont then
+            love.graphics.setFont(bubFont)
+            local lineHeight = bubFont:getHeight() + 2
+            local layouts = {}
+            local totalHeight = 0
+            local now = love.timer.getTime()
+            for i = 1, #liveChatBubbles do
+                local bubble = liveChatBubbles[i]
+                local lines = wrapUtf8ByCount(bubble.text, tonumber(bubbleCfg.maxCharsPerLine) or 10)
+                if #lines == 0 then
+                    lines = {bubble.text}
+                end
+                local maxLineW = 0
+                for j = 1, #lines do
+                    maxLineW = math.max(maxLineW, bubFont:getWidth(lines[j]))
+                end
+                local bubblePadding = tonumber(bubbleCfg.padding) or 6
+                local w = maxLineW + bubblePadding * 2
+                local h = lineHeight * #lines + bubblePadding * 2
+                local remain = math.max(0, (bubble.expireAt or now) - now)
+                local alpha = 1
+                local fadeSeconds = tonumber(bubbleCfg.fadeSeconds) or 0.5
+                if remain <= fadeSeconds then
+                    alpha = math.max(0, remain / fadeSeconds)
+                end
+                layouts[#layouts + 1] = {lines = lines, w = w, h = h, alpha = alpha, padding = bubblePadding}
+                totalHeight = totalHeight + h
+                if i < #liveChatBubbles then
+                    totalHeight = totalHeight + (tonumber(bubbleCfg.spacing) or 4)
+                end
+            end
+            local topY = math.floor(charScreenY - 100 - totalHeight)
+            local cursorY = topY
+            for i = 1, #layouts do
+                local layout = layouts[i]
+                local bx = math.floor(charScreenX - layout.w / 2)
+                local by = cursorY
+                local ba = layout.alpha
+                local bgColor = bubbleCfg.bgColor or {0, 0, 0, 0.3}
+                local borderColor = bubbleCfg.borderColor or {0.5, 1, 0.5, 0.5}
+                local textColor = bubbleCfg.textColor or {1, 1, 1, 1}
+                local spacing = tonumber(bubbleCfg.spacing) or 4
+                love.graphics.setColor(bgColor[1], bgColor[2], bgColor[3], (bgColor[4] or 0.3) * ba)
+                love.graphics.rectangle("fill", bx, by, layout.w, layout.h, 6, 6)
+                love.graphics.setColor(borderColor[1], borderColor[2], borderColor[3], (borderColor[4] or 0.5) * ba)
+                love.graphics.rectangle("line", bx, by, layout.w, layout.h, 6, 6)
+                love.graphics.setColor(textColor[1], textColor[2], textColor[3], (textColor[4] or 1) * ba)
+                for j = 1, #layout.lines do
+                    love.graphics.printf(layout.lines[j], bx + layout.padding, by + layout.padding + (j - 1) * lineHeight, layout.w - layout.padding * 2, "center")
+                end
+                cursorY = cursorY + layout.h + spacing
+            end
+            love.graphics.setColor(1, 1, 1, 1)
+        end
     end
 end
 

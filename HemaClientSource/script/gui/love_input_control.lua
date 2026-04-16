@@ -18,6 +18,40 @@ local function utf8chars(s)
     return chars
 end
 
+local function utf8slice(s, charCount)
+    if type(s) ~= "string" or s == "" or not charCount or charCount <= 0 then
+        return ""
+    end
+    local i = 1
+    local count = 0
+    while i <= #s and count < charCount do
+        local b = string.byte(s, i)
+        local len
+        if b < 0x80 then len = 1
+        elseif b < 0xE0 then len = 2
+        elseif b < 0xF0 then len = 3
+        else len = 4 end
+        i = i + len
+        count = count + 1
+    end
+    return s:sub(1, i - 1)
+end
+
+local imePanelDefaults = {
+    padding = 6,
+    spacing = 12,
+    minWidth = 120,
+    offset = 2,
+    position = "above",
+    pollInterval = 0.05,
+    bgColor = {0.08, 0.08, 0.12, 0.95},
+    borderColor = {0.35, 0.55, 0.95, 0.7},
+    indexColor = {0.45, 0.75, 1.0, 1},
+    selectedTextColor = {1, 1, 0.5, 1},
+    normalTextColor = {1, 1, 1, 0.95},
+    pageColor = {0.6, 0.6, 0.6, 0.8},
+}
+
 local love_input = {}
 love_input.__index = love_input
 local trackedKeys = {"backspace", "delete", "left", "right", "home", "end"}
@@ -45,16 +79,166 @@ function love_input.创建(名称, x, y, 宽度, 高度, 根)
     self._光标闪烁 = 0
     self._初始化 = true
     self._根 = 根
-    self._字体 = love.graphics.getFont()
+    local fontPath = "wdf/font/AlibabaPuHuiTi-3-55-Regular.ttf"
+    if love and love.filesystem and love.filesystem.getInfo(fontPath) then
+        self._字体 = love.graphics.newFont(fontPath, 13)
+    else
+        self._字体 = love.graphics.newFont(13)
+    end
     self._文字大小 = 14
     self._按键状态 = {}
+    self._imeComposing = ""
+    self._imeStart = 0
+    self._imeLength = 0
+    self._imePanel = {
+        candidates = {},
+        selected = 1,
+        page = 1,
+        totalPages = 1,
+        timer = 0,
+        font = nil,
+    }
     table.insert(love_input._allInputs, self)
     return self
+end
+
+function love_input:_getImePanelFont()
+    local panel = self._imePanel
+    if panel.font then
+        return panel.font
+    end
+    local fontPath = "wdf/font/AlibabaPuHuiTi-3-55-Regular.ttf"
+    if love and love.filesystem and love.filesystem.getInfo(fontPath) then
+        panel.font = love.graphics.newFont(fontPath, 13)
+    else
+        panel.font = love.graphics.newFont(13)
+    end
+    return panel.font
+end
+
+function love_input:_pollImeCandidates(dt)
+    local panel = self._imePanel
+    panel.timer = (panel.timer or 0) + (tonumber(dt) or 0)
+    if panel.timer < imePanelDefaults.pollInterval then
+        return
+    end
+    panel.timer = 0
+    local candidates, selected, page, totalPages = nil, nil, nil, nil
+    local libs = rawget(_G, "libs")
+    local provider = (type(libs) == "table" and libs.ime_candidates) or rawget(_G, "ime_candidates")
+    if type(provider) == "table" then
+        if type(provider.getCandidates) == "function" then
+            local ok, res = pcall(provider.getCandidates, provider)
+            if ok and type(res) == "table" then
+                candidates = res.candidates or res.list or res.items or candidates
+                selected = res.selected or res.index or selected
+                page = res.page or page
+                totalPages = res.totalPages or res.pages or totalPages
+            end
+        elseif type(provider.get_candidates) == "function" then
+            local ok, list = pcall(provider.get_candidates, provider)
+            if ok and type(list) == "table" then
+                candidates = list
+            end
+        end
+    end
+    if type(candidates) ~= "table" then
+        candidates = {}
+    end
+    panel.candidates = candidates
+    panel.selected = tonumber(selected) or 1
+    panel.page = tonumber(page) or 1
+    panel.totalPages = tonumber(totalPages) or 1
+end
+
+function love_input:_drawImeCandidatePanel(baseX, baseY)
+    local panel = self._imePanel
+    local candidates = panel.candidates or {}
+    if #candidates == 0 then
+        return
+    end
+    local font = self:_getImePanelFont()
+    local pad = imePanelDefaults.padding
+    local spacing = imePanelDefaults.spacing
+    local pageText = string.format("%d/%d", math.max(1, panel.page or 1), math.max(1, panel.totalPages or 1))
+    local contentW = 0
+    for i = 1, #candidates do
+        local text = tostring(candidates[i] or "")
+        local token = tostring(i) .. "." .. text
+        contentW = contentW + font:getWidth(token)
+        if i < #candidates then
+            contentW = contentW + spacing
+        end
+    end
+    if #candidates > 0 then
+        contentW = contentW + spacing + font:getWidth(pageText)
+    end
+    local panelW = math.max(imePanelDefaults.minWidth, contentW + pad * 2)
+    local panelH = math.max(font:getHeight() + pad * 2, 22)
+    local x = baseX
+    local y = imePanelDefaults.position == "above" and (baseY - panelH - imePanelDefaults.offset) or (baseY + self._高度 + imePanelDefaults.offset)
+    local sw = love.graphics.getWidth()
+    local sh = love.graphics.getHeight()
+    if x + panelW > sw then
+        x = sw - panelW - 2
+    end
+    if x < 0 then
+        x = 0
+    end
+    if y < 0 then
+        y = 0
+    elseif y + panelH > sh then
+        y = sh - panelH - 2
+    end
+    love.graphics.setFont(font)
+    love.graphics.setColor(imePanelDefaults.bgColor)
+    love.graphics.rectangle("fill", x, y, panelW, panelH, 4, 4)
+    love.graphics.setColor(imePanelDefaults.borderColor)
+    love.graphics.rectangle("line", x, y, panelW, panelH, 4, 4)
+    local cursorX = x + pad
+    local textY = y + pad
+    for i = 1, #candidates do
+        local text = tostring(candidates[i] or "")
+        local indexText = tostring(i) .. "."
+        love.graphics.setColor(imePanelDefaults.indexColor)
+        love.graphics.print(indexText, cursorX, textY)
+        cursorX = cursorX + font:getWidth(indexText)
+        if i == (panel.selected or 1) then
+            love.graphics.setColor(imePanelDefaults.selectedTextColor)
+        else
+            love.graphics.setColor(imePanelDefaults.normalTextColor)
+        end
+        love.graphics.print(text, cursorX, textY)
+        cursorX = cursorX + font:getWidth(text)
+        if i < #candidates then
+            cursorX = cursorX + spacing
+        end
+    end
+    if #candidates > 0 then
+        cursorX = cursorX + spacing
+        love.graphics.setColor(imePanelDefaults.pageColor)
+        love.graphics.print(pageText, cursorX, textY)
+    end
+    love.graphics.setColor(1, 1, 1, 1)
+end
+
+function love_input:_更新系统输入状态()
+    if not (love and love.keyboard and love.keyboard.setTextInput) then
+        return
+    end
+    if self._焦点 and self._可视 then
+        love.keyboard.setTextInput(true, self._x, self._y, self._宽度, self._高度)
+    else
+        love.keyboard.setTextInput(false)
+    end
 end
 
 function love_input:置坐标(x, y)
     self._x = self._px + (x or 0)
     self._y = self._py + (y or 0)
+    if self._焦点 then
+        self:_更新系统输入状态()
+    end
     return self
 end
 
@@ -135,6 +319,12 @@ function love_input:置焦点(v)
         self._光标闪烁 = 0
     end
     self._焦点 = v
+    if not v then
+        self._imeComposing = ""
+        self._imeStart = 0
+        self._imeLength = 0
+    end
+    self:_更新系统输入状态()
 end
 
 function love_input:是否焦点()
@@ -143,6 +333,7 @@ end
 
 function love_input:置可视(v, _)
     self._可视 = v
+    self:_更新系统输入状态()
 end
 
 function love_input:是否可视()
@@ -244,6 +435,11 @@ function love_input:显示()
     if not self._可视 then return end
     local x = self._x
     local y = self._y
+    local textY = y
+    local prevFont = love.graphics.getFont()
+    if self._字体 then
+        love.graphics.setFont(self._字体)
+    end
 
     -- 显示文本
     local displayText
@@ -254,7 +450,7 @@ function love_input:显示()
     end
 
     love.graphics.setColor(self._颜色)
-    love.graphics.print(displayText, x, y-5)
+    love.graphics.print(displayText, x, textY)
 
     -- 显示光标
     if self._焦点 then
@@ -267,11 +463,33 @@ function love_input:显示()
                 cursorText = table.concat(self._内容, "", 1, self._光标位置 - 1)
             end
             local cursorX = x + self._字体:getWidth(cursorText)
+            local imeText = self._imeComposing or ""
+            if imeText ~= "" then
+                local imePrefix = utf8slice(imeText, self._imeStart or 0)
+                local imeBody = imeText
+                if (self._imeLength or 0) > 0 then
+                    imeBody = utf8slice(imeText:sub(#imePrefix + 1), self._imeLength or 0)
+                    if imeBody == "" then
+                        imeBody = imeText
+                    end
+                end
+                love.graphics.setColor(1, 0.88, 0.36, 1)
+                love.graphics.print(imeText, cursorX, textY)
+                local underlineY = textY + self._高度 - 2
+                local lineStart = cursorX + self._字体:getWidth(imePrefix)
+                local lineEnd = lineStart + self._字体:getWidth(imeBody)
+                love.graphics.line(lineStart, underlineY, lineEnd, underlineY)
+                cursorX = cursorX + self._字体:getWidth(imeText)
+            end
             love.graphics.setColor(self._光标颜色)
-            love.graphics.rectangle("fill", cursorX, y, 1, self._高度)
+            love.graphics.rectangle("fill", cursorX, textY, 1, self._高度)
         end
+        self:_drawImeCandidatePanel(x, textY)
     end
     love.graphics.setColor(1, 1, 1, 1)
+    if prevFont then
+        love.graphics.setFont(prevFont)
+    end
 end
 
 function love_input:更新(dt, mx, my)
@@ -297,7 +515,20 @@ function love_input:更新(dt, mx, my)
         end
     end
     if self._焦点 then
+        if 引擎 and 引擎.取输入法组合态 then
+            local composing, startPos, selLen = 引擎.取输入法组合态()
+            self._imeComposing = tostring(composing or "")
+            self._imeStart = tonumber(startPos) or 0
+            self._imeLength = tonumber(selLen) or 0
+        end
+        self:_pollImeCandidates(dt)
         self._光标闪烁 = self._光标闪烁 + dt
+    else
+        self._imeComposing = ""
+        self._imeStart = 0
+        self._imeLength = 0
+        self._imePanel.candidates = {}
+        self._imePanel.timer = 0
     end
 end
 
@@ -406,7 +637,11 @@ function love_gui_loader:onMousePressed(mx, my, button)
     if not handled then
         -- 点击空白处取消所有焦点
         for _, inp in ipairs(self._inputs) do
-            inp._焦点 = false
+            if type(inp.置焦点) == "function" then
+                inp:置焦点(false)
+            else
+                inp._焦点 = false
+            end
         end
     end
     return handled

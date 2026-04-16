@@ -125,6 +125,13 @@ local bootstrap     = require("script.bootstrap.bootstrap")
 local love_runtime  = require("script.runtime.love_runtime")
 local input_adapter = require("script.runtime.input_adapter")
 local engine_compat = require("script.runtime.engine_compat")
+local ime_candidates = nil
+do
+    local ok, mod = pcall(require, "script.runtime.ime_candidates")
+    if ok and type(mod) == "table" then
+        ime_candidates = mod
+    end
+end
 
 --------------------------------------------------------------------
 -- 模块实例
@@ -237,6 +244,18 @@ function love.load(arg)
 
     -- 5. 安装全局缺失回调
     bootstrap.installGlobalFallback(引擎对象)
+
+    -- 5.1 IME 候选词 provider（供聊天输入候选面板轮询）
+    if type(rawget(_G, "libs")) ~= "table" then
+        rawset(_G, "libs", {})
+    end
+    if ime_candidates and type(ime_candidates.getCandidates) == "function" then
+        _G.libs.ime_candidates = ime_candidates
+        rawset(_G, "ime_candidates", ime_candidates)
+        writeProbe("[ime] candidate provider ready: script.runtime.ime_candidates")
+    else
+        writeProbe("[ime] candidate provider missing")
+    end
 
     -- 6. 根据启动模式加载
     if bootstrapMode == "game" then
@@ -460,10 +479,25 @@ function love.textinput(text)
 end
 
 -- M27: IME 组合态追踪 (中文输入法候选)
-function love.textediting(text, start, length)
+local _imeEditedProbeLogged = false
+local function _handleTextEdited(text, start, length)
     if inputAdapter and type(inputAdapter.onTextEditing) == "function" then
         inputAdapter:onTextEditing(text, start, length)
+        if not _imeEditedProbeLogged then
+            _imeEditedProbeLogged = true
+            writeProbe(string.format("[ime] textedited captured start=%s length=%s text=%s", tostring(start), tostring(length), tostring(text)))
+        end
     end
+end
+
+-- LOVE 11.x 正式回调
+function love.textedited(text, start, length)
+    _handleTextEdited(text, start, length)
+end
+
+-- 兼容旧写法/历史分支
+function love.textediting(text, start, length)
+    _handleTextEdited(text, start, length)
 end
 
 function love.focus(focused)

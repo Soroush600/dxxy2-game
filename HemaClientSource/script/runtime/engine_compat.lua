@@ -31,6 +31,7 @@ function engine_compat.create(runtime, inputAdapter)
     引擎.原始标题 = ""
     引擎._runtime = runtime
     引擎._input = inputAdapter
+    引擎._inputAdapter = inputAdapter
     引擎._exitHandler = nil
     引擎._frameTime = 0
 
