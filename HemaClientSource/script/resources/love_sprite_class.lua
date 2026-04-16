@@ -106,7 +106,7 @@ end
 
 function love_sprite:_rebuildQuad(img)
     if not img then
-        if self._texture then
+        if type(self._texture) == "table" then
             img = self._texture:取LoveImage()
         end
     end

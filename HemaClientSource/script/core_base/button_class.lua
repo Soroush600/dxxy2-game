@@ -276,6 +276,9 @@ function 按钮类:置文字颜色(v)
 end
 function 按钮类:置文字内容(v)
 	self.文字=v or ""
+	if self._文字自动居中 then
+		self:文字置居中()
+	end
 end
 
 function 按钮类:取宽度()
@@ -289,8 +292,22 @@ end
 
 
 function 按钮类:文字置居中()
-self.pyx=math.floor( (self.包围盒长度-self.文字大小*string.len(self.文字))/2 )
-self.pyy=math.floor((self.包围盒高度-self.文字大小)/2)
+	self._文字自动居中 = true
+	local boxW = self.显示宽度 or self.包围盒长度 or 0
+	local boxH = self.包围盒高度 or self.文字大小 or 0
+	local text = self.文字 or ""
+	local textW = 0
+	local textH = self.文字大小 or 0
+	if self.字体 ~= nil and type(self.字体.取宽度) == "function" then
+		textW = tonumber(self.字体:取宽度(text)) or 0
+	else
+		textW = (self.文字大小 or 14) * string.len(text)
+	end
+	if self.字体 ~= nil and type(self.字体.取高度) == "function" then
+		textH = tonumber(self.字体:取高度(text)) or textH
+	end
+	self.pyx = math.floor((boxW - textW) / 2)
+	self.pyy = math.floor((boxH - textH) / 2)
 end
 
 

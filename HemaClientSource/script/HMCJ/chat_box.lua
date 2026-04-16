@@ -199,10 +199,12 @@ function 系统类_消息框:初始化(根)
 	self.x频道 = {"当前","队伍","帮派","世界"," GM","联盟","团队","群聊","传音"}
 	for n=1,#self.x频道 do
 	self.频道[n]=按钮类.创建("image/001/0015.png",3,self.x频道[n],3,nil,"白色2",13.5,nil,26)
+	self.频道[n]:置偏移(0,-4) 
 	end
 	self.序列=1
 	self.当前频道=self.x频道[self.序列]
-	self.频道按钮=按钮类.创建("image/001/0015.png",3,self.当前频道,3,nil,"白色2",18,nil,24,5)
+	self.频道按钮=按钮类.创建("image/001/0015.png",3,self.当前频道,3,nil,"白色2",14,nil,24,5)
+	self.频道按钮:置偏移(4,0) 
 	self.频道开关=false
 	self.按钮_移动.确定按下 = false
 	self.移动 = false

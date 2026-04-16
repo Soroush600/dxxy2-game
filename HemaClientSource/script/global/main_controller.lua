@@ -409,7 +409,12 @@ function 场景类_场景:初始化()
 			return setmetatable({}, _stubMT)
 		end
 	end
-	按钮类 = self._按钮 or (function()
+	-- LOVE 模式下保持与经典链路一致: 按钮类使用 core_base/button_class
+	-- 该按钮类依赖全局 包围盒, 这里一并补齐，避免频道按钮等文本按钮无法创建/显示
+	if not rawget(_G, "包围盒") then
+		包围盒 = require("script/core_base/bounding_box_class")
+	end
+	按钮类 = (function()
 		local ok, m = pcall(require, "script/core_base/button_class")
 		return ok and m or nil
 	end)()
