@@ -5769,7 +5769,7 @@ function love_game_entry.onMousePressed(x, y, button)
             return
         end
 
-        if love_game_entry._teleportScreenPositions and _mapState and y > 68 and not _isRightClickButton(button) then
+        if love_game_entry._teleportScreenPositions and _mapState and y > 68 and not ctrl.选中UI and not _isRightClickButton(button) then
             for _, tpPos in pairs(love_game_entry._teleportScreenPositions) do
                 local dx = x - tpPos.x
                 local dy = y - tpPos.y
@@ -5786,8 +5786,8 @@ function love_game_entry.onMousePressed(x, y, button)
             end
         end
 
-        -- M24: NPC 点击检测
-        if love_game_entry._npcScreenPositions and _mapState and y > 68 and not _isRightClickButton(button) then
+        -- M24: NPC 点击检测 (不在UI上才响应)
+        if love_game_entry._npcScreenPositions and _mapState and y > 68 and not ctrl.选中UI and not _isRightClickButton(button) then
             for _, npcPos in pairs(love_game_entry._npcScreenPositions) do
                 local dx = x - npcPos.x
                 local dy = y - npcPos.y
@@ -5799,8 +5799,8 @@ function love_game_entry.onMousePressed(x, y, button)
             end
         end
 
-        -- 地图点击移动: 将屏幕坐标转换为地图坐标
-        if _mapState and type(_mapState) == "table" and y > 68 then
+        -- 地图点击移动: 将屏幕坐标转换为地图坐标 (不在UI上才响应)
+        if _mapState and type(_mapState) == "table" and y > 68 and not ctrl.选中UI then
             local sw = love.graphics.getWidth()
             local sh = love.graphics.getHeight()
             local m = _mapState
