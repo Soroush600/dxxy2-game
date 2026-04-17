@@ -566,11 +566,21 @@ end
 local function normalizeWanderNpcAnimationDirection(npcName, direction)
     local name = tostring(npcName or "")
     local dir = tonumber(direction) or 0
-    if name == PHOENIX_NPC_NAME then
-        if dir == 5 then
-            return 7
-        elseif dir == 7 then
-            return 5
+    if name == PHOENIX_NPC_NAME or name == TURTLE_NPC_NAME or name == "海龟" then
+        -- 凤凰资源仅提供 4 个方向(每方向8帧): 右、左、左上、右上
+        -- 海龟资源同样按该规则降级，避免缺方向时动画不显示
+        if dir == 7 or dir == 0 then
+            return 0 -- 右 / 右下 -> 右
+        elseif dir == 5 or dir == 1 then
+            return 1 -- 左 / 左下 -> 左
+        elseif dir == 2 then
+            return 2 -- 左上 -> 左上
+        elseif dir == 3 then
+            return 3 -- 右上 -> 右上
+        elseif dir == 6 then
+            return 3 -- 上 -> 右上(近似)
+        elseif dir == 4 then
+            return 0 -- 下 -> 右(近似)
         end
     end
     return dir
