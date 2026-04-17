@@ -5340,11 +5340,27 @@ function love_game_entry._isProc4UiHit(ctrl, x, y)
     if not ctrl or ctrl.进程 ~= 4 then
         return false
     end
-    if type(ctrl.取鼠标所在窗口) ~= "function" then
-        return false
+    if ctrl.选中UI or ctrl.按钮焦点 or ctrl.消息栏焦点 or ctrl.下一次确定 then
+        return true
     end
-    local ok, hit = pcall(ctrl.取鼠标所在窗口, ctrl, x, y)
-    return ok and tonumber(hit or 0) > 0
+    if type(ctrl.取鼠标所在窗口) == "function" then
+        local ok, hit = pcall(ctrl.取鼠标所在窗口, ctrl, x, y)
+        if ok and tonumber(hit or 0) > 0 then
+            return true
+        end
+    end
+    local windows = ctrl.窗口
+    if type(windows) == "table" then
+        for _, wnd in pairs(windows) do
+            if type(wnd) == "table" and wnd.可视 ~= false and type(wnd.检查点) == "function" then
+                local ok, hit = pcall(wnd.检查点, wnd, x, y)
+                if ok and hit then
+                    return true
+                end
+            end
+        end
+    end
+    return false
 end
 
 function love_game_entry._drawMapHud(ctrl)
@@ -5769,7 +5785,7 @@ function love_game_entry.onMousePressed(x, y, button)
             return
         end
 
-        if love_game_entry._teleportScreenPositions and _mapState and y > 68 and not ctrl.选中UI and not _isRightClickButton(button) then
+        if love_game_entry._teleportScreenPositions and _mapState and y > 68 and not _isRightClickButton(button) then
             for _, tpPos in pairs(love_game_entry._teleportScreenPositions) do
                 local dx = x - tpPos.x
                 local dy = y - tpPos.y
@@ -5786,8 +5802,8 @@ function love_game_entry.onMousePressed(x, y, button)
             end
         end
 
-        -- M24: NPC 点击检测 (不在UI上才响应)
-        if love_game_entry._npcScreenPositions and _mapState and y > 68 and not ctrl.选中UI and not _isRightClickButton(button) then
+        -- M24: NPC 点击检测
+        if love_game_entry._npcScreenPositions and _mapState and y > 68 and not _isRightClickButton(button) then
             for _, npcPos in pairs(love_game_entry._npcScreenPositions) do
                 local dx = x - npcPos.x
                 local dy = y - npcPos.y
@@ -5799,8 +5815,8 @@ function love_game_entry.onMousePressed(x, y, button)
             end
         end
 
-        -- 地图点击移动: 将屏幕坐标转换为地图坐标 (不在UI上才响应)
-        if _mapState and type(_mapState) == "table" and y > 68 and not ctrl.选中UI then
+        -- 地图点击移动: 将屏幕坐标转换为地图坐标
+        if _mapState and type(_mapState) == "table" and y > 68 then
             local sw = love.graphics.getWidth()
             local sh = love.graphics.getHeight()
             local m = _mapState
