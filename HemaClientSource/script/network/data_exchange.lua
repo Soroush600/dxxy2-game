@@ -1170,8 +1170,14 @@ function 回调:系统处理(序号,内容,数据)
 
 
   elseif 序号==59 then
-    tp.窗口.消息框:添加文本(内容.内容,内容.频道)
-    游戏公告:添加公告(内容)
+    local 消息框 = tp and tp.窗口 and tp.窗口.消息框 or nil
+    if type(消息框) == "table" and type(消息框.添加文本) == "function" then
+      pcall(消息框.添加文本, 消息框, 内容 and 内容.内容, 内容 and 内容.频道)
+    end
+    local 公告对象 = rawget(_G, "游戏公告")
+    if type(公告对象) == "table" and type(公告对象.添加公告) == "function" then
+      pcall(公告对象.添加公告, 公告对象, 内容)
+    end
   elseif 序号==60 then
 
     if tp.队伍[1].坐骑列表[内容.编号]~=nil then

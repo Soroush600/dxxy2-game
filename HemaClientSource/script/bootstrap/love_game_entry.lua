@@ -328,7 +328,18 @@ local BUBBLE_RISE_DISTANCE = 22
 local BUBBLE_ENTER_SECONDS = 0.22
 local BUBBLE_ENTER_DROP_DISTANCE = 14
 
+local function sanitizeUtf8(text)
+    local s = tostring(text or "")
+    if s == "" then return "" end
+    local enc = package.loaded["script/runtime/text_encoding"] or require("script/runtime/text_encoding")
+    if enc and type(enc.toUtf8) == "function" then
+        return enc.toUtf8(s)
+    end
+    return s
+end
+
 local function wrapUtf8ByCount(text, maxCount)
+    text = sanitizeUtf8(text)
     local lines = {}
     local current = {}
     local count = 0
@@ -345,6 +356,31 @@ local function wrapUtf8ByCount(text, maxCount)
         lines[#lines + 1] = table.concat(current)
     end
     return lines
+end
+
+function love_game_entry._updateBubbleRichAnimations(richObj, dt)
+    if type(richObj) ~= "table" then
+        return
+    end
+    local display = rawget(richObj, "显示表")
+    if type(display) ~= "table" then
+        return
+    end
+    local frameDt = tonumber(dt) or tonumber(rawget(_G, "全局dt")) or 0
+    for i = 1, #display do
+        local row = display[i]
+        if type(row) == "table" then
+            for j = 1, #row do
+                local seg = row[j]
+                if type(seg) == "table" and seg.类型 == 1 then
+                    local anim = seg.内容
+                    if type(anim) == "table" and type(anim.更新) == "function" then
+                        pcall(anim.更新, anim, frameDt)
+                    end
+                end
+            end
+        end
+    end
 end
 
 local function getTurtleBubbleFont()
@@ -3708,13 +3744,29 @@ function love_game_entry._pushLiveChatBubble(text)
     local cfg = love_game_entry._playerBubbleCfg or {}
     local bubbles = love_game_entry._liveChatBubbles or {}
     love_game_entry._liveChatBubbles = bubbles
-    local plainText = love_game_entry._stripColorCodes(text)
+    local plainText = sanitizeUtf8(text)
     if plainText == "" then
         return
+    end
+    local richObj = nil
+    local okRichMod, richFactory = pcall(require, "script/system_class/rich_text")
+    if okRichMod and type(richFactory) == "table" and type(richFactory.创建) == "function" then
+        local okCreate, rich = pcall(richFactory.创建, tonumber(cfg.maxWidth) or 240, 300)
+        if okCreate and type(rich) == "table" and type(rich.添加文本) == "function" then
+            pcall(rich.添加文本, rich, plainText)
+            richObj = rich
+        end
+    elseif okRichMod and type(richFactory) == "function" then
+        local okCreate, rich = pcall(richFactory, tonumber(cfg.maxWidth) or 240, 300)
+        if okCreate and type(rich) == "table" and type(rich.添加文本) == "function" then
+            pcall(rich.添加文本, rich, plainText)
+            richObj = rich
+        end
     end
     local now = love.timer.getTime()
     bubbles[#bubbles + 1] = {
         text = plainText,
+        rich = richObj,
         createdAt = now,
         expireAt = now + (tonumber(cfg.duration) or 5.0),
     }
@@ -4908,24 +4960,40 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
             local now = love.timer.getTime()
             for i = 1, #liveChatBubbles do
                 local bubble = liveChatBubbles[i]
-                local lines = wrapUtf8ByCount(bubble.text, tonumber(bubbleCfg.maxCharsPerLine) or 10)
-                if #lines == 0 then
-                    lines = {bubble.text}
-                end
-                local maxLineW = 0
-                for j = 1, #lines do
-                    maxLineW = math.max(maxLineW, bubFont:getWidth(lines[j]))
-                end
                 local bubblePadding = tonumber(bubbleCfg.padding) or 6
-                local w = maxLineW + bubblePadding * 2
-                local h = lineHeight * #lines + bubblePadding * 2
+                local lines = nil
+                local richObj = (type(bubble.rich) == "table") and bubble.rich or nil
+                local w, h
+                if richObj and type(richObj.显示) == "function" then
+                    local rw = tonumber(richObj.显示表 and richObj.显示表.宽度 or 0) or 0
+                    local rh = tonumber(richObj.显示表 and richObj.显示表.高度 or 0) or 0
+                    if rw <= 0 then
+                        rw = bubFont:getWidth(bubble.text)
+                    end
+                    if rh <= 0 then
+                        rh = lineHeight
+                    end
+                    w = rw + bubblePadding * 2
+                    h = rh + bubblePadding * 2
+                else
+                    lines = wrapUtf8ByCount(bubble.text, tonumber(bubbleCfg.maxCharsPerLine) or 10)
+                    if #lines == 0 then
+                        lines = {bubble.text}
+                    end
+                    local maxLineW = 0
+                    for j = 1, #lines do
+                        maxLineW = math.max(maxLineW, bubFont:getWidth(lines[j]))
+                    end
+                    w = maxLineW + bubblePadding * 2
+                    h = lineHeight * #lines + bubblePadding * 2
+                end
                 local remain = math.max(0, (bubble.expireAt or now) - now)
                 local alpha = 1
                 local fadeSeconds = tonumber(bubbleCfg.fadeSeconds) or 0.5
                 if remain <= fadeSeconds then
                     alpha = math.max(0, remain / fadeSeconds)
                 end
-                layouts[#layouts + 1] = {lines = lines, w = w, h = h, alpha = alpha, padding = bubblePadding}
+                layouts[#layouts + 1] = {lines = lines, rich = richObj, w = w, h = h, alpha = alpha, padding = bubblePadding}
                 totalHeight = totalHeight + h
                 if i < #liveChatBubbles then
                     totalHeight = totalHeight + (tonumber(bubbleCfg.spacing) or 4)
@@ -4946,9 +5014,15 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
                 love.graphics.rectangle("fill", bx, by, layout.w, layout.h, 6, 6)
                 love.graphics.setColor(borderColor[1], borderColor[2], borderColor[3], (borderColor[4] or 0.5) * ba)
                 love.graphics.rectangle("line", bx, by, layout.w, layout.h, 6, 6)
-                love.graphics.setColor(textColor[1], textColor[2], textColor[3], (textColor[4] or 1) * ba)
-                for j = 1, #layout.lines do
-                    love.graphics.printf(layout.lines[j], bx + layout.padding, by + layout.padding + (j - 1) * lineHeight, layout.w - layout.padding * 2, "center")
+                if layout.rich and type(layout.rich.显示) == "function" then
+                    love_game_entry._updateBubbleRichAnimations(layout.rich)
+                    love.graphics.setColor(1, 1, 1, ba)
+                    pcall(layout.rich.显示, layout.rich, bx + layout.padding, by + layout.padding)
+                else
+                    love.graphics.setColor(textColor[1], textColor[2], textColor[3], (textColor[4] or 1) * ba)
+                    for j = 1, #layout.lines do
+                        love.graphics.printf(layout.lines[j], bx + layout.padding, by + layout.padding + (j - 1) * lineHeight, layout.w - layout.padding * 2, "center")
+                    end
                 end
                 cursorY = cursorY + layout.h + spacing
             end
