@@ -120,6 +120,24 @@ local function 打开参战召唤兽属性窗()
 	tp.窗口.召唤兽属性栏:打开()
 end
 
+local function 打开人物属性窗()
+	if tp == nil then
+		return
+	end
+	if not tp.战斗中 then
+		if type(tp.窗口) ~= "table" or type(tp.窗口.人物状态栏) ~= "table" or type(tp.窗口.人物状态栏.打开) ~= "function" then
+			return
+		end
+		if type(tp.窗口.人物状态栏.确保打开) == "function" then
+			tp.窗口.人物状态栏:确保打开()
+		elseif tp.窗口.人物状态栏.可视 ~= true then
+			tp.窗口.人物状态栏:打开()
+		end
+	else
+		发送数据(5517)
+	end
+end
+
 function 系统类_人物框:初始化(根)
 	tp = 根
 	local 资源 = 根.资源
@@ -284,19 +302,24 @@ function 系统类_人物框:显示(dt,x,y)
 	 	tp.提示:自定义(x-42,y+27,"快捷键:ALT+W")--########################################################?自己修改?##########################################
 	 end
 	 self.人物头像背景[1]:更新(x,y)
-	if self.人物头像背景[1]:事件判断() then
-		if not tp.战斗中  then
-		 	if tp.窗口.人物状态栏 and tp.窗口.人物状态栏.可视==false then
-		 		发送数据(7)
-				tp.窗口.人物状态栏:打开()
-	 		else
-		 		tp.窗口.人物状态栏:打开()
-		 	end
-		else
-			发送数据(5517)
+	 local 人物头像显示x, 人物头像显示y = 712+全局游戏x差, 6
+	 local 人物头像宽, 人物头像高 = 42, 42
+	 if self.人物头像背景[1] and self.人物头像背景[1].动画 and self.人物头像背景[1].动画.取宽度 and self.人物头像背景[1].动画.取高度 then
+		local 显示宽度 = tonumber(self.人物头像背景[1].动画:取宽度()) or 0
+		local 显示高度 = tonumber(self.人物头像背景[1].动画:取高度()) or 0
+		if 显示宽度 > 0 then
+			人物头像宽 = 显示宽度
 		end
-
-	end
+		if 显示高度 > 0 then
+			人物头像高 = 显示高度
+		end
+	 end
+	 local 人物头像命中 = 引擎.鼠标弹起(左键)
+		and 鼠标.x >= 人物头像显示x and 鼠标.x <= 人物头像显示x + 人物头像宽
+		and 鼠标.y >= 人物头像显示y and 鼠标.y <= 人物头像显示y + 人物头像高
+	 if 人物头像命中 or self.人物头像背景[1]:事件判断() then
+		打开人物属性窗()
+	 end
 	 self.人物头像背景[1]:显示(712+全局游戏x差,6,true)
 	 if self.头像框[1]~=nil then
 	    self.头像框[1]:更新(dt)
