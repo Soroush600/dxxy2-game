@@ -164,7 +164,27 @@ end
 function 孩子界面:显示(dt,x,y)
 	self.焦点 = false
 	self.资源组[1]:显示(self.x,self.y)
+	self.资源组[2]:更新(x,y)
 	self.资源组[2]:显示(self.x+368,self.y+5)
+	local 关闭按钮显示x, 关闭按钮显示y = self.x + 368, self.y + 5
+	local 关闭按钮宽, 关闭按钮高 = 20, 20
+	if self.资源组[2] and self.资源组[2].动画 and self.资源组[2].动画.取宽度 and self.资源组[2].动画.取高度 then
+		local w = tonumber(self.资源组[2].动画:取宽度()) or 0
+		local h = tonumber(self.资源组[2].动画:取高度()) or 0
+		if w > 0 then
+			关闭按钮宽 = w
+		end
+		if h > 0 then
+			关闭按钮高 = h
+		end
+	end
+	local 关闭按钮命中 = 引擎.鼠标弹起(左键)
+		and 鼠标.x >= 关闭按钮显示x and 鼠标.x <= 关闭按钮显示x + 关闭按钮宽
+		and 鼠标.y >= 关闭按钮显示y and 鼠标.y <= 关闭按钮显示y + 关闭按钮高
+	if 关闭按钮命中 or self.资源组[2]:事件判断() then
+		self:打开()
+		return
+	end
 
 	for i=1,3 do
 		if tp.队伍[1].孩子列表[i]~=nil then

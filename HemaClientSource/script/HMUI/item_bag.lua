@@ -223,6 +223,25 @@ function 场景类_道具行囊:显示(dt,x,y)
 	self.资源组[17]:更新(x,y)
     self.资源组[19]:更新(dt)
 	self.资源组[3]:显示(self.x+361,self.y-1)
+	local 关闭按钮显示x, 关闭按钮显示y = self.x + 361, self.y - 1
+	local 关闭按钮宽, 关闭按钮高 = 20, 20
+	if self.资源组[3] and self.资源组[3].动画 and self.资源组[3].动画.取宽度 and self.资源组[3].动画.取高度 then
+		local w = tonumber(self.资源组[3].动画:取宽度()) or 0
+		local h = tonumber(self.资源组[3].动画:取高度()) or 0
+		if w > 0 then
+			关闭按钮宽 = w
+		end
+		if h > 0 then
+			关闭按钮高 = h
+		end
+	end
+	local 关闭按钮命中 = 引擎.鼠标弹起(左键)
+		and 鼠标.x >= 关闭按钮显示x and 鼠标.x <= 关闭按钮显示x + 关闭按钮宽
+		and 鼠标.y >= 关闭按钮显示y and 鼠标.y <= 关闭按钮显示y + 关闭按钮高
+	if 关闭按钮命中 then
+		self:打开()
+		return
+	end
 	self.资源组[4]:显示(self.x+215,self.y+241,nil,3)--整理
 	self.资源组[5]:显示(self.x+290,self.y+241,nil,3)--星录
 	self.资源组[6]:显示(self.x+212,self.y+193,nil,4)--解锁
