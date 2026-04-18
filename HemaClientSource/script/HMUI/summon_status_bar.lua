@@ -115,7 +115,7 @@ function 场景类_召唤兽属性栏:打开(编号)
 			self.选中 = 目标编号
 			self.名称输入框:置文本(宝宝列表[self.选中].名称)
 			self.名称输入框:置可视(true,true)
-			self:置形象()
+			self:安全置形象("打开-reuse-指定编号")
 			tp.运行时间 = tp.运行时间 + 1
 			self.窗口时间 = tp.运行时间
 			写入召唤兽探针("打开 reuse 指定编号路径完成 选中=" .. tostring(self.选中))
@@ -124,7 +124,7 @@ function 场景类_召唤兽属性栏:打开(编号)
 		if self.选中 > 0 and 宝宝列表 ~= nil and 宝宝列表[self.选中] ~= nil then
 			self.名称输入框:置文本(宝宝列表[self.选中].名称)
 			self.名称输入框:置可视(true,true)
-			self:置形象()
+			self:安全置形象("打开-reuse-当前选中")
 		end
 		tp.运行时间 = tp.运行时间 + 1
 		self.窗口时间 = tp.运行时间
@@ -168,7 +168,7 @@ function 场景类_召唤兽属性栏:打开(编号)
 			self.名称输入框:置可视(true,true)
 			写入召唤兽探针("打开 置可视后")
 			写入召唤兽探针("打开 置形象前 选中=" .. tostring(self.选中))
-			self:置形象()
+			self:安全置形象("打开-首次")
 			写入召唤兽探针("打开 置形象后 选中=" .. tostring(self.选中))
 		else
 			self.名称输入框:置文本("")
@@ -364,6 +364,21 @@ function 场景类_召唤兽属性栏:置形象()
 	end
 end
 
+function 场景类_召唤兽属性栏:安全置形象(来源)
+	local ok, err = pcall(function()
+		self:置形象()
+	end)
+	if not ok then
+		self.资源组[28] = nil
+		self.资源组[29] = nil
+		if self.名称输入框 ~= nil then
+			self.名称输入框:置可视(true,true)
+		end
+		写入召唤兽探针("置形象异常 来源=" .. tostring(来源 or "") .. " 错误=" .. tostring(err))
+	end
+	return ok
+end
+
 function 场景类_召唤兽属性栏:显示(dt,x,y)
 	self.调试显示计数 = (self.调试显示计数 or 0) + 1
 	if self.调试显示计数 <= 6 then
@@ -455,7 +470,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 				if mouseb(0) then
 				    self.选中=o
 				    self.临时潜力= {根骨=0,灵性=0,力量=0,敏捷=0}
-				    self:置形象()
+				    self:安全置形象("显示-列表点击")
 				end
 			end
 
@@ -547,7 +562,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 		   	if 选中 > 0 and tp.队伍[1].宝宝列表[选中] ~= nil then
 		   		self.名称输入框:置文本(tp.队伍[1].宝宝列表[选中].名称)
 		   		self.名称输入框:置可视(true,true)
-		   		self:置形象()
+		   		self:安全置形象("显示-技能按钮修正选中")
 		   	end
 		   end
 		   tp.窗口.宝宝技能栏:打开(选中)
@@ -647,7 +662,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 				self.选中 = 选中
 				self.名称输入框:置文本(tp.队伍[1].宝宝列表[选中].名称)
 				self.名称输入框:置可视(true,true)
-				self:置形象()
+				self:安全置形象("显示-无选中分支点击技能")
 				tp.窗口.宝宝技能栏:打开(选中)
 			else
 				tp.提示:写入("#Y/请先选择一只召唤兽。")
@@ -864,7 +879,7 @@ function 场景类_召唤兽属性栏:排列(a,b)
 	self.预览属性[b] = abc
 	if self.选中 ~= 0 then
 		self.选中 = b
-		self:置形象()
+		self:安全置形象("排列")
 		self.名称输入框:置文本(bbx[self.选中].名称)
 		self.名称输入框:置可视(true,true)
 		if tp.窗口.召唤兽资质栏 and tp.窗口.召唤兽资质栏.可视 then

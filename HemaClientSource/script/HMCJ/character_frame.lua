@@ -93,6 +93,33 @@ local function 播放补给表现(动画名称)
 	end
 end
 
+local function 打开参战召唤兽属性窗()
+	if tp == nil or type(tp.窗口) ~= "table" then
+		return
+	end
+	if type(tp.窗口.召唤兽属性栏) ~= "table" or type(tp.窗口.召唤兽属性栏.打开) ~= "function" then
+		return
+	end
+	local 打开编号 = 0
+	if type(tp.队伍) == "table" and type(tp.队伍[1]) == "table" then
+		local 认证码 = type(tp.队伍[1].参战宝宝) == "table" and tp.队伍[1].参战宝宝.认证码 or nil
+		local 宝宝列表 = tp.队伍[1].宝宝列表
+		if 认证码 ~= nil and type(宝宝列表) == "table" then
+			for i = 1, #宝宝列表 do
+				if type(宝宝列表[i]) == "table" and 宝宝列表[i].认证码 == 认证码 then
+					打开编号 = i
+					break
+				end
+			end
+		end
+	end
+	if 打开编号 > 0 then
+		tp.窗口.召唤兽属性栏:打开(打开编号)
+		return
+	end
+	tp.窗口.召唤兽属性栏:打开()
+end
+
 function 系统类_人物框:初始化(根)
 	tp = 根
 	local 资源 = 根.资源
@@ -417,6 +444,7 @@ function 系统类_人物框:显示(dt,x,y)
 		and 鼠标.y >= 宝宝头像显示y and 鼠标.y <= 宝宝头像显示y + 宝宝头像高
 	if 宝宝头像命中 then
 		if not tp.战斗中  then
+		    打开参战召唤兽属性窗()
 		    发送数据(5001)
 		else
 		    发送数据(5519)
