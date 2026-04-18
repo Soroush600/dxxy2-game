@@ -11,9 +11,44 @@ local KEY = KEY
 local 底图字体
 local zt
 
+local function 写入单机提示文本(文本)
+	if type(tp) ~= "table" then
+		return
+	end
+	local 消息 = tostring(文本 or "")
+	if 消息 == "" then
+		return
+	end
+	if type(tp.提示) == "table" and type(tp.提示.写入) == "function" then
+		pcall(tp.提示.写入, tp.提示, 消息)
+	end
+	if type(tp.窗口) == "table" then
+		if type(tp.窗口.消息框) == "table" and type(tp.窗口.消息框.添加文本) == "function" then
+			pcall(tp.窗口.消息框.添加文本, tp.窗口.消息框, 消息, "xt")
+		end
+		if type(tp.窗口.系统消息窗口) == "table" and type(tp.窗口.系统消息窗口.接收消息) == "function" then
+			pcall(tp.窗口.系统消息窗口.接收消息, tp.窗口.系统消息窗口, 消息, "xt")
+		end
+	end
+end
+
+local function 是否单机模式启用()
+	if rawget(_G, "单机模式") == true then
+		return true
+	end
+	if type(tp) == "table" and type(tp.单机模式) == "boolean" then
+		return tp.单机模式
+	end
+	local 客户端实例 = rawget(_G, "客户端")
+	if type(客户端实例) == "table" and 客户端实例.使用本地服务 == true then
+		return true
+	end
+	return false
+end
+
 local function 单机提示社交功能(文本)
-	if 单机模式 then
-		tp.提示:写入(文本)
+	if 是否单机模式启用() then
+		写入单机提示文本(文本)
 		return true
 	end
 	return false
@@ -266,6 +301,21 @@ function 系统类_底图框:显示(dt,x,y)
 	self.UI_好友:显示(710+40+全局游戏x差,590+全局游戏y差)
 	self.UI_帮派:显示(740+40+全局游戏x差,590+全局游戏y差)
 	self.UI_设置:显示(770+40+全局游戏x差,590+全局游戏y差)--:显示(x+全局偏移x,y+全局偏移y)
+	local 组队按钮显示x, 组队按钮显示y = 500+40+全局游戏x差, 590+全局游戏y差
+	local 组队按钮宽, 组队按钮高 = 30, 30
+	if self.UI_组队 and self.UI_组队.动画 and self.UI_组队.动画.取宽度 and self.UI_组队.动画.取高度 then
+		local w = tonumber(self.UI_组队.动画:取宽度()) or 0
+		local h = tonumber(self.UI_组队.动画:取高度()) or 0
+		if w > 0 then
+			组队按钮宽 = w
+		end
+		if h > 0 then
+			组队按钮高 = h
+		end
+	end
+	local 组队按钮命中 = 引擎.鼠标弹起(左键)
+		and 鼠标.x >= 组队按钮显示x and 鼠标.x <= 组队按钮显示x + 组队按钮宽
+		and 鼠标.y >= 组队按钮显示y and 鼠标.y <= 组队按钮显示y + 组队按钮高
 	local 宝宝按钮显示x, 宝宝按钮显示y = 440+40+全局游戏x差, 590+全局游戏y差
 	local 宝宝按钮宽, 宝宝按钮高 = 30, 30
 	if self.UI_宝宝 and self.UI_宝宝.动画 and self.UI_宝宝.动画.取宽度 and self.UI_宝宝.动画.取高度 then
@@ -431,7 +481,7 @@ function 系统类_底图框:显示(dt,x,y)
 			tp.窗口.任务栏:打开()
 			end
 
-		elseif  self.UI_组队:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.T)) and not tp.消息栏焦点  then
+		elseif  self.UI_组队:事件判断() or 组队按钮命中 or (keyaz(KEY.ALT) and keyax(KEY.T)) and not tp.消息栏焦点  then
 			if 单机提示社交功能("单机模式下暂不支持组队功能") then
 				return
 			end
@@ -450,8 +500,14 @@ function 系统类_底图框:显示(dt,x,y)
 					tp.窗口.人物技能栏:打开()
 				end
 		elseif self.UI_攻击:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.A))  then
+				if 单机提示社交功能("单机模式下暂不支持攻击交互功能") then
+					return
+				end
 				tp.鼠标.置鼠标("平时攻击")
 		elseif   self.UI_给予:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.G)) and not tp.消息栏焦点  then
+				if 单机提示社交功能("单机模式下暂不支持给予交互功能") then
+					return
+				end
 				tp.鼠标.置鼠标("给予")
 	    elseif  self.UI_交易:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.X))  and not tp.消息栏焦点  then
 				tp.鼠标.置鼠标("交易")
