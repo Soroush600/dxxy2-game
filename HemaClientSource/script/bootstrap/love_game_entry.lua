@@ -3,6 +3,10 @@
 -- 提供 load / update / draw / onQuit 接口给 love_main.lua 调用
 
 local love_game_entry = {}
+love_game_entry._teleportTransitionCfg = love_game_entry._teleportTransitionCfg or {
+    fadeDuration = 0.12,
+    teleportEntryCooldown = 0.35,
+}
 
 -- Phase 9: 地图渲染状态
 local _mapState = nil  -- {map, sprite, cols, rows, width, height, camX, camY, npcs, masks}
@@ -155,15 +159,21 @@ local function _queueMapTransfer(mapId, x, y)
     if not newMapId then
         return false
     end
-    love_game_entry._pendingMapTransfer = {mapId = newMapId, x = x, y = y}
-    rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", (love.timer.getTime() or 0) + 0.6)
+    local cfg = love_game_entry._teleportTransitionCfg or {}
+    local fadeDuration = tonumber(cfg.fadeDuration) or 0.2
+    local entryCooldown = tonumber(cfg.teleportEntryCooldown) or 0.35
+    local currentMapId = type(_mapState) == "table" and tonumber(_mapState.mapId) or nil
+    local sameMap = currentMapId ~= nil and currentMapId == newMapId
+    love_game_entry._pendingMapTransfer = {mapId = newMapId, x = x, y = y, sameMap = sameMap}
+    rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", (love.timer.getTime() or 0) + entryCooldown)
     _mapTransition = {
-        phase = "fade_out",
+        phase = sameMap and "teleport_out" or "fade_out",
         timer = 0,
-        duration = 0.18,
+        duration = fadeDuration,
         mapId = newMapId,
         x = x,
         y = y,
+        sameMap = sameMap,
     }
     return true
 end
@@ -174,9 +184,9 @@ local function _updateMapTransition(dt, ctrl)
     end
     local transition = _mapTransition
     local phase = transition.phase
-    local duration = tonumber(transition.duration) or 0.18
+    local duration = tonumber(transition.duration) or 0.2
     if duration <= 0 then
-        duration = 0.18
+        duration = 0.2
     end
     if phase == "fade_out" then
         transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
@@ -190,12 +200,29 @@ local function _updateMapTransition(dt, ctrl)
                 transition.timer = 0
             end
         end
+    elseif phase == "teleport_out" then
+        transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
+        if transition.timer >= duration then
+            transition.timer = duration
+            if love_game_entry._pendingMapTransfer ~= nil then
+                executeMapTransfer(ctrl)
+            end
+            if _mapTransition == transition then
+                transition.phase = "teleport_in"
+                transition.timer = 0
+            end
+        end
     elseif phase == "wait_load" then
         if type(_mapState) == "table" and transition.mapId ~= nil and tonumber(_mapState.mapId) == tonumber(transition.mapId) then
             transition.phase = "fade_in"
             transition.timer = 0
         end
     elseif phase == "fade_in" then
+        transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
+        if transition.timer >= duration then
+            _mapTransition = nil
+        end
+    elseif phase == "teleport_in" then
         transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
         if transition.timer >= duration then
             _mapTransition = nil
@@ -1440,7 +1467,8 @@ local function _requestTeleportByPoint(tpPoint)
         local newY = tonumber(mapTransfer[3] or mapTransfer.y) or 1260
         if newMapId then
             if _queueMapTransfer(newMapId, newX, newY) then
-                rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", (love.timer.getTime() or 0) + 0.6)
+                local cfg = love_game_entry._teleportTransitionCfg or {}
+                rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", (love.timer.getTime() or 0) + (tonumber(cfg.teleportEntryCooldown) or 0.35))
                 writeProbe("[map] 传送触发: id=" .. tostring(tpPoint.id) .. " -> map=" .. tostring(newMapId))
                 return true
             end
@@ -3882,6 +3910,28 @@ function love_game_entry._isProc4ChatHit(ctrl, x, y)
     return _isChatInputAreaHit(x, y)
 end
 
+function love_game_entry._clearProc4ChatFocus(ctrl)
+    if type(ctrl) ~= "table" then
+        return
+    end
+    ctrl.消息栏焦点 = false
+    local windows = ctrl.窗口
+    if type(windows) ~= "table" then
+        return
+    end
+    local chatWin = windows.消息框
+    if type(chatWin) ~= "table" then
+        return
+    end
+    local input = rawget(chatWin, "输入")
+    if type(input) ~= "table" then
+        return
+    end
+    if type(input.置焦点) == "function" then
+        pcall(input.置焦点, input, false)
+    end
+end
+
 function love_game_entry.update(dt)
     _enforceSoftwareCursorOnly()
     rawset(_G, "全局dt", dt)
@@ -4135,10 +4185,10 @@ function love_game_entry.update(dt)
                 end
             end
         end
-        if type(_mapTeleportAnim) == "table"
-            and type(_mapTeleportAnim.更新) == "function"
-            and not (type(ctrl) == "table" and _mapTeleportAnim == ctrl.传送点) then
-            pcall(_mapTeleportAnim.更新, _mapTeleportAnim, dt)
+        if type(_mapTeleportAnim) == "table" and type(_mapTeleportAnim.更新) == "function" then
+            if not (type(ctrl) == "table" and _mapTeleportAnim == ctrl.传送点) then
+                pcall(_mapTeleportAnim.更新, _mapTeleportAnim, dt)
+            end
         end
         local cooldownUntil = tonumber(rawget(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL") or love_game_entry._teleportCooldownUntil or 0) or 0
         if not _battleState and not _dialogState and type(_mapState.teleports) == "table" and (love.timer.getTime() or 0) >= cooldownUntil then
@@ -5406,17 +5456,21 @@ _drawMapTransitionOverlay = function()
         return
     end
     local phase = _mapTransition.phase
-    local duration = tonumber(_mapTransition.duration) or 0.18
+    local duration = tonumber(_mapTransition.duration) or 0.2
     if duration <= 0 then
-        duration = 0.18
+        duration = 0.2
     end
     local timer = math.max(0, tonumber(_mapTransition.timer) or 0)
     local alpha = nil
     if phase == "fade_out" then
         alpha = math.min(1, timer / duration)
+    elseif phase == "teleport_out" then
+        alpha = math.min(1, timer / duration)
     elseif phase == "wait_load" then
         alpha = 1
     elseif phase == "fade_in" then
+        alpha = 1 - math.min(1, timer / duration)
+    elseif phase == "teleport_in" then
         alpha = 1 - math.min(1, timer / duration)
     end
     if not alpha or alpha <= 0 then
@@ -5762,11 +5816,15 @@ function love_game_entry.onMousePressed(x, y, button)
             end
             return
         end
-        if love_game_entry._isProc4ChatHit(ctrl, x, y) then
+        local chatHit = love_game_entry._isProc4ChatHit(ctrl, x, y)
+        if chatHit then
             ctrl.隐藏UI = false
             ctrl.恢复UI = false
             ctrl.选中UI = true
             return
+        end
+        if not chatHit then
+            love_game_entry._clearProc4ChatFocus(ctrl)
         end
 
         local nameOffsetButtons = love_game_entry._playerNameOffsetButtons
