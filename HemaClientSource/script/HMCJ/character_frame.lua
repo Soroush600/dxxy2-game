@@ -182,6 +182,13 @@ end
 
 function 系统类_人物框:显示(dt,x,y)
 	self.焦点 = false
+	self._悬浮提示文本 = nil
+	local function 写入悬浮提示(富文本, 纯文本)
+		if tp and tp.提示 and type(tp.提示.自定义) == "function" then
+			pcall(tp.提示.自定义, tp.提示, x-42, y+27, 富文本)
+		end
+		self._悬浮提示文本 = 纯文本
+	end
 
  self.人物属性背景:显示(758+全局游戏x差,0)
  self.人物血条:显示(758+全局游戏x差,20)
@@ -328,8 +335,14 @@ function 系统类_人物框:显示(dt,x,y)
 
 	local 人物血条固定命中 = x >= 758+全局游戏x差 and x <= 758+全局游戏x差+78 and y >= 20 and y <= 32
 	local 人物蓝条固定命中 = x >= 758+全局游戏x差 and x <= 758+全局游戏x差+78 and y >= 35 and y <= 47
-	if (self.人物血条:是否选中(x,y) or 人物血条固定命中) and not tp.选中UI then
-		tp.提示:自定义(x-42,y+27,format("#Y/气血：%d/%d",tp.队伍[1].气血,tp.队伍[1].最大气血))
+	local 人物当前气血显示 = tonumber(tp.队伍[1].气血 or 0) or 0
+	local 人物最大气血显示 = tonumber(tp.队伍[1].最大气血 or 0) or 0
+	local 人物当前魔法显示 = tonumber(tp.队伍[1].魔法 or 0) or 0
+	local 人物最大魔法显示 = tonumber(tp.队伍[1].最大魔法 or 0) or 0
+	local 可显示人物条提示 = (not tp.选中UI) or 人物血条固定命中 or 人物蓝条固定命中
+	if (self.人物血条:是否选中(x,y) or 人物血条固定命中) and 可显示人物条提示 then
+		local 人物气血文本 = format("%d/%d",人物当前气血显示,人物最大气血显示)
+		写入悬浮提示("#Y/"..人物气血文本, 人物气血文本)
 		if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
 			local 最大气血值 = tonumber(tp.队伍[1].最大气血 or 0) or 0
 			if 最大气血值 > 0 then
@@ -337,8 +350,9 @@ function 系统类_人物框:显示(dt,x,y)
 				播放补给表现("加血")
 			end
 		end
-	elseif (self.人物蓝条:是否选中(x,y) or 人物蓝条固定命中) and not tp.选中UI then
-		tp.提示:自定义(x-42,y+27,format("#Y/魔法：%d/%d",tp.队伍[1].魔法,tp.队伍[1].最大魔法))
+	elseif (self.人物蓝条:是否选中(x,y) or 人物蓝条固定命中) and 可显示人物条提示 then
+		local 人物魔法文本 = format("%d/%d",人物当前魔法显示,人物最大魔法显示)
+		写入悬浮提示("#Y/"..人物魔法文本, 人物魔法文本)
 		if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
 			local 最大魔法值 = tonumber(tp.队伍[1].最大魔法 or 0) or 0
 			if 最大魔法值 > 0 then
@@ -346,9 +360,10 @@ function 系统类_人物框:显示(dt,x,y)
 				播放补给表现("加蓝")
 			end
 		end
-	elseif self.人物绿条:是否选中(x,y) and not tp.选中UI then
+	elseif self.人物绿条:是否选中(x,y) and 可显示人物条提示 then
 		--print(string.format("%.2f",9979999999*0.00000001).."亿")
-		tp.提示:自定义(x-42,y+27,"#Y/经验："..self:文字转换(当前经验).."/"..self:文字转换(最大经验))
+		local 人物经验提示 = self:文字转换(当前经验).."/"..self:文字转换(最大经验)
+		写入悬浮提示("#Y/"..人物经验提示, 人物经验提示)
 	end
 	local xx = 0
 	local yy = 55
@@ -419,8 +434,21 @@ function 系统类_人物框:显示(dt,x,y)
 		self.bb绿条:显示(42,4)
 		end
 
-		if self.bb血条:是否选中(x,y) and not tp.选中UI then
-			tp.提示:自定义(x-42,y+27,format("#Y/气血：%d/%d",cz.气血,cz.最大气血))
+		local 宝宝血条x = (not tp.战斗中) and (638+全局游戏x差) or 42
+		local 宝宝血条固定命中 = x >= 宝宝血条x and x <= 宝宝血条x + 64 and y >= 15 and y <= 25
+		local 宝宝蓝条固定命中 = x >= 宝宝血条x and x <= 宝宝血条x + 64 and y >= 26 and y <= 36
+		local 宝宝绿条固定命中 = x >= 宝宝血条x and x <= 宝宝血条x + 64 and y >= 4 and y <= 14
+		local 宝宝当前气血显示 = tonumber(cz.气血 or 0) or 0
+		local 宝宝最大气血显示 = tonumber(cz.最大气血 or 0) or 0
+		local 宝宝当前魔法显示 = tonumber(cz.魔法 or 0) or 0
+		local 宝宝最大魔法显示 = tonumber(cz.最大魔法 or 0) or 0
+		local 宝宝当前经验显示 = tonumber(cz.当前经验 or 0) or 0
+		local 宝宝最大经验显示 = tonumber(cz.最大经验 or 0) or 0
+
+		local 可显示宝宝条提示 = (not tp.选中UI) or 宝宝血条固定命中 or 宝宝蓝条固定命中 or 宝宝绿条固定命中
+		if (self.bb血条:是否选中(x,y) or 宝宝血条固定命中) and 可显示宝宝条提示 then
+			local 宝宝气血文本 = format("%d/%d",宝宝当前气血显示,宝宝最大气血显示)
+			写入悬浮提示("#Y/"..宝宝气血文本, 宝宝气血文本)
 			if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
 				local 宝宝最大气血值 = tonumber(cz.最大气血 or 0) or 0
 				if 宝宝最大气血值 > 0 then
@@ -428,8 +456,9 @@ function 系统类_人物框:显示(dt,x,y)
 					播放补给表现("加血")
 				end
 			end
-		elseif self.bb蓝条:是否选中(x,y) and not tp.选中UI then
-			tp.提示:自定义(x-42,y+27,format("#Y/魔法：%d/%d",cz.魔法,cz.最大魔法))
+		elseif (self.bb蓝条:是否选中(x,y) or 宝宝蓝条固定命中) and 可显示宝宝条提示 then
+			local 宝宝魔法文本 = format("%d/%d",宝宝当前魔法显示,宝宝最大魔法显示)
+			写入悬浮提示("#Y/"..宝宝魔法文本, 宝宝魔法文本)
 			if mouseb(右键) and not tp.战斗中 and not tp.消息栏焦点 then
 				local 宝宝最大魔法值 = tonumber(cz.最大魔法 or 0) or 0
 				if 宝宝最大魔法值 > 0 then
@@ -437,8 +466,9 @@ function 系统类_人物框:显示(dt,x,y)
 					播放补给表现("加蓝")
 				end
 			end
-		elseif self.bb绿条:是否选中(x,y) and not tp.选中UI then
-			tp.提示:自定义(x-42,y+27,format("#Y/经验：%d/%d",cz.当前经验,cz.最大经验))
+		elseif (self.bb绿条:是否选中(x,y) or 宝宝绿条固定命中) and 可显示宝宝条提示 then
+			local 宝宝经验文本 = format("%d/%d",宝宝当前经验显示,宝宝最大经验显示)
+			写入悬浮提示("#Y/"..宝宝经验文本, 宝宝经验文本)
 		end
 	else
 		if self.记忆角色[7] ~= false then
@@ -477,6 +507,22 @@ function 系统类_人物框:显示(dt,x,y)
 		tp.提示:自定义(x-42,y+27,"快捷键:ALT+O")--########################################################?自己修改?##########################################
 	end
 	self.宝宝头像背景:显示(宝宝头像显示x,宝宝头像显示y)
+	if rawget(_G, "love") ~= nil and self._悬浮提示文本 ~= nil and tp and tp.字体表 and (tp.字体表.普通字体12号 or tp.字体表.普通字体) then
+		local 悬浮字体 = tp.字体表.普通字体12号 or tp.字体表.普通字体
+		local 文本宽 = 0
+		if 悬浮字体.取宽度 then
+			文本宽 = tonumber(悬浮字体:取宽度(self._悬浮提示文本)) or 0
+		end
+		if 文本宽 <= 0 then
+			文本宽 = #tostring(self._悬浮提示文本) * 7
+		end
+		local 底框x, 底框y = x + 12, y + 10
+		love.graphics.setColor(0,0,0,0.55)
+		love.graphics.rectangle("fill", 底框x - 4, 底框y - 2, 文本宽 + 8, 18, 3, 3)
+		love.graphics.setColor(1,1,1,1)
+		悬浮字体:置颜色(白色)
+		悬浮字体:显示(底框x,底框y,self._悬浮提示文本)
+	end
 end
 function 系统类_人物框:文字转换(数额)
 	if 数额>1499999999 then
