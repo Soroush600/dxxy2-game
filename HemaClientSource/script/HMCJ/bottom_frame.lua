@@ -19,6 +19,157 @@ local function 单机提示社交功能(文本)
 	return false
 end
 
+local function 写入孩子按钮探针(文本)
+	local 文件 = io.open("./child_button_probe.txt", "a")
+	if 文件 ~= nil then
+		文件:write(os.date("[%Y-%m-%d %H:%M:%S] "), tostring(文本), "\r\n")
+		文件:close()
+	end
+end
+
+local function 写入道具按钮探针(文本)
+	local 文件 = io.open("./item_bag_button_probe.txt", "a")
+	if 文件 ~= nil then
+		文件:write(os.date("[%Y-%m-%d %H:%M:%S] "), tostring(文本), "\r\n")
+		文件:close()
+	end
+end
+
+local function 确保道具行囊窗口可用()
+	if type(tp) ~= "table" or type(tp.窗口) ~= "table" then
+		return nil
+	end
+	local win = tp.窗口.道具行囊
+	local 已加载真实窗口 = type(win) == "table" and type(win.注释) == "string" and win.注释 == "道具行囊"
+	local 来源稳定 = type(win) == "table" and win.__bottomframe_itembag_direct == true
+	local 运行时已禁用 = type(win) == "table" and win.__love_runtime_disabled == true
+	if 已加载真实窗口 and 来源稳定 and not 运行时已禁用 then
+		return win
+	end
+	local okReq, mod = pcall(require, "script/HMUI/item_bag")
+	if not okReq or type(mod) ~= "table" or type(mod.创建) ~= "function" then
+		写入道具按钮探针("重建失败 require item_bag err=" .. tostring(mod))
+		return win
+	end
+	local okCreate, instance = pcall(mod.创建, tp)
+	if not okCreate or type(instance) ~= "table" then
+		写入道具按钮探针("重建失败 item_bag.创建 err=" .. tostring(instance))
+		return win
+	end
+	instance.__bottomframe_itembag_direct = true
+	tp.窗口.道具行囊 = instance
+	写入道具按钮探针("重建道具行囊成功 stable=true old_disabled=" .. tostring(运行时已禁用))
+	return instance
+end
+
+local function 打开道具行囊()
+	if type(tp) ~= "table" or type(tp.窗口) ~= "table" then
+		写入道具按钮探针("打开失败 tp或tp.窗口无效")
+		return false
+	end
+	local 道具窗口 = 确保道具行囊窗口可用()
+	if type(道具窗口) ~= "table" or type(道具窗口.打开) ~= "function" then
+		写入道具按钮探针("打开失败 道具窗口不可用")
+		return false
+	end
+	if type(tp.队伍) ~= "table" then
+		tp.队伍 = {}
+	end
+	if type(tp.队伍[1]) ~= "table" then
+		tp.队伍[1] = {}
+	end
+	if type(tp.队伍[1].装备) ~= "table" then
+		tp.队伍[1].装备 = {}
+	end
+	if type(tp.队伍[1].武器数据) ~= "table" then
+		tp.队伍[1].武器数据 = {}
+	end
+	if type(tp.道具列表) ~= "table" then
+		tp.道具列表 = {}
+	end
+	local okOpen, errOpen = pcall(function()
+		if 道具窗口.可视 ~= true then
+			道具窗口:打开()
+		end
+	end)
+	if okOpen then
+		写入道具按钮探针("打开调用成功 可视=" .. tostring(道具窗口.可视))
+		return 道具窗口.可视 == true
+	end
+	写入道具按钮探针("打开调用异常 err=" .. tostring(errOpen))
+	return false
+end
+
+local function 确保孩子窗口可用()
+	if type(tp) ~= "table" or type(tp.窗口) ~= "table" then
+		return nil
+	end
+	local win = tp.窗口.孩子界面
+	local 已加载真实窗口 = type(win) == "table" and type(win.注释) == "string" and win.注释 == "孩子界面"
+	local 运行时已禁用 = type(win) == "table" and win.__love_runtime_disabled == true
+	local 来源稳定 = type(win) == "table" and win.__bottomframe_child_direct == true
+	if 已加载真实窗口 and 来源稳定 and not 运行时已禁用 then
+		return win
+	end
+	local okReq, mod = pcall(require, "script/HMUI/child_ui")
+	if not okReq or type(mod) ~= "table" or type(mod.创建) ~= "function" then
+		写入孩子按钮探针("重建失败 require child_ui err=" .. tostring(mod))
+		return win
+	end
+	local okCreate, instance = pcall(mod.创建, tp)
+	if not okCreate or type(instance) ~= "table" then
+		写入孩子按钮探针("重建失败 child_ui.创建 err=" .. tostring(instance))
+		return win
+	end
+	instance.__bottomframe_child_direct = true
+	tp.窗口.孩子界面 = instance
+	写入孩子按钮探针("重建孩子窗口成功 stable=true old_disabled=" .. tostring(运行时已禁用))
+	return instance
+end
+
+local function 打开孩子界面()
+	if type(tp) ~= "table" or type(tp.窗口) ~= "table" then
+		写入孩子按钮探针("打开失败 tp或tp.窗口无效")
+		return false
+	end
+	local 孩子窗口 = 确保孩子窗口可用()
+	if type(孩子窗口) ~= "table" or type(孩子窗口.打开) ~= "function" then
+		写入孩子按钮探针("打开失败 孩子窗口不可用")
+		return false
+	end
+	if type(tp.队伍) ~= "table" then
+		tp.队伍 = {}
+	end
+	if type(tp.队伍[1]) ~= "table" then
+		tp.队伍[1] = {}
+	end
+	if type(tp.队伍[1].转生) ~= "number" then
+		tp.队伍[1].转生 = tonumber(tp.队伍[1].转生 or 0) or 0
+	end
+	if type(tp.队伍[1].孩子列表) ~= "table" then
+		tp.队伍[1].孩子列表 = {}
+	end
+	if type(tp.道具列表) ~= "table" then
+		tp.道具列表 = {}
+	end
+	if 孩子窗口.可视 ~= true then
+		local okOpen, errOpen = pcall(function()
+			孩子窗口:打开()
+		end)
+		if okOpen then
+			写入孩子按钮探针("打开调用成功 可视=" .. tostring(孩子窗口.可视))
+			return 孩子窗口.可视 == true
+		else
+			写入孩子按钮探针("打开调用异常 err=" .. tostring(errOpen))
+			return false
+		end
+	else
+		写入孩子按钮探针("已可视 忽略重复打开")
+		return true
+	end
+	return false
+end
+
 function 系统类_底图框:初始化(根)
 	local 按钮 = 根._按钮
 	local 资源 = 根.资源
@@ -53,6 +204,8 @@ function 系统类_底图框:初始化(根)
     self.累充=按钮.创建(资源:载入('xdt.wdf',"网易WDF动画",0x00000238),0,0,1)
     self.领双=按钮.创建(资源:载入('xdt.wdf',"网易WDF动画",0x00000249),0,0,1)
 	self.快捷按键=true
+	self.孩子界面待打开帧数 = 0
+	self.道具行囊待打开帧数 = 0
 	self.飞行按钮:置偏移(30,3)
 	self.飞行御器:置偏移(25,3)
 	self.坐骑按钮:置偏移(30,3)
@@ -69,6 +222,20 @@ function 系统类_底图框:初始化(根)
 end
 
 function 系统类_底图框:显示(dt,x,y)
+	if (self.道具行囊待打开帧数 or 0) > 0 then
+		if 打开道具行囊() then
+			self.道具行囊待打开帧数 = 0
+		else
+			self.道具行囊待打开帧数 = self.道具行囊待打开帧数 - 1
+		end
+	end
+	if (self.孩子界面待打开帧数 or 0) > 0 then
+		if 打开孩子界面() then
+			self.孩子界面待打开帧数 = 0
+		else
+			self.孩子界面待打开帧数 = self.孩子界面待打开帧数 - 1
+		end
+	end
 	self.UI_底图:显示(439+40+全局游戏x差,569+20+全局游戏y差)
 	self.UI_技能:更新(x,y)
 	self.UI_千秋册:更新(x,y)
@@ -99,6 +266,21 @@ function 系统类_底图框:显示(dt,x,y)
 	self.UI_好友:显示(710+40+全局游戏x差,590+全局游戏y差)
 	self.UI_帮派:显示(740+40+全局游戏x差,590+全局游戏y差)
 	self.UI_设置:显示(770+40+全局游戏x差,590+全局游戏y差)--:显示(x+全局偏移x,y+全局偏移y)
+	local 宝宝按钮显示x, 宝宝按钮显示y = 440+40+全局游戏x差, 590+全局游戏y差
+	local 宝宝按钮宽, 宝宝按钮高 = 30, 30
+	if self.UI_宝宝 and self.UI_宝宝.动画 and self.UI_宝宝.动画.取宽度 and self.UI_宝宝.动画.取高度 then
+		local w = tonumber(self.UI_宝宝.动画:取宽度()) or 0
+		local h = tonumber(self.UI_宝宝.动画:取高度()) or 0
+		if w > 0 then
+			宝宝按钮宽 = w
+		end
+		if h > 0 then
+			宝宝按钮高 = h
+		end
+	end
+	local 宝宝按钮命中 = 引擎.鼠标弹起(左键)
+		and 鼠标.x >= 宝宝按钮显示x and 鼠标.x <= 宝宝按钮显示x + 宝宝按钮宽
+		and 鼠标.y >= 宝宝按钮显示y and 鼠标.y <= 宝宝按钮显示y + 宝宝按钮高
     self.展开:更新(x,y,not tp.战斗中)
     self.隐藏:更新(x,y,not tp.战斗中)
      if self:检查点(x,y) then
@@ -142,6 +324,9 @@ function 系统类_底图框:显示(dt,x,y)
     self.好友闪烁:显示(750+全局游戏x差,590+全局游戏y差)
 	end
 	if  self.UI_好友:事件判断() or( keyaz(KEY.ALT) and keyax(KEY.F)) and not tp.消息栏焦点  then
+		if 单机提示社交功能("单机模式下暂不支持好友功能") then
+			return
+		end
         if tp.窗口.好友列表 and tp.窗口.好友列表.可视 then
             tp.窗口.好友列表:打开()
         else
@@ -219,19 +404,15 @@ function 系统类_底图框:显示(dt,x,y)
 		end
 		if (keyaz(KEY.ALT) and keyax(KEY.Z))  then
 		elseif self.UI_道具:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.E))or (keyaz(KEY.ALT) and keyax(KEY.I)) and not tp.消息栏焦点  then
-			if tp.窗口.道具行囊 and tp.窗口.道具行囊.可视 then
-			tp.窗口.道具行囊:打开()
-			else
-			发送数据(3700)
+			if not 打开道具行囊() then
+				self.道具行囊待打开帧数 = 8
+				发送数据(3700)
 			end
 		elseif self.UI_设置:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.S)) and not tp.消息栏焦点  then
 			tp.窗口.系统设置:打开()
-		elseif self.UI_宝宝:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.Y)) and not tp.消息栏焦点  then
-			if tp.窗口.孩子界面 and tp.窗口.孩子界面.可视 then
-			   tp.窗口.孩子界面:打开()
-			else
-				发送数据(6351)
-
+		elseif self.UI_宝宝:事件判断() or 宝宝按钮命中 or (keyaz(KEY.ALT) and (keyax(KEY.Y) or keytq(KEY.Y))) and not tp.消息栏焦点  then
+			if not 打开孩子界面() then
+				self.孩子界面待打开帧数 = 8
 			end
 		elseif (keyaz(KEY.ALT) and keytq(KEY.W)) and not tp.消息栏焦点  then
 			if tp.窗口.人物状态栏 and tp.窗口.人物状态栏.可视==false then
@@ -251,6 +432,9 @@ function 系统类_底图框:显示(dt,x,y)
 			end
 
 		elseif  self.UI_组队:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.T)) and not tp.消息栏焦点  then
+			if 单机提示社交功能("单机模式下暂不支持组队功能") then
+				return
+			end
 			if tp.窗口.队伍栏 and tp.窗口.队伍栏.可视==false then
 				if 申请队伍==true then
 					发送数据(4003)
@@ -261,8 +445,10 @@ function 系统类_底图框:显示(dt,x,y)
 			tp.窗口.队伍栏:打开()
 			end
 			申请队伍=false
-		elseif  self.UI_技能:事件判断() and  not tp.消息栏焦点  then
-				tp.窗口.人物技能栏:打开()
+		elseif (self.UI_技能:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.J))) and not tp.消息栏焦点  then
+				if tp.窗口.人物技能栏 then
+					tp.窗口.人物技能栏:打开()
+				end
 		elseif self.UI_攻击:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.A))  then
 				tp.鼠标.置鼠标("平时攻击")
 		elseif   self.UI_给予:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.G)) and not tp.消息栏焦点  then
@@ -274,6 +460,9 @@ function 系统类_底图框:显示(dt,x,y)
 		        tp.窗口.今世来生:打开()
 		    end
 	    elseif  self.UI_帮派:事件判断() or (keyaz(KEY.ALT) and keyax(KEY.B))  and not tp.消息栏焦点  then
+	    		if 单机提示社交功能("单机模式下暂不支持帮派功能") then
+	    			return
+	    		end
 	    		发送数据(6102)
 	    elseif  self.UI_坐骑:事件判断() then
 	    	if self.坐骑按钮判断  then
