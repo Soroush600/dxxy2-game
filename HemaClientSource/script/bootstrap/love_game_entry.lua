@@ -933,10 +933,27 @@ local function drawTurtleDialog(npcState)
     local panelX = math.floor(sw / 2 - panelW / 2)
     local panelY = math.floor(sh / 2 - panelH / 2)
     local mx, my = love.mouse.getPosition()
-    local avatar = loadTurtleDialogAvatar(npcState.npcModel or "海龟")
-    local dialogText = "是否开始今天的比试？"
-    local avatarOffsetY = 42
-    local buttonList = {"开始比试", "算了"}
+    local titleText = tostring(npcState.npcName or "大海龟")
+    local isFishermanDialog = titleText == FISHERMAN_NPC_NAME
+    local dialogText = tostring(npcState.text or "是否开始今天的比试？")
+    local avatar = nil
+    if titleText == FISHERMAN_NPC_NAME then
+        local portraitPkg = "npctx.wdf"
+        local portraitId = 0x00000001
+        local resourceManager = type(tp) == "table" and tp.资源 or nil
+        if type(resourceManager) == "table" and type(resourceManager.载入) == "function" then
+            local ok, portrait = pcall(resourceManager.载入, resourceManager, portraitPkg, "网易WDF动画", portraitId)
+            if ok and portrait ~= nil then
+                avatar = portrait
+            end
+        end
+    end
+    if avatar == nil then
+        avatar = loadTurtleDialogAvatar(npcState.npcModel or "海龟")
+    end
+    local avatarTune = isFishermanDialog and {offsetX = -8, offsetY = -10, scale = 1} or nil
+    local avatarOffsetY = 0
+    local buttonList = (type(npcState.options) == "table" and #npcState.options > 0) and npcState.options or {"开始比试", "算了"}
     love.graphics.setColor(0.1, 0.1, 0.1, 0.7)
     love.graphics.rectangle("fill", panelX, panelY, panelW, panelH, 6, 6)
     love.graphics.setColor(0.8, 0.8, 0.2, 1)
@@ -946,11 +963,27 @@ local function drawTurtleDialog(npcState)
         local avatarW = 80
         local avatarH = 80
         local avatarY = panelY - avatarH + avatarOffsetY
-        pcall(avatar.显示, avatar, avatarX, avatarY, 1)
+        local avatarSrcW = tonumber(type(avatar.取宽度) == "function" and avatar:取宽度() or avatarW) or avatarW
+        local avatarSrcH = tonumber(type(avatar.取高度) == "function" and avatar:取高度() or avatarH) or avatarH
+        if avatarSrcW <= 0 then avatarSrcW = avatarW end
+        if avatarSrcH <= 0 then avatarSrcH = avatarH end
+        local avatarScale = math.min(avatarW / avatarSrcW, avatarH / avatarSrcH)
+        if avatarTune then
+            local extraScale = tonumber(avatarTune.scale) or 1
+            avatarScale = avatarScale * extraScale
+        end
+        if avatarScale <= 0 then avatarScale = 1 end
+        local avatarDrawX = avatarX + (avatarW - avatarSrcW * avatarScale) / 2
+        local avatarDrawY = avatarY + (avatarH - avatarSrcH * avatarScale)
+        if avatarTune then
+            avatarDrawX = avatarDrawX + (tonumber(avatarTune.offsetX) or 0)
+            avatarDrawY = avatarDrawY + (tonumber(avatarTune.offsetY) or 0)
+        end
+        pcall(avatar.显示, avatar, avatarDrawX, avatarDrawY, avatarScale)
     end
     love.graphics.setFont(titleFont)
     love.graphics.setColor(1, 0.8, 0.2, 1)
-    love.graphics.print("大海龟", panelX + 20, panelY + 10)
+    love.graphics.print(titleText, panelX + 20, panelY + 10)
     love.graphics.setFont(bodyFont)
     love.graphics.setColor(1, 1, 1, 1)
     love.graphics.printf(dialogText, panelX + 20, panelY + 40, panelW - 40, "left")
@@ -2240,6 +2273,18 @@ end
 
 -- M24: 打开 NPC 对话
 local function openNPCDialog(npcData, mapId)
+    if tostring(npcData.名称 or "") == FISHERMAN_NPC_NAME and tonumber(mapId or 0) == 1208 then
+        _dialogState = {
+            npcName = FISHERMAN_NPC_NAME,
+            npcModel = npcData.模型 or "老渔夫",
+            text = "孩子，要去渔村哪里？",
+            options = {"渔村北", "渔村东", "算了"},
+            npcIndex = npcData.编号,
+            mapId = mapId,
+        }
+        writeProbe("[npc] 打开对话: 渔夫")
+        return
+    end
     local service = getSinglePlayerService()
     if not service then
         _dialogState = {
@@ -2301,9 +2346,64 @@ local function selectDialogOption(optionText)
     -- 关闭类选项
     if optionText == "关闭" or optionText == "我只是看看" or optionText == "我再逛逛"
        or optionText == "我再看看" or optionText == "先不买了" or optionText == "我先忙别的"
-       or optionText == "我先四处看看" or optionText == "我身上也不宽裕" or optionText == "我知道了" then
+       or optionText == "我先四处看看" or optionText == "我身上也不宽裕" or optionText == "我知道了"
+       or optionText == "算了" then
         _dialogState = nil
         writeProbe("[npc] 关闭对话: " .. tostring(optionText))
+        return
+    end
+    if _dialogState.npcName == FISHERMAN_NPC_NAME and optionText == "渔村北" then
+        local newMapId, newX, newY = 1208, 21 * 20, 7 * 20
+        if type(_mapState) == "table" and type(_mapState.teleports) == "table" then
+            for i = 1, #_mapState.teleports do
+                local tpPoint = _mapState.teleports[i]
+                if type(tpPoint) == "table" and tonumber(tpPoint.id) == 6 then
+                    newX = tonumber(tpPoint.x) or newX
+                    newY = tonumber(tpPoint.y) or newY
+                    break
+                end
+            end
+        end
+        -- 避免落点仍在传送触发区内导致立刻被传送回去
+        newX = newX + 80
+        newY = newY + 80
+        if type(_mapState) == "table" then
+            local mapW = tonumber(_mapState.width) or newX
+            local mapH = tonumber(_mapState.height) or newY
+            newX = math.max(0, math.min(newX, mapW))
+            newY = math.max(0, math.min(newY, mapH))
+        end
+        if _queueMapTransfer(newMapId, newX, newY) then
+            _dialogState = nil
+            writeProbe("[map] 渔夫传送: 渔村北 pos=(" .. math.floor(newX) .. "," .. math.floor(newY) .. ")")
+        end
+        return
+    end
+    if _dialogState.npcName == FISHERMAN_NPC_NAME and optionText == "渔村东" then
+        local newMapId, newX, newY = 1208, 155 * 20, 110 * 20
+        if type(_mapState) == "table" and type(_mapState.teleports) == "table" then
+            for i = 1, #_mapState.teleports do
+                local tpPoint = _mapState.teleports[i]
+                if type(tpPoint) == "table" and tonumber(tpPoint.id) == 5 then
+                    newX = tonumber(tpPoint.x) or newX
+                    newY = tonumber(tpPoint.y) or newY
+                    break
+                end
+            end
+        end
+        -- 避免落点仍在传送触发区内导致立刻被传送回去
+        newX = newX - 80
+        newY = newY - 80
+        if type(_mapState) == "table" then
+            local mapW = tonumber(_mapState.width) or newX
+            local mapH = tonumber(_mapState.height) or newY
+            newX = math.max(0, math.min(newX, mapW))
+            newY = math.max(0, math.min(newY, mapH))
+        end
+        if _queueMapTransfer(newMapId, newX, newY) then
+            _dialogState = nil
+            writeProbe("[map] 渔夫传送: 渔村东 pos=(" .. math.floor(newX) .. "," .. math.floor(newY) .. ")")
+        end
         return
     end
     if _dialogState.npcName == TURTLE_NPC_NAME and optionText == "开始比试" then
@@ -5137,6 +5237,9 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
         local npcSY = math.floor(npc.y + offsetY)
         if npcSX > -40 and npcSX < sw + 40 and npcSY > -40 and npcSY < sh + 40 then
             local hitRadius = 18
+            if tostring(npc.名称 or "") == FISHERMAN_NPC_NAME then
+                hitRadius = 30
+            end
             local drawnByAnim = false
             if useAnimations then
                 local anim = nil
@@ -5194,6 +5297,9 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
                 end
             end
             love_game_entry._npcScreenPositions[i] = {x = npcSX, y = npcSY, radius = hitRadius, data = npc}
+            if tostring(npc.名称 or "") == FISHERMAN_NPC_NAME then
+                love_game_entry._npcScreenPositions[i].y = npcSY - 18
+            end
         end
     end
     if not love_game_entry._npcRenderLogged then
@@ -5486,7 +5592,8 @@ end
 -- M24: NPC 对话 UI 渲染
 function love_game_entry._drawDialog(ctrl)
     if not _dialogState then return end
-    if tostring(_dialogState.npcName or "") == TURTLE_NPC_NAME then
+    if tostring(_dialogState.npcName or "") == TURTLE_NPC_NAME
+        or tostring(_dialogState.npcName or "") == FISHERMAN_NPC_NAME then
         drawTurtleDialog(_dialogState)
         return
     end

@@ -224,7 +224,7 @@ function 动画类:反更新(dt,zl,pt)
 		end
 	end
 end
-function 动画类:显示(x,y)
+function 动画类:显示(x,y,scale)
 	if self.禁止显示==19880 then  return  end
 	if self.信息组[self.当前帧] ~= nil then
 		if y == nil then
@@ -236,7 +236,7 @@ function 动画类:显示(x,y)
 			self.精灵:灰度级()
 			self.精灵:置颜色(self.hdj)
 		end
-		self.精灵:显示(self.x,self.y)
+		self.精灵:显示(self.x,self.y,tonumber(scale) or 1)
 	end
 end
 
