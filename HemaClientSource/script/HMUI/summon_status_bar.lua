@@ -54,6 +54,53 @@ local function 取有效召唤兽编号(宝宝列表, 编号)
 	return 取首个召唤兽编号(宝宝列表)
 end
 
+local 召唤兽弹窗布局 = {
+	-- 手动微调：用于统一平移“控件与文字”，不改变底图框体位置。
+	-- 向左: 正数表示整体左移；向下: 正数表示整体下移。
+	手动微调 = {向左 = 0, 向下 = 0},
+	关闭按钮 = {x = 345, y = 0},
+	排列按钮 = {x = 162, y = 35},
+	上翻按钮 = {x = 169, y = 53},
+	下翻按钮 = {x = 169, y = 170},
+	滑条 = {x = 171, y = 73, height = 98},
+	还原按钮 = {x = 220, y = 254},
+	待机按钮 = {x = 286, y = 254},
+	改名按钮 = {x = 172, y = 208},
+	放生按钮 = {x = 155, y = 233},
+	驯养按钮 = {x = 155, y = 259},
+	物品按钮 = {x = 37, y = 461},
+	炼妖按钮 = {x = 115, y = 461},
+	抗性按钮 = {x = 194, y = 461},
+	技能按钮 = {x = 271, y = 461},
+	列表起点 = {x = 25, y = 35},
+	列表可视数量 = 7,
+	名称输入 = {x = 60, y = 206},
+	形象位置 = {x = 320, y = 210},
+	经验条 = {x = 58, y = 413},
+	内丹按钮 = {x = 219, y = 50, stepY = 20},
+	属性 = {
+		等级 = {x = 60, y = 231},
+		忠诚度 = {x = 60, y = 257},
+		亲密度 = {x = 60, y = 283},
+		气血 = {x = 60, y = 308},
+		魔法 = {x = 60, y = 333},
+		伤害 = {x = 60, y = 357},
+		速度 = {x = 60, y = 383},
+		当前经验 = {x = 60, y = 408},
+		剩余潜力 = {x = 304, y = 282},
+		根骨 = {x = 252, y = 308},
+		灵性 = {x = 252, y = 333},
+		力量 = {x = 252, y = 357},
+		敏捷 = {x = 252, y = 383},
+	},
+	潜力按钮 = {
+		减x = 323, 加x = 335,
+		根骨y = 312, 灵性y = 337, 力量y = 361, 敏捷y = 387,
+		确认 = {x = 290, y = 415},
+		推荐 = {x = 220, y = 415},
+	}
+}
+
 function 场景类_召唤兽属性栏:初始化(根)
 	self.ID = 7
 	self.x = 1
@@ -67,7 +114,7 @@ function 场景类_召唤兽属性栏:初始化(根)
 	self.可移动 = true
 	self.计时器=0
 	self.开始=1
-	self.结束=6
+	self.结束=召唤兽弹窗布局.列表可视数量
 	self.染色组=0
 	self.染色方案=0
 	self.宝宝总数=0
@@ -139,8 +186,9 @@ function 场景类_召唤兽属性栏:打开(编号)
 		写入召唤兽探针("打开 宝宝总数前")
 		self.宝宝总数 = #(宝宝列表 or {})
 		写入召唤兽探针("打开 宝宝总数后=" .. tostring(self.宝宝总数))
-		if self.宝宝总数>6 then
-			local 滑条长度 = 98-ceil(98/self.宝宝总数*6)
+		if self.宝宝总数 > 召唤兽弹窗布局.列表可视数量 then
+			local 可视数量 = 召唤兽弹窗布局.列表可视数量
+			local 滑条长度 = 98-ceil(98/self.宝宝总数*可视数量)
 			if 滑条长度<39 then
 			    滑条长度=39
 			end
@@ -380,6 +428,10 @@ function 场景类_召唤兽属性栏:安全置形象(来源)
 end
 
 function 场景类_召唤兽属性栏:显示(dt,x,y)
+	local 布局 = 召唤兽弹窗布局
+	local 手动左移 = tonumber(布局.手动微调 and 布局.手动微调.向左 or 0) or 0
+	local 手动下移 = tonumber(布局.手动微调 and 布局.手动微调.向下 or 0) or 0
+	local 原始x, 原始y = self.x, self.y
 	self.调试显示计数 = (self.调试显示计数 or 0) + 1
 	if self.调试显示计数 <= 6 then
 		写入召唤兽探针("显示 start 次数=" .. tostring(self.调试显示计数) .. " 选中=" .. tostring(self.选中) .. " 宝宝总数=" .. tostring(self.宝宝总数))
@@ -404,36 +456,39 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 	self.资源组[34]:更新(x,y)
 	-- -- 显示
 	self.资源组[1]:显示(self.x,self.y)
+	-- 底图保持原位，后续控件/文字应用手动偏移。
+	self.x = self.x - 手动左移
+	self.y = self.y + 手动下移
 	self.资源组[32]:显示(self.x+21,self.y+33)
-	self.资源组[33]:显示(self.x+170,self.y+54)
-	self.资源组[34]:显示(self.x+170,self.y+173)
+	self.资源组[33]:显示(self.x + 布局.上翻按钮.x, self.y + 布局.上翻按钮.y)
+	self.资源组[34]:显示(self.x + 布局.下翻按钮.x, self.y + 布局.下翻按钮.y)
 	local fujia = 0
 	local htcd = 0
-	if self.宝宝总数>6 then
-		htcd=ceil(98-98/self.宝宝总数*6)
+	if self.宝宝总数 > 布局.列表可视数量 then
+		htcd = ceil(98 - 98 / self.宝宝总数 * 布局.列表可视数量)
 		if htcd<39 then
 		    htcd=39
 		end
-	   fujia = (self.开始-1)*(98-htcd)/(self.宝宝总数-6)
+	   fujia = (self.开始-1)*(98-htcd)/(self.宝宝总数 - 布局.列表可视数量)
 	end
 	local 召唤兽携带上限 = 0
 	if type(tp.队伍[1].上限限制) == "table" then
 		召唤兽携带上限 = tonumber(tp.队伍[1].上限限制.召唤兽携带 or 0) or 0
 	end
-	zts3:显示(self.x+53,self.y+37,"召唤兽("..self.宝宝总数.."/"..召唤兽携带上限..")")
-	self.资源组[35]:显示(self.x+170,self.y+74+fujia)
-	self.资源组[2]:显示(self.x+346,self.y-1)
-	self.资源组[3]:显示(self.x+219,self.y+254,nil,3)--219-254--285-254--36-461-114*461--193*461--272*461
-	self.资源组[4]:显示(self.x+285,self.y+254,nil,3)
-	self.资源组[5]:显示(self.x+36,self.y+461,nil,3)
-	self.资源组[6]:显示(self.x+114,self.y+461,nil,3)
-	self.资源组[7]:显示(self.x+193,self.y+461,nil,3)
-	self.资源组[8]:显示(self.x+272,self.y+461,nil,3)
-	self.资源组[9]:显示(self.x+163,self.y+35,nil,4)
+	zts3:显示(self.x+53,self.y+32,"召唤兽("..self.宝宝总数.."/"..召唤兽携带上限..")")
+	self.资源组[35]:显示(self.x + 布局.滑条.x, self.y + 布局.滑条.y + fujia)
+	self.资源组[2]:显示(self.x + 布局.关闭按钮.x, self.y + 布局.关闭按钮.y)
+	self.资源组[3]:显示(self.x + 布局.还原按钮.x, self.y + 布局.还原按钮.y, nil, 3)
+	self.资源组[4]:显示(self.x + 布局.待机按钮.x, self.y + 布局.待机按钮.y, nil, 3)
+	self.资源组[5]:显示(self.x + 布局.物品按钮.x, self.y + 布局.物品按钮.y, nil, 3)
+	self.资源组[6]:显示(self.x + 布局.炼妖按钮.x, self.y + 布局.炼妖按钮.y, nil, 3)
+	self.资源组[7]:显示(self.x + 布局.抗性按钮.x, self.y + 布局.抗性按钮.y, nil, 3)
+	self.资源组[8]:显示(self.x + 布局.技能按钮.x, self.y + 布局.技能按钮.y, nil, 3)
+	self.资源组[9]:显示(self.x + 布局.排列按钮.x, self.y + 布局.排列按钮.y, nil, 4)
 	self.资源组[10]:显示(self.x+299,self.y+34,nil,4)
-	self.资源组[11]:显示(self.x+171,self.y+208,nil,4)
-	self.资源组[12]:显示(self.x+154,self.y+233,nil,4)
-	self.资源组[13]:显示(self.x+154,self.y+259,nil,4)
+	self.资源组[11]:显示(self.x + 布局.改名按钮.x, self.y + 布局.改名按钮.y, nil, 4)
+	self.资源组[12]:显示(self.x + 布局.放生按钮.x, self.y + 布局.放生按钮.y, nil, 4)
+	self.资源组[13]:显示(self.x + 布局.驯养按钮.x, self.y + 布局.驯养按钮.y, nil, 4)
 	self.资源组[24]:显示(self.x+233,self.y+34,nil,4)
 	self.资源组[25]:显示(self.x+256,self.y+34,nil,4)
 	self.资源组[26]:显示(self.x+277,self.y+34,nil,4)
@@ -443,16 +498,16 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 
 	local o = self.开始-1
 		local bb预览 = 0
-	for i=1,6 do
+	for i = 1, 布局.列表可视数量 do
 		o=o+1
 		if tp.队伍[1].宝宝列表[o]~=nil then
-			bw:置坐标(self.x+25,self.y+37+i*20)
+			bw:置坐标(self.x + 布局.列表起点.x, self.y + 布局.列表起点.y + i * 20)
 			if self.选中==o then
-			   self.资源组[31]:显示(self.x+25,self.y+37+i*20)
+			   self.资源组[31]:显示(self.x + 布局.列表起点.x, self.y + 布局.列表起点.y + i * 20)
 			   zts4:置颜色(0xFFBBA54B)
 			end
 			if bw:检查点(x,y) then
-			    self.资源组[30]:显示(self.x+25,self.y+37+i*20)
+			    self.资源组[30]:显示(self.x + 布局.列表起点.x, self.y + 布局.列表起点.y + i * 20)
 				if keyaz(16) and mouseb(0)then
 
 
@@ -476,18 +531,18 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 
 
 --显示详测试
-			self.资源组[39]:显示(self.x+30,self.y+38+i*20)
+			self.资源组[39]:显示(self.x + 布局.列表起点.x + 5, self.y + 布局.列表起点.y + 1 + i * 20)
 			zts5:置颜色(0xFFBBA54B)
 			if o<10 then
-			zts5:显示(self.x+35,self.y+40+i*20,o)--35-40
+			zts5:显示(self.x + 布局.列表起点.x + 10, self.y + 布局.列表起点.y + 3 + i * 20,o)--35-40
 			else
-		    zts5:显示(self.x+31,self.y+40+i*20,o)
+		    zts5:显示(self.x + 布局.列表起点.x + 6, self.y + 布局.列表起点.y + 3 + i * 20,o)
 			end
 			zts5:置颜色(白色)
 			if tp.队伍[1].宝宝列表[o].枯荣丹~=nil then
-				zts4:显示(self.x+50,self.y+37+i*20,"(获)"..tp.队伍[1].宝宝列表[o].名称)
+				zts4:显示(self.x + 布局.列表起点.x + 25, self.y + 布局.列表起点.y + i * 20,"(获)"..tp.队伍[1].宝宝列表[o].名称)
 			else
-				zts4:显示(self.x+50,self.y+37+i*20,tp.队伍[1].宝宝列表[o].名称)
+				zts4:显示(self.x + 布局.列表起点.x + 25, self.y + 布局.列表起点.y + i * 20,tp.队伍[1].宝宝列表[o].名称)
 			end
 		    zts4:置颜色(0xFFBBA54B)
 		end
@@ -500,7 +555,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 		   self.开始=self.开始-1
 		end
 	elseif self.资源组[34]:事件判断() then
-		if self.开始+5<self.宝宝总数 then
+		if self.开始 + 布局.列表可视数量 - 1 < self.宝宝总数 then
 		   self.开始=self.开始+1
 		end
 	end
@@ -510,7 +565,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 			   self.开始=self.开始-1
 			end
 		elseif  引擎.取鼠标滚轮() <0  then--鼠标下滚动
-			if self.开始+5<self.宝宝总数 then
+			if self.开始 + 布局.列表可视数量 - 1 < self.宝宝总数 then
 			   self.开始=self.开始+1
 			end
 		end
@@ -531,7 +586,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 		if self.调试显示计数 <= 6 then
 			写入召唤兽探针("显示 当前宝宝区域开始 次数=" .. tostring(self.调试显示计数))
 		end
-		self.名称输入框:置坐标(self.x+57,self.y+208)
+		self.名称输入框:置坐标(self.x + 布局.名称输入.x, self.y + 布局.名称输入.y)
 		if self.调试显示计数 <= 6 then
 			写入召唤兽探针("显示 控件更新前 次数=" .. tostring(self.调试显示计数))
 		end
@@ -744,7 +799,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 		local 内丹按钮 = self.资源组[内丹按钮索引]
 		if 内丹按钮 ~= nil then
 		内丹按钮:更新(x,y)
-		内丹按钮:显示(self.x+194,self.y+87+20*i)
+		内丹按钮:显示(self.x + 布局.内丹按钮.x, self.y + 布局.内丹按钮.y + 布局.内丹按钮.stepY * i)
 			if 内丹按钮:是否选中(x,y) then
 				if 当前内丹[i].点化==nil then
 					tp.提示:自定义(x+5,y+35,"#Y内丹:"..当前内丹[i].技能.."\n#Y"..当前内丹[i].转生.."转"..当前内丹[i].等级.."级")
@@ -760,10 +815,10 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 	end
 	if self.资源组[28]~=nil then
 	   self.资源组[28]:更新(dt)
-	    self.资源组[28]:显示(self.x+283,self.y+213)
+	    self.资源组[28]:显示(self.x + 布局.形象位置.x, self.y + 布局.形象位置.y)
 	    if self.资源组[29]~=nil then
 		   	self.资源组[29]:更新(dt)
-		    self.资源组[29]:显示(self.x+283,self.y+213)
+		    self.资源组[29]:显示(self.x + 布局.形象位置.x, self.y + 布局.形象位置.y)
 	    end
 	    if 当前宝宝.枯荣丹~=nil then
 	   		zts5:置颜色(绿色)
@@ -783,16 +838,16 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 		self.资源组[15]:更新(x,y)
 
 
-		self.资源组[16]:显示(self.x+327,self.y+312,"张")
-		self.资源组[17]:显示(self.x+327,self.y+337,"张")
-		self.资源组[18]:显示(self.x+327,self.y+362,"张")
-		self.资源组[19]:显示(self.x+327,self.y+387,"张")
-		self.资源组[20]:显示(self.x+339,self.y+312)
-		self.资源组[21]:显示(self.x+339,self.y+337)
-		self.资源组[22]:显示(self.x+339,self.y+362)
-		self.资源组[23]:显示(self.x+339,self.y+387)
-		self.资源组[14]:显示(self.x+299,self.y+411,nil,4)
-		self.资源组[15]:显示(self.x+245,self.y+411,nil,4)
+		self.资源组[16]:显示(self.x + 布局.潜力按钮.减x, self.y + 布局.潜力按钮.根骨y, "张")
+		self.资源组[17]:显示(self.x + 布局.潜力按钮.减x, self.y + 布局.潜力按钮.灵性y, "张")
+		self.资源组[18]:显示(self.x + 布局.潜力按钮.减x, self.y + 布局.潜力按钮.力量y, "张")
+		self.资源组[19]:显示(self.x + 布局.潜力按钮.减x, self.y + 布局.潜力按钮.敏捷y, "张")
+		self.资源组[20]:显示(self.x + 布局.潜力按钮.加x, self.y + 布局.潜力按钮.根骨y)
+		self.资源组[21]:显示(self.x + 布局.潜力按钮.加x, self.y + 布局.潜力按钮.灵性y)
+		self.资源组[22]:显示(self.x + 布局.潜力按钮.加x, self.y + 布局.潜力按钮.力量y)
+		self.资源组[23]:显示(self.x + 布局.潜力按钮.加x, self.y + 布局.潜力按钮.敏捷y)
+		self.资源组[14]:显示(self.x + 布局.潜力按钮.确认.x, self.y + 布局.潜力按钮.确认.y,nil,4)
+		self.资源组[15]:显示(self.x + 布局.潜力按钮.推荐.x, self.y + 布局.潜力按钮.推荐.y,nil,4)
 
 
 		local 最大经验 = tonumber(当前宝宝.最大经验 or 0) or 0
@@ -803,48 +858,49 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 			self.资源组[43]:置区域(0,0,0,12)
 		end
 		if 当前宝宝.点化~=nil then
-			zts:显示(self.x+57,self.y+234,"点化"..当前宝宝.等级.."级")
+			zts:显示(self.x + 布局.属性.等级.x,self.y + 布局.属性.等级.y,"点化"..当前宝宝.等级.."级")
 		else
-		zts:显示(self.x+57,self.y+234,当前宝宝.转生.."转"..当前宝宝.等级)
+		zts:显示(self.x + 布局.属性.等级.x,self.y + 布局.属性.等级.y,当前宝宝.转生.."转"..当前宝宝.等级)
 		end
 
-		zts:显示(self.x+57,self.y+260,当前宝宝.忠诚度)
-		zts:显示(self.x+57,self.y+285,当前宝宝.亲密度)
-		zts:显示(self.x+57,self.y+311,当前宝宝.气血.."/"..当前宝宝.最大气血)
-		zts:显示(self.x+57,self.y+336,当前宝宝.魔法.."/"..当前宝宝.最大魔法)
-		zts:显示(self.x+57,self.y+360,当前宝宝.伤害)
-		zts:显示(self.x+57,self.y+386,当前宝宝.速度)
-		self.资源组[43]:显示(self.x+57,self.y+414)
-		zts:显示(self.x+57,self.y+411,当前经验)
-		zts:显示(self.x+302,self.y+284,self.潜力)
+		zts:显示(self.x + 布局.属性.忠诚度.x,self.y + 布局.属性.忠诚度.y,当前宝宝.忠诚度)
+		zts:显示(self.x + 布局.属性.亲密度.x,self.y + 布局.属性.亲密度.y,当前宝宝.亲密度)
+		zts:显示(self.x + 布局.属性.气血.x,self.y + 布局.属性.气血.y,当前宝宝.气血.."/"..当前宝宝.最大气血)
+		zts:显示(self.x + 布局.属性.魔法.x,self.y + 布局.属性.魔法.y,当前宝宝.魔法.."/"..当前宝宝.最大魔法)
+		zts:显示(self.x + 布局.属性.伤害.x,self.y + 布局.属性.伤害.y,当前宝宝.伤害)
+		zts:显示(self.x + 布局.属性.速度.x,self.y + 布局.属性.速度.y,当前宝宝.速度)
+		self.资源组[43]:显示(self.x + 布局.经验条.x,self.y + 布局.经验条.y)
+		zts:显示(self.x + 布局.属性.当前经验.x,self.y + 布局.属性.当前经验.y,当前经验)
+		zts:显示(self.x + 布局.属性.剩余潜力.x,self.y + 布局.属性.剩余潜力.y,self.潜力)
 		zts:置颜色(白色)
 		if self.临时潜力.根骨>0 then
 		zts:置颜色(绿色)
 		end
-		zts:显示(self.x+249,self.y+311,当前宝宝.根骨+self.临时潜力.根骨)
+		zts:显示(self.x + 布局.属性.根骨.x,self.y + 布局.属性.根骨.y,当前宝宝.根骨+self.临时潜力.根骨)
 		zts:置颜色(白色)
 
 		if self.临时潜力.灵性>0 then
 		zts:置颜色(绿色)
 		end
-		zts:显示(self.x+249,self.y+336,当前宝宝.灵性+self.临时潜力.灵性)
+		zts:显示(self.x + 布局.属性.灵性.x,self.y + 布局.属性.灵性.y,当前宝宝.灵性+self.临时潜力.灵性)
 		zts:置颜色(白色)
 		if self.临时潜力.力量>0 then
 		zts:置颜色(绿色)
 		end
-		zts:显示(self.x+249,self.y+360,当前宝宝.力量+self.临时潜力.力量)
+		zts:显示(self.x + 布局.属性.力量.x,self.y + 布局.属性.力量.y,当前宝宝.力量+self.临时潜力.力量)
 		zts:置颜色(白色)
 		if self.临时潜力.敏捷>0 then
 		zts:置颜色(绿色)
 		end
 		zts:置颜色(白色)
-		zts:显示(self.x+249,self.y+386,当前宝宝.敏捷+self.临时潜力.敏捷)
+		zts:显示(self.x + 布局.属性.敏捷.x,self.y + 布局.属性.敏捷.y,当前宝宝.敏捷+self.临时潜力.敏捷)
 
 
 	end
 
 	if self.资源组[2]:事件判断() then
 	    self:关闭()
+		self.x, self.y = 原始x, 原始y
 	    return
 	elseif self.资源组[6]:事件判断() then
 	    if self.选中==0 then
@@ -859,6 +915,7 @@ function 场景类_召唤兽属性栏:显示(dt,x,y)
 			tp.窗口.支援列表:打开()
 		end
 	end
+	self.x, self.y = 原始x, 原始y
 end
 
 
