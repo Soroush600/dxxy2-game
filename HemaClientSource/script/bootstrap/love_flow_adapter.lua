@@ -11,6 +11,7 @@ local repositoryModules = {
 
 local localService = nil
 local withRepository
+local 角色召唤默认 = require("script/singleplayer/role_summon_defaults")
 
 local function cloneTable(source)
     if type(source) ~= "table" then
@@ -177,6 +178,20 @@ local function readStoredRole(account, roleId)
         return roleData
     end
     return nil
+end
+
+local function saveStoredRole(account, roleData)
+    if type(roleData) ~= "table" then
+        return false
+    end
+    local saved = withRepository(function(repo)
+        if type(repo.保存角色) ~= "function" then
+            return nil
+        end
+        repo:保存角色(account, roleData)
+        return true
+    end)
+    return saved == true
 end
 
 local cachedRoles = nil
@@ -436,6 +451,13 @@ function love_flow_adapter.enterRole(roleId)
     local posX = normalizeCoordinate(roleMap.x, 560)
     local posY = normalizeCoordinate(roleMap.y, 1260)
     roleData = applyBattleRoleDefaults(roleData, account, roleId, mapId, posX, posY)
+    if type(角色召唤默认) == "table" and type(角色召唤默认.补齐默认测试召唤兽) == "function" then
+        local beforeCount = #roleData.宝宝列表
+        角色召唤默认.补齐默认测试召唤兽(roleData, account .. ":" .. tostring(roleId))
+        if #roleData.宝宝列表 > beforeCount then
+            saveStoredRole(account, roleData)
+        end
+    end
     syncLocalServiceRole(roleData, account)
 
     -- 设置队伍信息 (退出保存时需要)

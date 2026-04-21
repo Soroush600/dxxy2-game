@@ -104,6 +104,8 @@ local function 生成普通回复(NPC)
   local 分类 = NPC.分类 or "普通"
   if 名称 == "渔夫" then
     return "想在渔村附近走动的话，我可以送你回村口。", {"送我回渔村", "我再逛逛"}
+  elseif 名称 == "大海龟" then
+    return "要不要来一场比试？", {"开始比试", "我只是看看"}
   elseif 名称 == "虾兵" or 名称 == "香花仙子" or 名称 == "鸿雁仙子" then
     return "当前只保留渔村基础交互。", {"送我回渔村", "我再逛逛"}
   elseif 名称 == "江湖郎中" then

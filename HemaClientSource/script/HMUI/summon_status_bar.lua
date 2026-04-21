@@ -4,6 +4,7 @@
 --======================================================================--
 local 场景类_召唤兽属性栏 = class()
 local tx = 引擎.取大话头像
+local qmx = 引擎.取大话模型
 local ani = 引擎.取大话战斗模型
 local format = string.format
 local floor = math.floor
@@ -54,6 +55,39 @@ local function 取有效召唤兽编号(宝宝列表, 编号)
 	return 取首个召唤兽编号(宝宝列表)
 end
 
+local function getModelResourceKey(modelData)
+	if type(modelData) ~= "table" then
+		return nil, nil
+	end
+	-- 取大话战斗模型: [8]=wdf, [5]=待机
+	if type(modelData[8]) == "string" and type(modelData[5]) == "number" then
+		return modelData[8], modelData[5]
+	end
+	-- 取大话模型: [5]=wdf, [1]=站立/默认动画
+	if type(modelData[5]) == "string" and type(modelData[1]) == "number" then
+		return modelData[5], modelData[1]
+	end
+	return nil, nil
+end
+
+local function 安全置染色(资源对象, 染色方案, 染色组, 来源)
+	if 资源对象 == nil or 染色方案 == nil then
+		return false
+	end
+	if rawget(_G, "__gge") == nil then
+		写入召唤兽探针("置染色跳过 __gge为空 来源=" .. tostring(来源 or ""))
+		return false
+	end
+	local ok, err = pcall(function()
+		资源对象:置染色(染色方案, 染色组[1] or 0, 染色组[2] or 0, 染色组[3] or 0)
+	end)
+	if not ok then
+		写入召唤兽探针("置染色失败 来源=" .. tostring(来源 or "") .. " 错误=" .. tostring(err))
+		return false
+	end
+	return true
+end
+
 local 召唤兽弹窗布局 = {
 	-- 手动微调：用于统一平移“控件与文字”，不改变底图框体位置。
 	-- 向左: 正数表示整体左移；向下: 正数表示整体下移。
@@ -75,7 +109,7 @@ local 召唤兽弹窗布局 = {
 	列表起点 = {x = 25, y = 35},
 	列表可视数量 = 7,
 	名称输入 = {x = 60, y = 206},
-	形象位置 = {x = 320, y = 210},
+	形象位置 = {x = 300, y = 230},
 	经验条 = {x = 58, y = 413},
 	内丹按钮 = {x = 219, y = 50, stepY = 20},
 	属性 = {
@@ -351,11 +385,22 @@ function 场景类_召唤兽属性栏:置形象()
 		if type(名称) ~= "string" or 名称 == "" then
 			return nil
 		end
-		local 结果 = ani(名称)
-		if type(结果) ~= "table" then
-			return nil
+		-- 召唤兽面板优先沿用战斗模型映射，避免落到静态动作键
+		local modelLookupChain = {ani, qmx}
+		for i = 1, #modelLookupChain do
+			local getter = modelLookupChain[i]
+			if type(getter) == "function" then
+				local ok, 结果 = pcall(getter, 名称)
+				if ok and type(结果) == "table" then
+					local wdfFile, actionKey = getModelResourceKey(结果)
+					if wdfFile ~= nil and actionKey ~= nil then
+						写入召唤兽探针("置形象 命中模型 名称=" .. tostring(名称) .. " 来源=" .. (getter == ani and "战斗模型" or "普通模型") .. " wdf=" .. tostring(wdfFile) .. " key=" .. tostring(actionKey))
+						return {wdf = wdfFile, key = actionKey}
+					end
+				end
+			end
 		end
-		return 结果
+		return nil
 	end
 	if 模型 ~= "" or 化形 ~= nil then
 		local n = 安全取模型动画(模型 ~= "" and 模型 or 化形)
@@ -367,18 +412,18 @@ function 场景类_召唤兽属性栏:置形象()
 			if 当前宝宝.饰品 ~= nil and self:取是否有饰品模型(模型) then
 				if self:取饰品是否分体(模型) then
 					m = 安全取模型动画("配饰" .. 模型) or m
-					if type(m) == "table" then
-						self.资源组[29] = tp.资源:载入(m[8],"网易WDF动画",m[5])
-						if self.资源组[29] ~= nil then
-							self.资源组[29]:置方向(0)
-						end
-					end
+			if type(m) == "table" then
+				self.资源组[29] = tp.资源:载入(m.wdf,"网易WDF动画",m.key)
+				if self.资源组[29] ~= nil then
+					self.资源组[29]:置方向(0)
+				end
+			end
 				else
 					n = 安全取模型动画("配饰" .. 模型) or n
 				end
 			end
-			if type(n) == "table" then
-				self.资源组[28] = tp.资源:载入(n[8],"网易WDF动画",n[5])
+		if type(n) == "table" then
+			self.资源组[28] = tp.资源:载入(n.wdf,"网易WDF动画",n.key)
 				if self.资源组[28] ~= nil then
 					self.资源组[28]:置方向(0)
 				end
@@ -386,9 +431,9 @@ function 场景类_召唤兽属性栏:置形象()
 			if self.资源组[28] ~= nil and 当前宝宝.染色方案 ~= nil then
 				if not (化形 ~= nil and 当前宝宝.饰品 == nil) then
 					if 当前宝宝.饰品 == nil or 模型 ~= "孟极" then
-						self.资源组[28]:置染色(当前宝宝.染色方案,染色组[1] or 0,染色组[2] or 0,染色组[3] or 0)
+						安全置染色(self.资源组[28], 当前宝宝.染色方案, 染色组, "主模型")
 						if self.资源组[29] ~= nil then
-							self.资源组[29]:置染色(当前宝宝.染色方案,染色组[1] or 0,染色组[2] or 0,染色组[3] or 0)
+							安全置染色(self.资源组[29], 当前宝宝.染色方案, 染色组, "饰品模型")
 						end
 					end
 				end

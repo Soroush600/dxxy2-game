@@ -20,6 +20,7 @@ return function(本地系统服务, 共享)
   local 清理当前变身状态 = 共享.清理当前变身状态
   local 解析账号串 = 共享.解析账号串
   local 解析创建角色串 = 共享.解析创建角色串
+  local 确保单机扩展数据 = 共享.确保单机扩展数据
 
   local function 生成物品唯一标识()
     return tostring(os.time() or 0) .. "_" .. tostring(math.random(100000, 9999999))
@@ -1079,6 +1080,9 @@ return function(本地系统服务, 共享)
       return {
         {序号 = 7, 内容 = "#Y/没有找到该角色"}
       }
+    end
+    if type(确保单机扩展数据) == "function" then
+      确保单机扩展数据(角色数据)
     end
     if type(角色数据.门派) == "string" and 角色数据.门派 ~= "" and 角色数据.门派 ~= "无门派" then
       角色数据.人物技能 = 规范人物技能组(角色数据.门派, 角色数据.人物技能)
