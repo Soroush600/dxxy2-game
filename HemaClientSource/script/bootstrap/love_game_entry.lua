@@ -14,13 +14,10 @@ local _battleState = nil
 local _dialogState = nil  -- {npcName, npcModel, text, options, npcIndex, mapId}
 local _battleSettlement = nil  -- M25: {result, exp, money, item, timer}
 local _mapTransition = nil  -- {phase, timer, duration, mapId, x, y}
-local _bgmSource = nil   -- M27: 背景音乐 love.audio.Source
-local _bgmPath = nil
-local _battleBgmSource = nil  -- M27: 战斗音乐 love.audio.Source
-local _drawTopBattleEntryButton
 local _drawLayerNPC
 local startBattle
 local restartCurrentMapBgm
+local getSinglePlayerService
 local _mapClickEffectWasPrototype = nil
 local _mapClickEffectPool = {}
 local _quickRecoverEffects = {}
@@ -38,29 +35,166 @@ local validationMode = os.getenv("HEMA_LOVE_VALIDATE") == "1"
 local validationScene = os.getenv("HEMA_LOVE_VALIDATE_SCENE") -- title / role_select / main_city / battle_idle
 local _validationSnapshotTaken = false
 local writeProbe
+local _utils
+local _storageRuntime
+local _validationRuntime
+local _audioRuntime
+local _mapTransferRuntime
 
-local function _useLegacyProc4Flow()
+local 工具模块 = require("script/bootstrap/love_entry_utils")
+local 存档模块 = require("script/bootstrap/love_entry_storage")
+local 验证模块 = require("script/bootstrap/love_entry_validation")
+local 音频模块 = require("script/bootstrap/love_entry_audio")
+local 传送模块 = require("script/bootstrap/love_entry_map_transfer")
+local 状态模块 = require("script/bootstrap/love_entry_state")
+local C = require("script/bootstrap/love_entry_constants")
+local repositoryModules = {
+    "script/singleplayer/storage/sqlite_repository",
+    "script/singleplayer/storage/text_repository",
+}
+
+_utils = 工具模块
+local _stateRuntime = 状态模块
+
+local function _setMapState(value)
+    _mapState = value
+    return _stateRuntime.setMapState(value)
+end
+
+local function _setBattleState(value)
+    _battleState = value
+    return _stateRuntime.setBattleState(value)
+end
+
+local function _setDialogState(value)
+    _dialogState = value
+    return _stateRuntime.setDialogState(value)
+end
+
+local function _setBattleSettlement(value)
+    _battleSettlement = value
+    return _stateRuntime.setBattleSettlement(value)
+end
+
+local function _setMapTransition(value)
+    _mapTransition = value
+    return _stateRuntime.setMapTransition(value)
+end
+
+_storageRuntime = 存档模块.new({
+    repositoryModules = repositoryModules,
+    cloneTable = function(source)
+        return _utils.cloneTable(source)
+    end,
+    normalizeMapId = function(mapId)
+        return _utils.normalizeMapId(mapId)
+    end,
+    normalizeCoordinate = function(value, defaultValue)
+        return _utils.normalizeCoordinate(value, defaultValue)
+    end,
+    writeProbe = function(text)
+        if type(writeProbe) == "function" then
+            writeProbe(text)
+        end
+    end,
+})
+
+_validationRuntime = 验证模块.new({
+    love = love,
+    battleUILayout = 战斗界面布局,
+    getMapState = function()
+        return _stateRuntime.getMapState()
+    end,
+    getBattleState = function()
+        return _stateRuntime.getBattleState()
+    end,
+    getRealBattle = function()
+        return love_game_entry._realBattle
+    end,
+    writeProbe = function(text)
+        if type(writeProbe) == "function" then
+            writeProbe(text)
+        end
+    end,
+})
+
+_audioRuntime = 音频模块.new({
+    love = love,
+    isValidationMode = function()
+        return validationMode
+    end,
+    resolveMapBgmPath = function()
+        local mapId = type(_mapState) == "table" and tonumber(_mapState.mapId) or nil
+        if mapId == 1208 then
+            return "wdf/music/map0001.ogg"
+        end
+        return "wdf/audio/主题.mp3"
+    end,
+    writeProbe = function(text)
+        if type(writeProbe) == "function" then
+            writeProbe(text)
+        end
+    end,
+})
+
+_mapTransferRuntime = 传送模块.new({
+    love = love,
+    love_game_entry = love_game_entry,
+    turtleNpcName = "大海龟",
+    getMapState = function()
+        return _stateRuntime.getMapState()
+    end,
+    setMapState = function(value)
+        _setMapState(value)
+    end,
+    getMapTransition = function()
+        return _stateRuntime.getMapTransition()
+    end,
+    setMapTransition = function(value)
+        _setMapTransition(value)
+    end,
+    getMapTeleportAnim = function()
+        return _mapTeleportAnim
+    end,
+    setMapTeleportAnim = function(value)
+        _mapTeleportAnim = value
+    end,
+    normalizeMapId = function(mapId)
+        return _utils.normalizeMapId(mapId)
+    end,
+    currentAccount = function()
+        return _storageRuntime.currentAccount()
+    end,
+    persistRoleToRepositories = function(account, roleId, roleData, mapId, posX, posY)
+        return _storageRuntime.persistRoleToRepositories(account, roleId, roleData, mapId, posX, posY)
+    end,
+    getSinglePlayerService = function()
+        if type(getSinglePlayerService) == "function" then
+            return getSinglePlayerService()
+        end
+        return nil
+    end,
+    writeProbe = function(text)
+        if type(writeProbe) == "function" then
+            writeProbe(text)
+        end
+    end,
+})
+
+function love_game_entry._useLegacyProc4Flow()
     if validationMode then
         return true
     end
     return not (love_game_entry and love_game_entry._proc4GgeReady == true)
 end
 
-local function _resolveMapBgmPath()
-    local mapId = type(_mapState) == "table" and tonumber(_mapState.mapId) or nil
-    if mapId == 1208 then
-        return "wdf/music/map0001.ogg"
-    end
-    return "wdf/audio/主题.mp3"
-end
-
-local function _isDonghaiFishingVillageRandomBattleEnabled(mapId)
+function love_game_entry._isDonghaiFishingVillageRandomBattleEnabled(mapId)
     mapId = tonumber(mapId) or 0
     return mapId == 1208 or mapId == 1464
 end
 
-local function _updateDonghaiFishingVillageRandomBattle(ctrl, dt)
-    if not _isDonghaiFishingVillageRandomBattleEnabled(type(ctrl) == "table" and ctrl.当前地图 or nil) then
+function love_game_entry._updateDonghaiFishingVillageRandomBattle(ctrl, dt)
+    if not love_game_entry._isDonghaiFishingVillageRandomBattleEnabled(type(ctrl) == "table" and ctrl.当前地图 or nil) then
         return
     end
     if _battleState or _dialogState then
@@ -99,7 +233,7 @@ local function _updateDonghaiFishingVillageRandomBattle(ctrl, dt)
     startBattle(ctrl, "encounter")
 end
 
-local function _pickRandomTitleSplashPath()
+function love_game_entry._pickRandomTitleSplashPath()
     if not love_game_entry._titleSplashRandomSeeded then
         local timerValue = 0
         if love and love.timer and type(love.timer.getTime) == "function" then
@@ -135,162 +269,23 @@ local function _pickRandomTitleSplashPath()
     return available[math.random(1, #available)]
 end
 
-local function _normalizeQueuedMapId(mapId)
-    local value = tonumber(mapId)
-    if not value or value <= 0 then
-        return 1208
-    end
-    local normalized = math.floor(value)
-    if normalized == 1464 then
-        return 1208
-    end
-    return normalized
-end
-
-local function _mapTransitionIsActive()
-    return type(_mapTransition) == "table" and _mapTransition.phase ~= nil and _mapTransition.phase ~= "idle"
-end
-
-local function _queueMapTransfer(mapId, x, y)
-    if love_game_entry._pendingMapTransfer ~= nil or _mapTransitionIsActive() then
-        return false
-    end
-    local newMapId = _normalizeQueuedMapId(mapId)
-    if not newMapId then
-        return false
-    end
-    local cfg = love_game_entry._teleportTransitionCfg or {}
-    local fadeDuration = tonumber(cfg.fadeDuration) or 0.2
-    local entryCooldown = tonumber(cfg.teleportEntryCooldown) or 0.35
-    local currentMapId = type(_mapState) == "table" and tonumber(_mapState.mapId) or nil
-    local sameMap = currentMapId ~= nil and currentMapId == newMapId
-    love_game_entry._pendingMapTransfer = {mapId = newMapId, x = x, y = y, sameMap = sameMap}
-    rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", (love.timer.getTime() or 0) + entryCooldown)
-    _mapTransition = {
-        phase = sameMap and "teleport_out" or "fade_out",
-        timer = 0,
-        duration = fadeDuration,
-        mapId = newMapId,
-        x = x,
-        y = y,
-        sameMap = sameMap,
-    }
-    return true
-end
-
-local function _updateMapTransition(dt, ctrl)
-    if type(_mapTransition) ~= "table" then
-        return
-    end
-    local transition = _mapTransition
-    local phase = transition.phase
-    local duration = tonumber(transition.duration) or 0.2
-    if duration <= 0 then
-        duration = 0.2
-    end
-    if phase == "fade_out" then
-        transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
-        if transition.timer >= duration then
-            transition.timer = duration
-            if love_game_entry._pendingMapTransfer ~= nil then
-                executeMapTransfer(ctrl)
-            end
-            if _mapTransition == transition then
-                transition.phase = "wait_load"
-                transition.timer = 0
-            end
-        end
-    elseif phase == "teleport_out" then
-        transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
-        if transition.timer >= duration then
-            transition.timer = duration
-            if love_game_entry._pendingMapTransfer ~= nil then
-                executeMapTransfer(ctrl)
-            end
-            if _mapTransition == transition then
-                transition.phase = "teleport_in"
-                transition.timer = 0
-            end
-        end
-    elseif phase == "wait_load" then
-        if type(_mapState) == "table" and transition.mapId ~= nil and tonumber(_mapState.mapId) == tonumber(transition.mapId) then
-            transition.phase = "fade_in"
-            transition.timer = 0
-        end
-    elseif phase == "fade_in" then
-        transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
-        if transition.timer >= duration then
-            _mapTransition = nil
-        end
-    elseif phase == "teleport_in" then
-        transition.timer = math.min(duration, (tonumber(transition.timer) or 0) + (tonumber(dt) or 0))
-        if transition.timer >= duration then
-            _mapTransition = nil
-        end
-    else
-        _mapTransition = nil
-    end
-end
+local _queueMapTransfer = _mapTransferRuntime.queueMapTransfer
+local _updateMapTransition = _mapTransferRuntime.updateMapTransition
 
 -- BGM 函数前置声明 (定义在文件后部, 但被 startRealBattle/startMinimalBattle 提前调用)
 local playBGM, stopBGM, pauseBGM, resumeBGM, playBattleBGM, stopBattleBGM
 
-local repositoryModules = {
-    "script/singleplayer/storage/sqlite_repository",
-    "script/singleplayer/storage/text_repository",
-}
+local cloneValue = _utils.cloneValue
+local cloneTable = _utils.cloneTable
+local normalizeMapId = _utils.normalizeMapId
 
-local function cloneValue(source, lookup)
-    if type(source) ~= "table" then
-        return source
-    end
-    lookup = lookup or {}
-    if lookup[source] then
-        return lookup[source]
-    end
-    local copy = {}
-    lookup[source] = copy
-    for key, value in pairs(source) do
-        copy[cloneValue(key, lookup)] = cloneValue(value, lookup)
-    end
-    return setmetatable(copy, getmetatable(source))
-end
-
-local function cloneTable(source)
-    if type(source) ~= "table" then
-        return source
-    end
-    local copy = {}
-    for key, value in pairs(source) do
-        copy[key] = cloneTable(value)
-    end
-    return copy
-end
-
-local function normalizeMapId(mapId)
-    local value = tonumber(mapId)
-    if not value or value <= 0 then
-        return 1208
-    end
-    if math.floor(value) == 1464 then
-        return 1208
-    end
-    return math.floor(value)
-end
-
-local function resolveSceneFileMapId(mapId)
+function love_game_entry.resolveSceneFileMapId(mapId)
     return normalizeMapId(mapId)
 end
 
-local function normalizeCoordinate(value, defaultValue)
-    local numberValue = tonumber(value)
-    if not numberValue then
-        return defaultValue
-    end
-    return math.floor(numberValue)
-end
+local normalizeCoordinate = _utils.normalizeCoordinate
 
-local function resolveHudMapInfo(ctrl)
+function love_game_entry.resolveHudMapInfo(ctrl)
     local role = type(ctrl) == "table" and type(ctrl.队伍) == "table" and ctrl.队伍[1] or nil
     local mapId = normalizeMapId(type(ctrl) == "table" and ctrl.当前地图 or nil)
     if type(role) == "table" and type(role.地图数据) == "table" then
@@ -318,72 +313,11 @@ local function resolveHudMapInfo(ctrl)
     return mapId, coordX, coordY
 end
 
-local function currentAccount()
-    if type(系统参数) == "table" and tostring(系统参数.账号 or "") ~= "" then
-        return tostring(系统参数.账号)
-    end
-    return "local_player"
-end
+local currentAccount = _storageRuntime.currentAccount
 
-local LOVE_WINDOW_BASE_TITLE = "大话西游Ⅱ powered by love2d"
 local utf8 = utf8 or require("utf8")
-local TURTLE_NPC_NAME = "大海龟"
-local PHOENIX_NPC_NAME = "凤凰"
-local BEGGAR_NPC_NAME = "乞丐"
-local VILLAGE_CHIEF_NPC_NAME = "渔村村长"
-local MEDIC_NPC_NAME = "江湖郎中"
-local FISHERMAN_NPC_NAME = "渔夫"
-local FLOWER_FAIRY_NPC_NAME = "情花仙子"
-local SKY_STAR_NPC_NAME = "天赎星君"
-local WOODCUTTER_NPC_NAME = "樵夫"
-local TURTLE_BUBBLE_TEXT = "我是一只大海龟，生活在这片海域"
-local PHOENIX_BUBBLE_TEXT = "凤凰于飞，翙翙其羽~"
-local BEGGAR_BUBBLE_TEXT = "行行好吧，给点钱吧~"
-local VILLAGE_CHIEF_BUBBLE_TEXT = "这是一片人杰地灵的地方"
-local MEDIC_BUBBLE_TEXT = "少侠，需要治疗吗？"
-local FISHERMAN_BUBBLE_TEXT = "孩子，总有一天你会离开这里"
-local FLOWER_FAIRY_BUBBLE_TEXT = "这里的风景真美啊~"
-local SKY_STAR_BUBBLE_TEXT = "要好好锻炼身体哦~"
-local WOODCUTTER_BUBBLE_TEXT = "从这里上山打柴要走很远呢~"
-local TURTLE_BUBBLE_VISIBLE_SECONDS = 5
-local TURTLE_BUBBLE_HIDDEN_SECONDS = 5
-local TURTLE_BUBBLE_TRIGGER_RADIUS = 150
-local BEGGAR_BUBBLE_VISIBLE_SECONDS = 9999
-local BEGGAR_BUBBLE_HIDDEN_SECONDS = 0
-local BUBBLE_FADE_OUT_SECONDS = 0.9
-local BUBBLE_RISE_DISTANCE = 22
-local BUBBLE_ENTER_SECONDS = 0.22
-local BUBBLE_ENTER_DROP_DISTANCE = 14
-
-local function sanitizeUtf8(text)
-    local s = tostring(text or "")
-    if s == "" then return "" end
-    local enc = package.loaded["script/runtime/text_encoding"] or require("script/runtime/text_encoding")
-    if enc and type(enc.toUtf8) == "function" then
-        return enc.toUtf8(s)
-    end
-    return s
-end
-
-local function wrapUtf8ByCount(text, maxCount)
-    text = sanitizeUtf8(text)
-    local lines = {}
-    local current = {}
-    local count = 0
-    for char in tostring(text or ""):gmatch(utf8.charpattern) do
-        current[#current + 1] = char
-        count = count + 1
-        if count >= maxCount then
-            lines[#lines + 1] = table.concat(current)
-            current = {}
-            count = 0
-        end
-    end
-    if #current > 0 then
-        lines[#lines + 1] = table.concat(current)
-    end
-    return lines
-end
+local sanitizeUtf8 = _utils.sanitizeUtf8
+local wrapUtf8ByCount = _utils.wrapUtf8ByCount
 
 function love_game_entry._updateBubbleRichAnimations(richObj, dt)
     if type(richObj) ~= "table" then
@@ -410,7 +344,7 @@ function love_game_entry._updateBubbleRichAnimations(richObj, dt)
     end
 end
 
-local function getTurtleBubbleFont()
+function love_game_entry.getTurtleBubbleFont()
     local cached = love_game_entry._turtleBubbleFont
     if cached then
         return cached
@@ -421,7 +355,7 @@ local function getTurtleBubbleFont()
     return font
 end
 
-local function getTurtleDialogFont(size)
+function love_game_entry.getTurtleDialogFont(size)
     local key = size == 18 and "_turtleDialogTitleFont" or "_turtleDialogBodyFont"
     local cached = love_game_entry[key]
     if cached then
@@ -433,7 +367,7 @@ local function getTurtleDialogFont(size)
     return font
 end
 
-local function loadTurtleDialogAvatar(modelName)
+function love_game_entry.loadTurtleDialogAvatar(modelName)
     local cacheKey = tostring(modelName or "")
     if love_game_entry._turtleDialogAvatarCache and love_game_entry._turtleDialogAvatarCache[cacheKey] then
         return love_game_entry._turtleDialogAvatarCache[cacheKey]
@@ -451,7 +385,7 @@ local function loadTurtleDialogAvatar(modelName)
     return avatar
 end
 
-local function loadSpriteSheetAnimationSet(imagePath, rows, cols, frameDuration)
+function love_game_entry.loadSpriteSheetAnimationSet(imagePath, rows, cols, frameDuration)
     if type(imagePath) ~= "string" or imagePath == "" then
         return nil
     end
@@ -530,7 +464,7 @@ local function loadSpriteSheetAnimationSet(imagePath, rows, cols, frameDuration)
     return nil
 end
 
-local function loadTurtleNpcAnimationSet(modelName, direction)
+function love_game_entry.loadTurtleNpcAnimationSet(modelName, direction)
     local engine = rawget(_G, "引擎")
     local ctrl = rawget(_G, "tp")
     if type(engine) ~= "table" or type(ctrl) ~= "table" or type(ctrl.资源) ~= "table" then
@@ -577,7 +511,7 @@ local function loadTurtleNpcAnimationSet(modelName, direction)
     return nil
 end
 
-local function setTurtleNpcAnimationDirection(animationSet, direction)
+function love_game_entry.setTurtleNpcAnimationDirection(animationSet, direction)
     if type(animationSet) ~= "table" then
         return
     end
@@ -590,10 +524,10 @@ local function setTurtleNpcAnimationDirection(animationSet, direction)
     end
 end
 
-local function normalizeWanderNpcAnimationDirection(npcName, direction)
+function love_game_entry.normalizeWanderNpcAnimationDirection(npcName, direction)
     local name = tostring(npcName or "")
     local dir = tonumber(direction) or 0
-    if name == PHOENIX_NPC_NAME or name == TURTLE_NPC_NAME or name == "海龟" then
+    if name == C.PHOENIX_NPC_NAME or name == C.TURTLE_NPC_NAME or name == "海龟" then
         -- 凤凰资源仅提供 4 个方向(每方向8帧): 右、左、左上、右上
         -- 海龟资源同样按该规则降级，避免缺方向时动画不显示
         if dir == 7 or dir == 0 then
@@ -613,7 +547,7 @@ local function normalizeWanderNpcAnimationDirection(npcName, direction)
     return dir
 end
 
-local function ensureTurtleWanderState(npc, now)
+function love_game_entry.ensureTurtleWanderState(npc, now)
     if type(npc) ~= "table" then
         return nil
     end
@@ -637,19 +571,9 @@ local function ensureTurtleWanderState(npc, now)
     return state
 end
 
-local function randomRange(minValue, maxValue)
-    local minNumber = tonumber(minValue) or 0
-    local maxNumber = tonumber(maxValue) or minNumber
-    if maxNumber < minNumber then
-        minNumber, maxNumber = maxNumber, minNumber
-    end
-    if maxNumber == minNumber then
-        return minNumber
-    end
-    return minNumber + (math.random() * (maxNumber - minNumber))
-end
+local randomRange = _utils.randomRange
 
-local function pickTurtleWanderTarget(npc, state, mapState, now)
+function love_game_entry.pickTurtleWanderTarget(npc, state, mapState, now)
     local baseX = tonumber(state.baseX) or tonumber(npc.x) or 0
     local baseY = tonumber(state.baseY) or tonumber(npc.y) or 0
     local radiusX = math.max(24, tonumber(state.radiusX) or 72)
@@ -665,22 +589,25 @@ local function pickTurtleWanderTarget(npc, state, mapState, now)
     state.waitUntil = (tonumber(now) or 0) + randomRange(0.8, 2.4)
 end
 
-local function updateTurtleWanderNpc(npc, mapState, now)
+function love_game_entry.updateTurtleWanderNpc(npc, mapState, now)
     if type(npc) ~= "table" then
         return
     end
-    local state = ensureTurtleWanderState(npc, now)
+    local state = love_game_entry.ensureTurtleWanderState(npc, now)
     if type(state) ~= "table" then
         return
     end
     if type(npc.animSet) ~= "table" then
         if tostring(npc.名称 or "") == "骆驼商队" then
-            npc.animSet = loadSpriteSheetAnimationSet("wdf/npc/n0014.png", 8, 6, 0.12)
+            npc.animSet = love_game_entry.loadSpriteSheetAnimationSet("wdf/npc/n0014.png", 8, 6, 0.12)
         else
-            npc.animSet = loadTurtleNpcAnimationSet(npc.模型, npc.方向)
+            npc.animSet = love_game_entry.loadTurtleNpcAnimationSet(npc.模型, npc.方向)
         end
         if type(npc.animSet) == "table" then
-            setTurtleNpcAnimationDirection(npc.animSet, normalizeWanderNpcAnimationDirection(npc.名称, npc.方向))
+            love_game_entry.setTurtleNpcAnimationDirection(
+                npc.animSet,
+                love_game_entry.normalizeWanderNpcAnimationDirection(npc.名称, npc.方向)
+            )
         end
     end
     local currentTime = tonumber(now) or 0
@@ -695,7 +622,7 @@ local function updateTurtleWanderNpc(npc, mapState, now)
         npc.y = state.targetY
         state.action = "静立"
         if currentTime >= (tonumber(state.waitUntil) or 0) then
-            pickTurtleWanderTarget(npc, state, mapState, currentTime)
+            love_game_entry.pickTurtleWanderTarget(npc, state, mapState, currentTime)
         end
     else
         local step = math.max(8, tonumber(state.speed) or 28) * dt
@@ -719,7 +646,10 @@ local function updateTurtleWanderNpc(npc, mapState, now)
             end
             npc.方向 = direction
             if type(npc.animSet) == "table" then
-                setTurtleNpcAnimationDirection(npc.animSet, normalizeWanderNpcAnimationDirection(npc.名称, direction))
+                love_game_entry.setTurtleNpcAnimationDirection(
+                    npc.animSet,
+                    love_game_entry.normalizeWanderNpcAnimationDirection(npc.名称, direction)
+                )
             end
         end
     end
@@ -734,7 +664,7 @@ local function updateTurtleWanderNpc(npc, mapState, now)
     npc._wanderAction = state.action or "静立"
 end
 
-local function drawTurtleBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, alpha, lift)
+function love_game_entry.drawTurtleBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, alpha, lift)
     local bubbleX = math.floor(npcSX - bubbleW / 2)
     -- npcSY 是脚底锚点；气泡整体上抬，确保底边高于 NPC 头顶
     local bubbleY = math.floor(npcSY - bubbleH - 72 - (tonumber(lift) or 0))
@@ -751,111 +681,111 @@ local function drawTurtleBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcS
     end
 end
 
-local function drawNpcBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, alpha, lift)
-    drawTurtleBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, alpha, lift)
+function love_game_entry.drawNpcBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, alpha, lift)
+    love_game_entry.drawTurtleBubble(font, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, alpha, lift)
 end
 
-local function getNpcBubbleProfile(npcName, mapId)
+function love_game_entry.getNpcBubbleProfile(npcName, mapId)
     local name = tostring(npcName or "")
     local normalizedMapId = tonumber(mapId) or 0
     if name == "骆驼商队" and normalizedMapId == 1208 then
         return {
             text = "远道而来的商队，带来各地的奇珍异宝",
-            visibleSeconds = TURTLE_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = TURTLE_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            visibleSeconds = C.TURTLE_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.TURTLE_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
         }
     end
-    if name == TURTLE_NPC_NAME then
+    if name == C.TURTLE_NPC_NAME then
         return {
-            text = TURTLE_BUBBLE_TEXT,
-            visibleSeconds = TURTLE_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = TURTLE_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.TURTLE_BUBBLE_TEXT,
+            visibleSeconds = C.TURTLE_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.TURTLE_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
         }
     end
-    if name == PHOENIX_NPC_NAME then
+    if name == C.PHOENIX_NPC_NAME then
         return {
-            text = PHOENIX_BUBBLE_TEXT,
-            visibleSeconds = TURTLE_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = TURTLE_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.PHOENIX_BUBBLE_TEXT,
+            visibleSeconds = C.TURTLE_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.TURTLE_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
         }
     end
-    if name == BEGGAR_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.BEGGAR_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = BEGGAR_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.BEGGAR_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
-    if name == VILLAGE_CHIEF_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.VILLAGE_CHIEF_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = VILLAGE_CHIEF_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.VILLAGE_CHIEF_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
-    if name == MEDIC_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.MEDIC_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = MEDIC_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.MEDIC_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
-    if name == FISHERMAN_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.FISHERMAN_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = FISHERMAN_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.FISHERMAN_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
-    if name == FLOWER_FAIRY_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.FLOWER_FAIRY_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = FLOWER_FAIRY_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.FLOWER_FAIRY_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
-    if name == SKY_STAR_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.SKY_STAR_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = SKY_STAR_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.SKY_STAR_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
-    if name == WOODCUTTER_NPC_NAME and normalizedMapId == 1208 then
+    if name == C.WOODCUTTER_NPC_NAME and normalizedMapId == 1208 then
         return {
-            text = WOODCUTTER_BUBBLE_TEXT,
-            visibleSeconds = BEGGAR_BUBBLE_VISIBLE_SECONDS,
-            hiddenSeconds = BEGGAR_BUBBLE_HIDDEN_SECONDS,
-            triggerRadius = TURTLE_BUBBLE_TRIGGER_RADIUS,
+            text = C.WOODCUTTER_BUBBLE_TEXT,
+            visibleSeconds = C.BEGGAR_BUBBLE_VISIBLE_SECONDS,
+            hiddenSeconds = C.BEGGAR_BUBBLE_HIDDEN_SECONDS,
+            triggerRadius = C.TURTLE_BUBBLE_TRIGGER_RADIUS,
             sticky = true,
         }
     end
     return nil
 end
 
-local function updateBubbleState(state, isNear, now, visibleSeconds, hiddenSeconds, sticky)
+function love_game_entry.updateBubbleState(state, isNear, now, visibleSeconds, hiddenSeconds, sticky)
     if not isNear then
         if (state.inRange or state.visible) and not state.fading then
             state.inRange = false
             state.fading = true
             state.fadeStart = now
             if tonumber(state.fadeOutSeconds) == nil or tonumber(state.fadeOutSeconds) <= 0 then
-                state.fadeOutSeconds = BUBBLE_FADE_OUT_SECONDS
+                state.fadeOutSeconds = C.BUBBLE_FADE_OUT_SECONDS
             end
             return true
         end
@@ -871,7 +801,7 @@ local function updateBubbleState(state, isNear, now, visibleSeconds, hiddenSecon
         if sticky then
             state.nextToggleAt = 0
         else
-            state.nextToggleAt = now + (visibleSeconds or TURTLE_BUBBLE_VISIBLE_SECONDS)
+            state.nextToggleAt = now + (visibleSeconds or C.TURTLE_BUBBLE_VISIBLE_SECONDS)
         end
         state.inRange = true
         return true
@@ -883,17 +813,17 @@ local function updateBubbleState(state, isNear, now, visibleSeconds, hiddenSecon
     end
     if now >= (state.nextToggleAt or 0) then
         state.visible = not state.visible
-        state.nextToggleAt = now + (state.visible and (visibleSeconds or TURTLE_BUBBLE_VISIBLE_SECONDS) or (hiddenSeconds or TURTLE_BUBBLE_HIDDEN_SECONDS))
+        state.nextToggleAt = now + (state.visible and (visibleSeconds or C.TURTLE_BUBBLE_VISIBLE_SECONDS) or (hiddenSeconds or C.TURTLE_BUBBLE_HIDDEN_SECONDS))
     end
     return state.visible or state.fading == true
 end
 
-local function getBubbleRenderState(state, now)
+function love_game_entry.getBubbleRenderState(state, now)
     if type(state) ~= "table" then
         return 0, 0, false
     end
     if state.fading then
-        local duration = tonumber(state.fadeOutSeconds) or BUBBLE_FADE_OUT_SECONDS
+        local duration = tonumber(state.fadeOutSeconds) or C.BUBBLE_FADE_OUT_SECONDS
         if duration <= 0 then
             return 0, 0, false
         end
@@ -904,14 +834,14 @@ local function getBubbleRenderState(state, now)
             state.nextToggleAt = 0
             return 0, 0, false
         end
-        return progress, (1 - progress) * BUBBLE_RISE_DISTANCE, true
+        return progress, (1 - progress) * C.BUBBLE_RISE_DISTANCE, true
     end
     if state.entering then
-        local duration = BUBBLE_ENTER_SECONDS
+        local duration = C.BUBBLE_ENTER_SECONDS
         local elapsed = math.max(0, (now - (tonumber(state.enterStart) or now)))
         local progress = math.max(0, math.min(1, elapsed / duration))
         local eased = 1 - ((1 - progress) * (1 - progress))
-        local lift = (1 - eased) * BUBBLE_ENTER_DROP_DISTANCE
+        local lift = (1 - eased) * C.BUBBLE_ENTER_DROP_DISTANCE
         if progress >= 1 then
             state.entering = false
             state.enterStart = 0
@@ -922,10 +852,10 @@ local function getBubbleRenderState(state, now)
     return 1, 0, state.visible == true
 end
 
-local function drawTurtleDialog(npcState)
-    local titleFont = getTurtleDialogFont(18)
-    local bodyFont = getTurtleDialogFont(14)
-    local buttonFont = getTurtleDialogFont(14)
+function love_game_entry.drawTurtleDialog(npcState)
+    local titleFont = love_game_entry.getTurtleDialogFont(18)
+    local bodyFont = love_game_entry.getTurtleDialogFont(14)
+    local buttonFont = love_game_entry.getTurtleDialogFont(14)
     local sw = love.graphics.getWidth()
     local sh = love.graphics.getHeight()
     local panelW = 520
@@ -934,10 +864,10 @@ local function drawTurtleDialog(npcState)
     local panelY = math.floor(sh / 2 - panelH / 2)
     local mx, my = love.mouse.getPosition()
     local titleText = tostring(npcState.npcName or "大海龟")
-    local isFishermanDialog = titleText == FISHERMAN_NPC_NAME
+    local isFishermanDialog = titleText == C.FISHERMAN_NPC_NAME
     local dialogText = tostring(npcState.text or "是否开始今天的比试？")
     local avatar = nil
-    if titleText == FISHERMAN_NPC_NAME then
+    if titleText == C.FISHERMAN_NPC_NAME then
         local portraitPkg = "npctx.wdf"
         local portraitId = 0x00000001
         local resourceManager = type(tp) == "table" and tp.资源 or nil
@@ -949,7 +879,7 @@ local function drawTurtleDialog(npcState)
         end
     end
     if avatar == nil then
-        avatar = loadTurtleDialogAvatar(npcState.npcModel or "海龟")
+        avatar = love_game_entry.loadTurtleDialogAvatar(npcState.npcModel or "海龟")
     end
     local avatarTune = isFishermanDialog and {offsetX = -8, offsetY = -10, scale = 1} or nil
     local avatarOffsetY = 0
@@ -1003,11 +933,11 @@ local function drawTurtleDialog(npcState)
     love_game_entry._dialogCloseButton = nil
 end
 
-local function refreshLoveWindowTitle(ctrl)
+function love_game_entry.refreshLoveWindowTitle(ctrl)
     if type(引擎) ~= "table" or type(引擎.置标题) ~= "function" then
         return
     end
-    local titleText = LOVE_WINDOW_BASE_TITLE
+    local titleText = C.LOVE_WINDOW_BASE_TITLE
     if type(ctrl) == "table" and tonumber(ctrl.进程 or 0) == 4 then
         local serverName = ""
         if type(窗口标题) == "table" then
@@ -1031,7 +961,7 @@ local function refreshLoveWindowTitle(ctrl)
         end
 
         if serverName ~= "" and roleName ~= "" and roleId > 0 then
-            titleText = string.format("%s - %s - %s （ID：%d）", LOVE_WINDOW_BASE_TITLE, serverName, roleName, roleId)
+            titleText = string.format("%s - %s - %s （ID：%d）", C.LOVE_WINDOW_BASE_TITLE, serverName, roleName, roleId)
         end
     end
 
@@ -1040,200 +970,18 @@ local function refreshLoveWindowTitle(ctrl)
     end
 end
 
-local function ensureIndexed(repo, account, roleId)
-    if type(repo.读取角色索引) ~= "function" or type(repo.保存角色索引) ~= "function" then
-        return
-    end
-    local index = repo:读取角色索引(account) or {}
-    for _, value in ipairs(index) do
-        if tonumber(value) == tonumber(roleId) then
-            return
-        end
-    end
-    index[#index + 1] = tonumber(roleId)
-    repo:保存角色索引(account, index)
-end
-
-local function persistRoleToRepositories(account, roleId, roleData, mapId, posX, posY)
-    local savedAny = false
-    for _, moduleName in ipairs(repositoryModules) do
-        if moduleName:match("text_repository$") and rawget(_G, "lfs") == nil then
-            writeProbe("[save] repository 跳过: text_repository 缺少 lfs")
-        else
-        local ok, repoFactory = pcall(require, moduleName)
-        if ok and repoFactory then
-            local repoOk, repo = pcall(repoFactory)
-            if repoOk and repo then
-                local roleCopy = cloneTable(roleData or {})
-                roleCopy.数字id = tonumber(roleId) or 0
-                roleCopy.id = tonumber(roleId) or 0
-                roleCopy.角色ID = tonumber(roleId) or 0
-                roleCopy.账号 = account
-                roleCopy.地图数据 = type(roleCopy.地图数据) == "table" and roleCopy.地图数据 or {}
-                roleCopy.地图数据.编号 = normalizeMapId(mapId)
-                roleCopy.地图数据.x = normalizeCoordinate(posX, 560)
-                roleCopy.地图数据.y = normalizeCoordinate(posY, 1260)
-                roleCopy.角色坐标 = type(roleCopy.角色坐标) == "table" and roleCopy.角色坐标 or {}
-                roleCopy.角色坐标.x = roleCopy.地图数据.x
-                roleCopy.角色坐标.y = roleCopy.地图数据.y
-                local saveOk, saveErr = pcall(function()
-                    repo:保存角色(account, roleCopy)
-                    ensureIndexed(repo, account, roleId)
-                end)
-                if saveOk then
-                    savedAny = true
-                    writeProbe("[save] repository 保存成功: " .. moduleName)
-                else
-                    writeProbe("[save] repository 保存失败: " .. moduleName .. " => " .. tostring(saveErr))
-                end
-                if type(repo.关闭) == "function" then
-                    pcall(function()
-                        repo:关闭()
-                    end)
-                end
-            end
-        else
-            writeProbe("[save] repository 模块不可用: " .. moduleName)
-        end
-        end
-    end
-    return savedAny
-end
+local persistRoleToRepositories = _storageRuntime.persistRoleToRepositories
 
 -- Sprint 6: 验证场景截图与状态导出
-local _snapshotDir = "validation_snapshots"
-
-local function captureValidationSnapshot(sceneName)
-    local dir = _snapshotDir .. "/current"
-    love.filesystem.createDirectory(dir)
-    local filename = dir .. "/" .. sceneName .. ".png"
-    love.graphics.captureScreenshot(function(imageData)
-        local fileData = imageData:encode("png")
-        love.filesystem.write(filename, fileData)
-        writeProbe("[snapshot] captured " .. sceneName .. " -> " .. filename)
-    end)
-end
-
-local function exportValidationState(sceneName)
-    local dir = _snapshotDir .. "/state"
-    love.filesystem.createDirectory(dir)
-    local ctrl = rawget(_G, "tp")
-    local lines = {}
-    lines[#lines + 1] = "scene=" .. sceneName
-    lines[#lines + 1] = "timestamp=" .. os.date("%Y-%m-%d %H:%M:%S")
-    lines[#lines + 1] = "proc=" .. tostring(ctrl and ctrl.进程 or "nil")
-    lines[#lines + 1] = "mapState=" .. ((_mapState and "loaded") or "nil")
-    lines[#lines + 1] = "battleState=" .. ((_battleState and _battleState.mode) or "nil")
-    if _mapState and type(_mapState) == "table" then
-        lines[#lines + 1] = "mapId=" .. tostring(_mapState.mapId or "?")
-        lines[#lines + 1] = "sceneFileMapId=" .. tostring(_mapState.sceneFileMapId or _mapState.mapId or "?")
-        lines[#lines + 1] = "npcCount=" .. tostring(_mapState.npcs and #_mapState.npcs or 0)
-        lines[#lines + 1] = "teleportCount=" .. tostring(_mapState.teleports and #_mapState.teleports or 0)
-        lines[#lines + 1] = "camX=" .. tostring(math.floor(_mapState.camX or 0))
-        lines[#lines + 1] = "camY=" .. tostring(math.floor(_mapState.camY or 0))
-    end
-    if _battleState and type(_battleState) == "table" then
-        lines[#lines + 1] = "battleMode=" .. tostring(_battleState.mode or "?")
-        lines[#lines + 1] = "battleSource=" .. tostring(_battleState.source or "?")
-    end
-    if love_game_entry._realBattle and type(love_game_entry._realBattle) == "table" then
-        local battle = love_game_entry._realBattle
-        local roleButtonCount, petButtonCount = 战斗界面布局.取命令按钮数量()
-        local panelX, panelY = 战斗界面布局.取命令面板坐标()
-        local roleAutoX, roleAutoY = 战斗界面布局.取命令按钮坐标("人物", roleButtonCount)
-        local petAutoX, petAutoY = 战斗界面布局.取命令按钮坐标("召唤兽", petButtonCount)
-        lines[#lines + 1] = "battleCommandPanel=" .. 战斗界面布局.格式化坐标(panelX, panelY)
-        lines[#lines + 1] = "battleCommandRoleButtons=" .. tostring(roleButtonCount)
-        lines[#lines + 1] = "battleCommandPetButtons=" .. tostring(petButtonCount)
-        lines[#lines + 1] = "battleRoleAutoButton=" .. 战斗界面布局.格式化坐标(roleAutoX, roleAutoY)
-        lines[#lines + 1] = "battlePetAutoButton=" .. 战斗界面布局.格式化坐标(petAutoX, petAutoY)
-        if battle.战斗指令 and type(battle.战斗指令) == "table" then
-            lines[#lines + 1] = "battleCommandVisible=" .. tostring(battle.战斗指令.命令版面 == true)
-            lines[#lines + 1] = "battleCommandType=" .. tostring(battle.战斗指令.命令类型 or "")
-            if battle.战斗指令.法术界面 then
-                lines[#lines + 1] = "battleSkillWindow=" .. 战斗界面布局.格式化坐标(battle.战斗指令.法术界面.x, battle.战斗指令.法术界面.y)
-            end
-            if battle.战斗指令.道具栏 then
-                lines[#lines + 1] = "battleItemWindow=" .. 战斗界面布局.格式化坐标(battle.战斗指令.道具栏.x, battle.战斗指令.道具栏.y)
-                local itemCloseX, itemCloseY = 战斗界面布局.取道具栏控件坐标("关闭按钮")
-                local itemSortX, itemSortY = 战斗界面布局.取道具栏控件坐标("整理按钮")
-                local itemDepositX, itemDepositY = 战斗界面布局.取道具栏控件坐标("存款按钮")
-                lines[#lines + 1] = "battleItemCloseButton=" .. 战斗界面布局.格式化坐标(battle.战斗指令.道具栏.x + itemCloseX, battle.战斗指令.道具栏.y + itemCloseY)
-                lines[#lines + 1] = "battleItemSortButton=" .. 战斗界面布局.格式化坐标(battle.战斗指令.道具栏.x + itemSortX, battle.战斗指令.道具栏.y + itemSortY)
-                lines[#lines + 1] = "battleItemDepositButton=" .. 战斗界面布局.格式化坐标(battle.战斗指令.道具栏.x + itemDepositX, battle.战斗指令.道具栏.y + itemDepositY)
-            end
-            if battle.战斗指令.召唤界面 then
-                lines[#lines + 1] = "battleSummonWindow=" .. 战斗界面布局.格式化坐标(battle.战斗指令.召唤界面.x, battle.战斗指令.召唤界面.y)
-                local summonCloseX, summonCloseY = 战斗界面布局.取召唤栏控件坐标("关闭按钮")
-                local summonUpX, summonUpY = 战斗界面布局.取召唤栏控件坐标("上翻按钮")
-                local summonConfirmX, summonConfirmY = 战斗界面布局.取召唤栏控件坐标("召唤按钮")
-                lines[#lines + 1] = "battleSummonCloseButton=" .. 战斗界面布局.格式化坐标(battle.战斗指令.召唤界面.x + summonCloseX, battle.战斗指令.召唤界面.y + summonCloseY)
-                lines[#lines + 1] = "battleSummonUpButton=" .. 战斗界面布局.格式化坐标(battle.战斗指令.召唤界面.x + summonUpX, battle.战斗指令.召唤界面.y + summonUpY)
-                lines[#lines + 1] = "battleSummonConfirmButton=" .. 战斗界面布局.格式化坐标(battle.战斗指令.召唤界面.x + summonConfirmX, battle.战斗指令.召唤界面.y + summonConfirmY)
-            end
-        end
-        if battle.自动栏 then
-            lines[#lines + 1] = "battleAutoWindow=" .. 战斗界面布局.格式化坐标(battle.自动栏.x, battle.自动栏.y)
-            local autoCancelX, autoCancelY = 战斗界面布局.取自动栏控件坐标("取消按钮")
-            local autoSettingX, autoSettingY = 战斗界面布局.取自动栏控件坐标("设置按钮")
-            lines[#lines + 1] = "battleAutoCancelButton=" .. 战斗界面布局.格式化坐标(battle.自动栏.x + autoCancelX, battle.自动栏.y + autoCancelY)
-            lines[#lines + 1] = "battleAutoSettingButton=" .. 战斗界面布局.格式化坐标(battle.自动栏.x + autoSettingX, battle.自动栏.y + autoSettingY)
-            lines[#lines + 1] = "battleAutoRoleAction=" .. tostring(battle.自动栏:取自动语句(1) or "")
-            lines[#lines + 1] = "battleAutoPetAction=" .. tostring(battle.自动栏:取自动语句(2) or "")
-            lines[#lines + 1] = "battleAutoStrategy=" .. tostring(battle.自动栏:取自动策略() or "attack")
-        end
-        if battle.人物界面 then
-            lines[#lines + 1] = "battleCharacterWindow=" .. 战斗界面布局.格式化坐标(battle.人物界面.x, battle.人物界面.y)
-            local charCloseX, charCloseY = 战斗界面布局.取人物栏控件坐标("关闭按钮")
-            local charResistX, charResistY = 战斗界面布局.取人物栏控件坐标("抗性按钮")
-            local charSkillX, charSkillY = 战斗界面布局.取人物栏控件坐标("人物技能")
-            lines[#lines + 1] = "battleCharacterCloseButton=" .. 战斗界面布局.格式化坐标(battle.人物界面.x + charCloseX, battle.人物界面.y + charCloseY)
-            lines[#lines + 1] = "battleCharacterResistButton=" .. 战斗界面布局.格式化坐标(battle.人物界面.x + charResistX, battle.人物界面.y + charResistY)
-            lines[#lines + 1] = "battleCharacterSkillButton=" .. 战斗界面布局.格式化坐标(battle.人物界面.x + charSkillX, battle.人物界面.y + charSkillY)
-        end
-        if battle.人物抗性 then
-            lines[#lines + 1] = "battleCharacterResistWindow=" .. 战斗界面布局.格式化坐标(battle.人物抗性.x, battle.人物抗性.y)
-        end
-    end
-    local renderState = rawget(_G, "renderState")
-    if renderState then
-        lines[#lines + 1] = "logicalW=" .. tostring(renderState.logicalWidth or "?")
-        lines[#lines + 1] = "logicalH=" .. tostring(renderState.logicalHeight or "?")
-        lines[#lines + 1] = "scale=" .. tostring(renderState.scale or "?")
-    end
-    love.filesystem.write(dir .. "/" .. sceneName .. ".txt", table.concat(lines, "\n"))
-    writeProbe("[state] exported " .. sceneName)
-end
-
-local function enterValidationScene(targetScene)
-    local ctrl = rawget(_G, "tp")
-    if not ctrl then return end
-    local flow = require("script.bootstrap.love_flow_adapter")
-    if targetScene == "title" then
-        ctrl.进程 = 1
-    elseif targetScene == "role_select" then
-        ctrl.进程 = 6
-    elseif targetScene == "main_city" then
-        if ctrl.进程 ~= 4 then
-            local roles = flow.loadLocalRoleList() or flow.defaultRoles or {}
-            local selectedRole = roles[1] and roles[1].id or 100001
-            flow.enterRole(selectedRole)
-        end
-    elseif targetScene == "battle_idle" then
-        if ctrl.进程 ~= 4 then
-            local roles = flow.loadLocalRoleList() or flow.defaultRoles or {}
-            local selectedRole = roles[1] and roles[1].id or 100001
-            flow.enterRole(selectedRole)
-        end
-    end
-    writeProbe("[validate-scene] enter " .. targetScene)
-end
+local captureValidationSnapshot = _validationRuntime.captureValidationSnapshot
+local exportValidationState = _validationRuntime.exportValidationState
+local enterValidationScene = _validationRuntime.enterValidationScene
 
 love_game_entry.captureValidationSnapshot = captureValidationSnapshot
 love_game_entry.exportValidationState = exportValidationState
 love_game_entry.enterValidationScene = enterValidationScene
 
-local function appendBattleLog(state, text)
+function love_game_entry.appendBattleLog(state, text)
     state.log = state.log or {}
     state.log[#state.log + 1] = text
     while #state.log > 6 do
@@ -1242,7 +990,7 @@ local function appendBattleLog(state, text)
     writeProbe("[battle] " .. tostring(text))
 end
 
-local function battleMousePosition()
+function love_game_entry.battleMousePosition()
     if 引擎 and type(引擎.取鼠标坐标) == "function" then
         local mx, my = 引擎.取鼠标坐标()
         return mx or 0, my or 0
@@ -1250,14 +998,14 @@ local function battleMousePosition()
     return love.mouse.getPosition()
 end
 
-local function _enforceSoftwareCursorOnly()
+function love_game_entry._enforceSoftwareCursorOnly()
     if not love or not love.mouse then
         return
     end
     pcall(love.mouse.setVisible, false)
 end
 
-local function _drawSoftwareCursorOverlay(ctrl)
+function love_game_entry._drawSoftwareCursorOverlay(ctrl)
     if not ctrl or not ctrl.鼠标 or type(ctrl.鼠标.显示) ~= "function" then
         return
     end
@@ -1268,7 +1016,7 @@ local function _drawSoftwareCursorOverlay(ctrl)
     pcall(ctrl.鼠标.显示, ctrl.鼠标, rawget(_G, "全局dt") or 0, mx, my)
 end
 
-local function _enforceSceneNormalCursor(ctrl)
+function love_game_entry._enforceSceneNormalCursor(ctrl)
     if not ctrl or tonumber(ctrl.进程) ~= 4 or ctrl.战斗中 then
         return
     end
@@ -1284,17 +1032,19 @@ local function _enforceSceneNormalCursor(ctrl)
     end
 end
 
-local function finishBattleSession(ctrl, reason)
+function love_game_entry.finishBattleSession(ctrl, reason)
+    local battleState = _stateRuntime.getBattleState()
+    _battleState = battleState
     -- M25: 提取结算信息
-    local battleSource = _battleState and _battleState.source or "unknown"
+    local battleSource = battleState and battleState.source or "unknown"
     local currentMap = type(ctrl) == "table" and ctrl.当前地图 or nil
     local mapMusicFile = type(ctrl) == "table" and type(ctrl.音乐) == "table" and tostring(ctrl.音乐.文件 or "") or "nil"
-    if _battleState and _battleState.mode == "real" and love_game_entry._realBattle then
+    if battleState and battleState.mode == "real" and love_game_entry._realBattle then
         pcall(function()
             love_game_entry._realBattle:清空残留数据()
         end)
     end
-    _battleState = nil
+    _setBattleState(nil)
     if ctrl then
         ctrl.战斗中 = false
     end
@@ -1305,7 +1055,7 @@ local function finishBattleSession(ctrl, reason)
         local service = getSinglePlayerService()
         local role = service and type(service.状态) == "table" and type(service.状态.取角色) == "function" and service.状态:取角色()
         local isVictory = reason ~= "defeat" and reason ~= "escape"
-        _battleSettlement = {
+        _setBattleSettlement({
             result = isVictory and "胜利" or (reason == "escape" and "逃跑" or "失败"),
             source = battleSource,
             exp = isVictory and 50 or 0,
@@ -1314,7 +1064,7 @@ local function finishBattleSession(ctrl, reason)
             roleHp = type(role) == "table" and (role.气血 or 0) or 0,
             roleMaxHp = type(role) == "table" and (role.最大气血 or 0) or 0,
             timer = 0,
-        }
+        })
     end
     writeProbe("[battle] finish reason=" .. tostring(reason or "unknown")
         .. " map=" .. tostring(currentMap)
@@ -1327,7 +1077,7 @@ local function finishBattleSession(ctrl, reason)
     end)
 end
 
-local function getSinglePlayerService()
+getSinglePlayerService = function()
     local service = rawget(_G, "单机服务")
     if service ~= nil then
         return service
@@ -1339,7 +1089,7 @@ local function getSinglePlayerService()
     return nil
 end
 
-local function dispatchBattlePackets(service, packetList)
+function love_game_entry.dispatchBattlePackets(service, packetList)
     if type(service) ~= "table" or type(packetList) ~= "table" then
         return false, "invalid battle packets"
     end
@@ -1353,164 +1103,16 @@ local function dispatchBattlePackets(service, packetList)
 end
 
 -- M24: NPC 加载辅助
-local function loadMapNPCs(mapId)
-    local ok, _ = pcall(require, "script/data_center/场景NPC")
-    if type(场景取假人表) ~= "function" then
-        return {}
-    end
-    local list = 场景取假人表(mapId, nil, 1) or {}
-    local npcs = {}
-    for i = 1, #list do
-        local d = list[i]
-        if d and d.名称 and d.名称 ~= "" then
-            local isTurtle = tostring(d.名称 or "") == TURTLE_NPC_NAME
-            npcs[#npcs + 1] = {
-                名称 = d.名称,
-                模型 = d.模型 or "",
-                分类 = d.分类 or "普通",
-                x = (tonumber(d.X) or 0) * 20,  -- 格子→像素
-                y = (tonumber(d.Y) or 0) * 20,
-                方向 = d.方向 or 0,
-                称谓 = d.称谓 or "",
-                编号 = i,
-                自主游走 = d.自主游走 == true or isTurtle,
-                游走范围X = tonumber(d.游走范围X) or (isTurtle and 72 or nil),
-                游走范围Y = tonumber(d.游走范围Y) or (isTurtle and 48 or nil),
-                游走速度 = tonumber(d.游走速度) or (isTurtle and 28 or nil),
-            }
-        end
-    end
-    return npcs
-end
-
-local function loadMapTeleports(mapId)
-    local ok, _ = pcall(require, "script/data_center/teleport_table")
-    if type(场景取传送表) ~= "function" then
-        return {}
-    end
-    local list = 场景取传送表(mapId) or {}
-    local teleports = {}
-    for index, item in pairs(list) do
-        if type(item) == "table" and tonumber(item.x) ~= nil and tonumber(item.y) ~= nil then
-            teleports[#teleports + 1] = {
-                id = tonumber(index) or (#teleports + 1),
-                x = (tonumber(item.x) or 0) * 20,
-                y = (tonumber(item.y) or 0) * 20,
-                name = tostring(item.切换 or item.名称 or ("传送点" .. tostring(index))),
-                visible = item.显示 ~= false,
-            }
-        end
-    end
-    table.sort(teleports, function(left, right)
-        return (left.id or 0) < (right.id or 0)
-    end)
-    return teleports
-end
+local loadMapNPCs = _mapTransferRuntime.loadMapNPCs
+local loadMapTeleports = _mapTransferRuntime.loadMapTeleports
 
 _loadMapTeleportAnimation = function()
-    if type(_mapTeleportAnim) == "table" then
-        return _mapTeleportAnim
-    end
-    local spritePath = "wdf/animation/c0001.png"
-    if not love or not love.graphics or not love.filesystem.getInfo(spritePath) then
-        return nil
-    end
-    local ok, anim = pcall(function()
-        local image = love.graphics.newImage(spritePath)
-        image:setFilter("nearest", "nearest")
-        local imageW, imageH = image:getDimensions()
-        local cols, rows = 11, 4
-        local frameW = math.floor(imageW / cols)
-        local frameH = math.floor(imageH / rows)
-        local quads = {}
-        local totalFrames = 33
-        for row = 0, rows - 1 do
-            for col = 0, cols - 1 do
-                local index = row * cols + col + 1
-                if index <= totalFrames then
-                    quads[index] = love.graphics.newQuad(col * frameW, row * frameH, frameW, frameH, imageW, imageH)
-                end
-            end
-        end
-        local spriteAnim = {
-            image = image,
-            quads = quads,
-            totalFrames = totalFrames,
-            frame = 1,
-            elapsed = 0,
-            frameDuration = 0.06,
-            frameWidth = frameW,
-            frameHeight = frameH,
-            originX = math.floor(frameW / 2),
-            originY = math.floor(frameH * 0.78),
-        }
-        function spriteAnim:更新(dt)
-            self.elapsed = self.elapsed + (tonumber(dt) or 0)
-            while self.elapsed >= self.frameDuration do
-                self.elapsed = self.elapsed - self.frameDuration
-                self.frame = self.frame + 1
-                if self.frame > self.totalFrames then
-                    self.frame = 1
-                end
-            end
-        end
-        function spriteAnim:显示(x, y)
-            local drawX = math.floor((x or 0) - self.originX)
-            local drawY = math.floor((y or 0) - self.originY)
-            local quad = self.quads[self.frame]
-            if quad ~= nil then
-                love.graphics.draw(self.image, quad, drawX, drawY)
-            end
-        end
-        return spriteAnim
-    end)
-    if ok and type(anim) == "table" then
-        _mapTeleportAnim = anim
-        return anim
-    end
-    return nil
+    return _mapTransferRuntime.loadMapTeleportAnimation()
 end
 
-local function _requestTeleportByPoint(tpPoint)
-    if type(tpPoint) ~= "table" then
-        return false
-    end
-    local now = love.timer.getTime() or 0
-    if tonumber(rawget(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL") or 0) > now then
-        return false
-    end
-    local service = getSinglePlayerService()
-    if not (service and type(service.分发器) == "table" and type(service.分发器.处理客户端请求) == "function") then
-        return false
-    end
-    local ok, packets = pcall(service.分发器.处理客户端请求, service.分发器, 1005, {id = tpPoint.id})
-    if not ok or type(packets) ~= "table" then
-        return false
-    end
-    local mapTransfer = nil
-    for _, pkt in ipairs(packets) do
-        if type(pkt) == "table" and pkt.序号 == 1005 and type(pkt.内容) == "table" then
-            mapTransfer = pkt.内容
-            break
-        end
-    end
-    if mapTransfer then
-        local newMapId = tonumber(mapTransfer[1] or mapTransfer.地图编号)
-        local newX = tonumber(mapTransfer[2] or mapTransfer.x) or 560
-        local newY = tonumber(mapTransfer[3] or mapTransfer.y) or 1260
-        if newMapId then
-            if _queueMapTransfer(newMapId, newX, newY) then
-                local cfg = love_game_entry._teleportTransitionCfg or {}
-                rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", (love.timer.getTime() or 0) + (tonumber(cfg.teleportEntryCooldown) or 0.35))
-                writeProbe("[map] 传送触发: id=" .. tostring(tpPoint.id) .. " -> map=" .. tostring(newMapId))
-                return true
-            end
-        end
-    end
-    return false
-end
+local _requestTeleportByPoint = _mapTransferRuntime.requestTeleportByPoint
 
-local function _createModelStandAnim(modelName, direction)
+function love_game_entry._createModelStandAnim(modelName, direction)
     local engine = rawget(_G, "引擎")
     local ctrl = rawget(_G, "tp")
     if type(engine) ~= "table" or type(ctrl) ~= "table" or type(ctrl.资源) ~= "table" then
@@ -1541,7 +1143,7 @@ local function _createModelStandAnim(modelName, direction)
     return nil
 end
 
-local function _createPlayerAnimationSet(modelName, direction)
+function love_game_entry._createPlayerAnimationSet(modelName, direction)
     local engine = rawget(_G, "引擎")
     local ctrl = rawget(_G, "tp")
     if type(engine) ~= "table" or type(ctrl) ~= "table" or type(ctrl.资源) ~= "table" then
@@ -1586,7 +1188,7 @@ local function _createPlayerAnimationSet(modelName, direction)
     return nil
 end
 
-local function _setPlayerAnimationDirection(playerAnims, direction)
+function love_game_entry._setPlayerAnimationDirection(playerAnims, direction)
     if type(playerAnims) ~= "table" then
         return
     end
@@ -1607,7 +1209,7 @@ local function _setPlayerAnimationDirection(playerAnims, direction)
     end
 end
 
-local function _loadMapClickEffectAnimation(effectId)
+function love_game_entry._loadMapClickEffectAnimation(effectId)
     effectId = tonumber(effectId) or 0x00000339
     if type(_mapClickEffectPool) ~= "table" then
         _mapClickEffectPool = {}
@@ -1657,12 +1259,12 @@ local function _loadMapClickEffectAnimation(effectId)
     return nil
 end
 
-local function _spawnMapClickEffect(state, x, y, effectId)
+function love_game_entry._spawnMapClickEffect(state, x, y, effectId)
     if type(state) ~= "table" then
         return
     end
     local finalEffectId = tonumber(effectId) or 0x00000339
-    local anim = _loadMapClickEffectAnimation(finalEffectId)
+    local anim = love_game_entry._loadMapClickEffectAnimation(finalEffectId)
     if not anim then
         return
     end
@@ -1676,7 +1278,7 @@ local function _spawnMapClickEffect(state, x, y, effectId)
     }
 end
 
-local function _updateMapClickEffects(state, dt)
+function love_game_entry._updateMapClickEffects(state, dt)
     if type(state) ~= "table" or type(state.clickEffects) ~= "table" then
         return
     end
@@ -1717,7 +1319,7 @@ local function _updateMapClickEffects(state, dt)
     end
 end
 
-local function _drawMapClickEffects(state, offsetX, offsetY)
+function love_game_entry._drawMapClickEffects(state, offsetX, offsetY)
     if type(state) ~= "table" or type(state.clickEffects) ~= "table" then
         return
     end
@@ -1730,7 +1332,7 @@ local function _drawMapClickEffects(state, offsetX, offsetY)
     end
 end
 
-local function _resolveQuickRecoverSfxPath()
+function love_game_entry._resolveQuickRecoverSfxPath()
     local bases = {}
     local globalBase = rawget(_G, "wdf配置")
     if type(globalBase) == "string" and globalBase ~= "" then
@@ -1760,8 +1362,8 @@ local function _resolveQuickRecoverSfxPath()
     return "wdf/audio/药品.mp3"
 end
 
-local function _playQuickRecoverSfx()
-    local path = _resolveQuickRecoverSfxPath()
+function love_game_entry._playQuickRecoverSfx()
+    local path = love_game_entry._resolveQuickRecoverSfxPath()
     local ok, src = pcall(function()
         return love.audio.newSource(path, "static")
     end)
@@ -1779,7 +1381,7 @@ local function _playQuickRecoverSfx()
     _quickRecoverAudio[#_quickRecoverAudio + 1] = src
 end
 
-local function _spawnQuickRecoverEffect(kind)
+function love_game_entry._spawnQuickRecoverEffect(kind)
     if type(_mapState) ~= "table" then
         return false
     end
@@ -1793,11 +1395,11 @@ local function _spawnQuickRecoverEffect(kind)
         elapsed = 0,
         duration = 0.65,
     }
-    _spawnMapClickEffect(_mapState, x, y, 0x00000017)
+    love_game_entry._spawnMapClickEffect(_mapState, x, y, 0x00000017)
     return true
 end
 
-local function _updateQuickRecoverEffects(dt)
+function love_game_entry._updateQuickRecoverEffects(dt)
     for i = #_quickRecoverEffects, 1, -1 do
         local effect = _quickRecoverEffects[i]
         effect.elapsed = (tonumber(effect.elapsed) or 0) + (tonumber(dt) or 0)
@@ -1807,7 +1409,7 @@ local function _updateQuickRecoverEffects(dt)
     end
 end
 
-local function _updateQuickRecoverAudio()
+function love_game_entry._updateQuickRecoverAudio()
     for i = #_quickRecoverAudio, 1, -1 do
         local src = _quickRecoverAudio[i]
         local playing = false
@@ -1821,7 +1423,7 @@ local function _updateQuickRecoverAudio()
     end
 end
 
-local function _resolvePlayerDirection(dx, dy)
+function love_game_entry._resolvePlayerDirection(dx, dy)
     local angleResolver = rawget(_G, "取两点角度a")
     local directionResolver = rawget(_G, "取八方向")
     if type(angleResolver) == "function" and type(directionResolver) == "function" then
@@ -1839,28 +1441,30 @@ local function _resolvePlayerDirection(dx, dy)
     return 0
 end
 
-local function _isRightClickButton(button)
+function love_game_entry._isRightClickButton(button)
     return button == 2 or button == "r" or button == "right"
 end
 
-local function _hasMoveTarget(state)
+function love_game_entry._hasMoveTarget(state)
     return type(state) == "table" and state.moveTargetX ~= nil and state.moveTargetY ~= nil
 end
 
-local function _resolvePlayerAction()
-    if type(_mapState) ~= "table" then
+function love_game_entry._resolvePlayerAction()
+    local mapState = _stateRuntime.getMapState()
+    _mapState = mapState
+    if type(mapState) ~= "table" then
         return "静立"
     end
-    if _hasMoveTarget(_mapState) then
-        local action = _mapState.moveTargetAction or ((_mapState.moveTargetSpeed or 180) >= 300 and "奔跑" or "行走")
-        _mapState.currentPlayerAction = action
+    if love_game_entry._hasMoveTarget(mapState) then
+        local action = mapState.moveTargetAction or ((mapState.moveTargetSpeed or 180) >= 300 and "奔跑" or "行走")
+        mapState.currentPlayerAction = action
         return action
     end
-    _mapState.currentPlayerAction = "静立"
+    mapState.currentPlayerAction = "静立"
     return "静立"
 end
 
-local function _syncControlledRolePosition(ctrl, state)
+function love_game_entry._syncControlledRolePosition(ctrl, state)
     if type(ctrl) ~= "table" or type(state) ~= "table" then
         return
     end
@@ -1881,7 +1485,7 @@ local function _syncControlledRolePosition(ctrl, state)
     end
 end
 
-local function _clearMapMoveState(state)
+function love_game_entry._clearMapMoveState(state)
     if type(state) ~= "table" then
         return
     end
@@ -1893,7 +1497,7 @@ local function _clearMapMoveState(state)
     state.currentPlayerAction = "静立"
 end
 
-local function _isWalkableMapPixel(state, pixelX, pixelY)
+function love_game_entry._isWalkableMapPixel(state, pixelX, pixelY)
     if type(state) ~= "table" or type(state.pathfinder) ~= "table" then
         return true
     end
@@ -1906,7 +1510,7 @@ local function _isWalkableMapPixel(state, pixelX, pixelY)
     return walkable == true
 end
 
-local function _primeMapMoveTarget(state)
+function love_game_entry._primeMapMoveTarget(state)
     if type(state) ~= "table" then
         return false
     end
@@ -1931,7 +1535,7 @@ local function _primeMapMoveTarget(state)
     return false
 end
 
-local function _findNearestWalkableGrid(state, gridX, gridY)
+function love_game_entry._findNearestWalkableGrid(state, gridX, gridY)
     if type(state) ~= "table" or type(state.pathfinder) ~= "table" then
         return gridX, gridY
     end
@@ -1966,7 +1570,7 @@ end
 
 -- 路径视线检测: 从像素坐标 (px1,py1) 到 (px2,py2) 是否全程可行走
 -- 使用网格步进（Bresenham线近似），避免穿墙
-local function _hasClearPath(state, px1, py1, px2, py2)
+function love_game_entry._hasClearPath(state, px1, py1, px2, py2)
     if type(state.pathfinder) ~= "table"
         or type(state.pathfinder.检查点) ~= "function" then
         return true
@@ -1992,7 +1596,7 @@ end
 
 -- 路径简化: 贪心视线拉取 (string-pulling)
 -- 对 A* 产生的锯齿折线，跳过可直线到达的中间节点，减少方向切换频率
-local function _simplifyMovePath(state, path)
+function love_game_entry._simplifyMovePath(state, path)
     if #path <= 2 then return path end
     local result = {path[1]}
     local i = 1
@@ -2000,7 +1604,7 @@ local function _simplifyMovePath(state, path)
         -- 从当前节点向后贪心找最远可直达节点
         local jumped = false
         for j = #path, i + 2, -1 do
-            if _hasClearPath(state, path[i].x, path[i].y, path[j].x, path[j].y) then
+            if love_game_entry._hasClearPath(state, path[i].x, path[i].y, path[j].x, path[j].y) then
                 result[#result + 1] = path[j]
                 i = j
                 jumped = true
@@ -2016,7 +1620,7 @@ local function _simplifyMovePath(state, path)
     return result
 end
 
-local function _buildMapMovePath(state, targetX, targetY)
+function love_game_entry._buildMapMovePath(state, targetX, targetY)
     if type(state) ~= "table" or type(state.pathfinder) ~= "table" then
         return nil
     end
@@ -2025,8 +1629,8 @@ local function _buildMapMovePath(state, targetX, targetY)
     local targetGridX = math.floor((tonumber(targetX) or 0) / 20)
     local targetGridY = math.floor((tonumber(targetY) or 0) / 20)
 
-    startGridX, startGridY = _findNearestWalkableGrid(state, startGridX, startGridY)
-    targetGridX, targetGridY = _findNearestWalkableGrid(state, targetGridX, targetGridY)
+    startGridX, startGridY = love_game_entry._findNearestWalkableGrid(state, startGridX, startGridY)
+    targetGridX, targetGridY = love_game_entry._findNearestWalkableGrid(state, targetGridX, targetGridY)
     if startGridX == nil or startGridY == nil or targetGridX == nil or targetGridY == nil then
         return nil
     end
@@ -2076,11 +1680,11 @@ local function _buildMapMovePath(state, targetX, targetY)
         end
     end
     -- 路径简化: 去除可直线到达的中间节点，消除锯齿引起的高频方向切换
-    local simplifiedPath = _simplifyMovePath(state, normalizedPath)
+    local simplifiedPath = love_game_entry._simplifyMovePath(state, normalizedPath)
     return simplifiedPath
 end
 
-local function _requestMapMove(state, targetX, targetY, moveSpeed, moveAction)
+function love_game_entry._requestMapMove(state, targetX, targetY, moveSpeed, moveAction)
     if type(state) ~= "table" then
         return false
     end
@@ -2090,35 +1694,35 @@ local function _requestMapMove(state, targetX, targetY, moveSpeed, moveAction)
     state.moveTargetAction = moveAction or (state.moveTargetSpeed >= 300 and "奔跑" or "行走")
 
     if type(state.pathfinder) == "table" then
-        local movePath = _buildMapMovePath(state, clampedX, clampedY)
+        local movePath = love_game_entry._buildMapMovePath(state, clampedX, clampedY)
         if type(movePath) ~= "table" or #movePath == 0 then
-            _clearMapMoveState(state)
+            love_game_entry._clearMapMoveState(state)
             return false
         end
         state.movePath = movePath
-        return _primeMapMoveTarget(state)
+        return love_game_entry._primeMapMoveTarget(state)
     end
 
     state.movePath = {{x = clampedX, y = clampedY}}
-    return _primeMapMoveTarget(state)
+    return love_game_entry._primeMapMoveTarget(state)
 end
 
-local function _applyManualMapMove(state, deltaX, deltaY)
+function love_game_entry._applyManualMapMove(state, deltaX, deltaY)
     if type(state) ~= "table" then
         return
     end
     local nextX = math.max(0, math.min((tonumber(state.camX) or 0) + (tonumber(deltaX) or 0), tonumber(state.width) or 0))
-    if _isWalkableMapPixel(state, nextX, state.camY) then
+    if love_game_entry._isWalkableMapPixel(state, nextX, state.camY) then
         state.camX = nextX
     end
     local nextY = math.max(0, math.min((tonumber(state.camY) or 0) + (tonumber(deltaY) or 0), tonumber(state.height) or 0))
-    if _isWalkableMapPixel(state, state.camX, nextY) then
+    if love_game_entry._isWalkableMapPixel(state, state.camX, nextY) then
         state.camY = nextY
     end
 end
 
 -- M24: 地图遮罩加载 (安全模式, 限制数量避免阻塞)
-local function loadMapMasks(mapObj)
+function love_game_entry.loadMapMasks(mapObj)
     local masks = {}
     local maskCount = mapObj.MaskNum or mapObj.遮罩数量 or 0
     if maskCount <= 0 then return masks end
@@ -2134,7 +1738,7 @@ local function loadMapMasks(mapObj)
     return masks
 end
 
-local function _getNpcOverlayColor(category)
+function love_game_entry._getNpcOverlayColor(category)
     if category == "任务" then
         return 0.95, 0.85, 0.2
     elseif category == "传送" then
@@ -2145,7 +1749,7 @@ local function _getNpcOverlayColor(category)
     return 0.82, 0.82, 0.82
 end
 
-local function _drawOverlayLabel(font, text, centerX, topY, r, g, b)
+function love_game_entry._drawOverlayLabel(font, text, centerX, topY, r, g, b)
     if type(text) ~= "string" or text == "" then
         return
     end
@@ -2163,7 +1767,7 @@ local function _drawOverlayLabel(font, text, centerX, topY, r, g, b)
 end
 
 
-local function _getSceneOverlayFont()
+function love_game_entry._getSceneOverlayFont()
     if love_game_entry._sceneOverlayFont then
         return love_game_entry._sceneOverlayFont
     end
@@ -2178,7 +1782,7 @@ local function _getSceneOverlayFont()
     return font
 end
 
-local function _getMapHudFont()
+function love_game_entry._getMapHudFont()
     if love_game_entry._mapHudFont then
         return love_game_entry._mapHudFont
     end
@@ -2193,7 +1797,7 @@ local function _getMapHudFont()
     return font
 end
 
-local function _getActorNameOffsetY()
+function love_game_entry._getActorNameOffsetY()
     local offsetY = tonumber(love_game_entry._playerNameOffsetY)
     if not offsetY then
         offsetY = 12
@@ -2202,11 +1806,11 @@ local function _getActorNameOffsetY()
     return offsetY
 end
 
-local function _drawQuickRecoverEffects(offsetX, offsetY)
+function love_game_entry._drawQuickRecoverEffects(offsetX, offsetY)
     if #_quickRecoverEffects <= 0 then
         return
     end
-    local font = _getSceneOverlayFont()
+    local font = love_game_entry._getSceneOverlayFont()
     if not font then
         return
     end
@@ -2233,16 +1837,16 @@ local function _drawQuickRecoverEffects(offsetX, offsetY)
     love.graphics.setColor(1, 1, 1, 1)
 end
 
-local function _drawNpcOverlayMarker(npc, index, screenX, screenY, font)
-    local r, g, b = _getNpcOverlayColor(npc.分类)
+function love_game_entry._drawNpcOverlayMarker(npc, index, screenX, screenY, font)
+    local r, g, b = love_game_entry._getNpcOverlayColor(npc.分类)
     local label = tostring(npc.名称 or ("NPC" .. tostring(index)))
-    local labelY = screenY + _getActorNameOffsetY()
-    _drawOverlayLabel(font, label, screenX, labelY, r, g, b)
+    local labelY = screenY + love_game_entry._getActorNameOffsetY()
+    love_game_entry._drawOverlayLabel(font, label, screenX, labelY, r, g, b)
 
     return 18
 end
 
-local function _drawTeleportOverlayMarker(tpPoint, index, screenX, screenY, font)
+function love_game_entry._drawTeleportOverlayMarker(tpPoint, index, screenX, screenY, font)
     local label = "TP" .. tostring(tpPoint.id or index)
     local anim = _loadMapTeleportAnimation()
     if type(anim) == "table" and type(anim.显示) == "function" then
@@ -2267,34 +1871,36 @@ local function _drawTeleportOverlayMarker(tpPoint, index, screenX, screenY, font
             screenX - markerSize, screenY
         )
     end
-    _drawOverlayLabel(font, label, screenX, screenY - 34, 0.7, 1, 0.9)
+    love_game_entry._drawOverlayLabel(font, label, screenX, screenY - 34, 0.7, 1, 0.9)
     return 36
 end
 
 -- M24: 打开 NPC 对话
-local function openNPCDialog(npcData, mapId)
-    if tostring(npcData.名称 or "") == FISHERMAN_NPC_NAME and tonumber(mapId or 0) == 1208 then
-        _dialogState = {
-            npcName = FISHERMAN_NPC_NAME,
+function love_game_entry.openNPCDialog(npcData, mapId)
+    local dialogState = _stateRuntime.getDialogState()
+    _dialogState = dialogState
+    if tostring(npcData.名称 or "") == C.FISHERMAN_NPC_NAME and tonumber(mapId or 0) == 1208 then
+        _setDialogState({
+            npcName = C.FISHERMAN_NPC_NAME,
             npcModel = npcData.模型 or "老渔夫",
             text = "孩子，要去渔村哪里？",
             options = {"渔村北", "渔村东", "算了"},
             npcIndex = npcData.编号,
             mapId = mapId,
-        }
+        })
         writeProbe("[npc] 打开对话: 渔夫")
         return
     end
     local service = getSinglePlayerService()
     if not service then
-        _dialogState = {
+        _setDialogState({
             npcName = npcData.名称 or "NPC",
             npcModel = npcData.模型 or "",
             text = "（无法连接本地服务）",
             options = {"关闭"},
             npcIndex = npcData.编号,
             mapId = mapId,
-        }
+        })
         return
     end
     -- 通过分发器直接获取回包, 不走派发回包回调
@@ -2312,35 +1918,39 @@ local function openNPCDialog(npcData, mapId)
     -- 从回包中解析对话内容
     for _, pkt in ipairs(packets) do
         if pkt.序号 == 1501 and type(pkt.内容) == "table" then
-            _dialogState = {
+            _setDialogState({
                 npcName = pkt.内容.名称 or npcData.名称 or "NPC",
                 npcModel = pkt.内容.模型 or npcData.模型 or "",
                 text = pkt.内容.对话 or "……",
                 options = pkt.内容.选项 or {"关闭"},
                 npcIndex = npcData.编号,
                 mapId = mapId,
-            }
+            })
             writeProbe("[npc] 打开对话: " .. tostring(npcData.名称))
             return
         end
     end
     -- 兜底对话
-    _dialogState = {
+    _setDialogState({
         npcName = npcData.名称 or "NPC",
         npcModel = npcData.模型 or "",
         text = "你好，旅行者。",
         options = {"关闭"},
         npcIndex = npcData.编号,
         mapId = mapId,
-    }
+    })
 end
 
 -- M24: 选择对话选项
-local function selectDialogOption(optionText)
-    if not _dialogState then return end
+function love_game_entry.selectDialogOption(optionText)
+    local dialogState = _stateRuntime.getDialogState()
+    local mapState = _stateRuntime.getMapState()
+    _dialogState = dialogState
+    _mapState = mapState
+    if not dialogState then return end
     local service = getSinglePlayerService()
     if not service then
-        _dialogState = nil
+        _setDialogState(nil)
         return
     end
     -- 关闭类选项
@@ -2348,15 +1958,15 @@ local function selectDialogOption(optionText)
        or optionText == "我再看看" or optionText == "先不买了" or optionText == "我先忙别的"
        or optionText == "我先四处看看" or optionText == "我身上也不宽裕" or optionText == "我知道了"
        or optionText == "算了" then
-        _dialogState = nil
+        _setDialogState(nil)
         writeProbe("[npc] 关闭对话: " .. tostring(optionText))
         return
     end
-    if _dialogState.npcName == FISHERMAN_NPC_NAME and optionText == "渔村北" then
+    if dialogState.npcName == C.FISHERMAN_NPC_NAME and optionText == "渔村北" then
         local newMapId, newX, newY = 1208, 21 * 20, 7 * 20
-        if type(_mapState) == "table" and type(_mapState.teleports) == "table" then
-            for i = 1, #_mapState.teleports do
-                local tpPoint = _mapState.teleports[i]
+        if type(mapState) == "table" and type(mapState.teleports) == "table" then
+            for i = 1, #mapState.teleports do
+                local tpPoint = mapState.teleports[i]
                 if type(tpPoint) == "table" and tonumber(tpPoint.id) == 6 then
                     newX = tonumber(tpPoint.x) or newX
                     newY = tonumber(tpPoint.y) or newY
@@ -2367,23 +1977,23 @@ local function selectDialogOption(optionText)
         -- 避免落点仍在传送触发区内导致立刻被传送回去
         newX = newX + 80
         newY = newY + 80
-        if type(_mapState) == "table" then
-            local mapW = tonumber(_mapState.width) or newX
-            local mapH = tonumber(_mapState.height) or newY
+        if type(mapState) == "table" then
+            local mapW = tonumber(mapState.width) or newX
+            local mapH = tonumber(mapState.height) or newY
             newX = math.max(0, math.min(newX, mapW))
             newY = math.max(0, math.min(newY, mapH))
         end
         if _queueMapTransfer(newMapId, newX, newY) then
-            _dialogState = nil
+            _setDialogState(nil)
             writeProbe("[map] 渔夫传送: 渔村北 pos=(" .. math.floor(newX) .. "," .. math.floor(newY) .. ")")
         end
         return
     end
-    if _dialogState.npcName == FISHERMAN_NPC_NAME and optionText == "渔村东" then
+    if dialogState.npcName == C.FISHERMAN_NPC_NAME and optionText == "渔村东" then
         local newMapId, newX, newY = 1208, 155 * 20, 110 * 20
-        if type(_mapState) == "table" and type(_mapState.teleports) == "table" then
-            for i = 1, #_mapState.teleports do
-                local tpPoint = _mapState.teleports[i]
+        if type(mapState) == "table" and type(mapState.teleports) == "table" then
+            for i = 1, #mapState.teleports do
+                local tpPoint = mapState.teleports[i]
                 if type(tpPoint) == "table" and tonumber(tpPoint.id) == 5 then
                     newX = tonumber(tpPoint.x) or newX
                     newY = tonumber(tpPoint.y) or newY
@@ -2394,21 +2004,21 @@ local function selectDialogOption(optionText)
         -- 避免落点仍在传送触发区内导致立刻被传送回去
         newX = newX - 80
         newY = newY - 80
-        if type(_mapState) == "table" then
-            local mapW = tonumber(_mapState.width) or newX
-            local mapH = tonumber(_mapState.height) or newY
+        if type(mapState) == "table" then
+            local mapW = tonumber(mapState.width) or newX
+            local mapH = tonumber(mapState.height) or newY
             newX = math.max(0, math.min(newX, mapW))
             newY = math.max(0, math.min(newY, mapH))
         end
         if _queueMapTransfer(newMapId, newX, newY) then
-            _dialogState = nil
+            _setDialogState(nil)
             writeProbe("[map] 渔夫传送: 渔村东 pos=(" .. math.floor(newX) .. "," .. math.floor(newY) .. ")")
         end
         return
     end
-    if _dialogState.npcName == TURTLE_NPC_NAME and optionText == "开始比试" then
+    if dialogState.npcName == C.TURTLE_NPC_NAME and optionText == "开始比试" then
         local ctrl = rawget(_G, "tp")
-        _dialogState = nil
+        _setDialogState(nil)
         if type(ctrl) == "table" then
             startBattle(ctrl, "mouse")
             writeProbe("[npc] 大海龟直连进入战斗")
@@ -2427,12 +2037,12 @@ local function selectDialogOption(optionText)
     for _, pkt in ipairs(packets) do
         if pkt.序号 == 1501 and type(pkt.内容) == "table" then
             newDialog = {
-                npcName = pkt.内容.名称 or _dialogState.npcName,
+                npcName = pkt.内容.名称 or dialogState.npcName,
                 npcModel = pkt.内容.模型 or "",
                 text = pkt.内容.对话 or "……",
                 options = pkt.内容.选项 or {"关闭"},
-                npcIndex = _dialogState.npcIndex,
-                mapId = _dialogState.mapId,
+                npcIndex = dialogState.npcIndex,
+                mapId = dialogState.mapId,
             }
         elseif pkt.序号 == 1005 and type(pkt.内容) == "table" then
             mapTransfer = pkt.内容
@@ -2442,8 +2052,8 @@ local function selectDialogOption(optionText)
                 npcName = "系统",
                 text = pkt.内容,
                 options = {"关闭"},
-                npcIndex = _dialogState.npcIndex,
-                mapId = _dialogState.mapId,
+                npcIndex = dialogState.npcIndex,
+                mapId = dialogState.mapId,
             }
         end
     end
@@ -2454,61 +2064,26 @@ local function selectDialogOption(optionText)
         local newY = tonumber(mapTransfer[3] or mapTransfer.y) or 1260
         if newMapId then
             if _queueMapTransfer(newMapId, newX, newY) then
-                _dialogState = nil
+                _setDialogState(nil)
                 writeProbe("[map] 传送指令: map=" .. newMapId .. " pos=(" .. newX .. "," .. newY .. ")")
                 return
             end
         end
     end
     if newDialog then
-        _dialogState = newDialog
+        _setDialogState(newDialog)
     else
-        _dialogState = nil
+        _setDialogState(nil)
     end
 end
 
 -- M24: 执行地图传送
 executeMapTransfer = function(ctrl)
-    local transfer = love_game_entry._pendingMapTransfer
-    if not transfer then return end
-    love_game_entry._pendingMapTransfer = nil
-    local newMapId = normalizeMapId(transfer.mapId)
-    local newX = transfer.x or 560
-    local newY = transfer.y or 1260
-    writeProbe("[map] 执行传送: " .. tostring(newMapId) .. " (" .. newX .. "," .. newY .. ")")
-    -- 清除旧地图状态
-    _mapState = nil
-    _dialogState = nil
-    love_game_entry._tileRenderLogged = false
-    love_game_entry._moveProbeLogged = false
-    love_game_entry._npcRenderLogged = false
-    if type(ctrl) == "table" and type(ctrl.场景) == "table" and type(ctrl.场景.人物) == "table" then
-        pcall(ctrl.场景.人物.停止移动, ctrl.场景.人物)
-        ctrl.场景.人物.目标格子 = {}
-        ctrl.场景.人物.移动 = false
-        ctrl.场景.人物.行走开关 = false
-    end
-    -- 更新角色地图数据
-    if ctrl.队伍 and ctrl.队伍[1] then
-        ctrl.队伍[1].地图数据 = ctrl.队伍[1].地图数据 or {}
-        ctrl.队伍[1].地图数据.编号 = newMapId
-        ctrl.队伍[1].地图数据.x = newX
-        ctrl.队伍[1].地图数据.y = newY
-        ctrl.队伍[1].角色坐标 = ctrl.队伍[1].角色坐标 or {}
-        ctrl.队伍[1].角色坐标.x = newX
-        ctrl.队伍[1].角色坐标.y = newY
-    end
-    ctrl.当前地图 = newMapId
-    -- 保存到存档
-    local account = currentAccount()
-    local roleId = ctrl.队伍 and ctrl.队伍[1] and ctrl.队伍[1].数字id or 100001
-    local roleData = ctrl.队伍 and ctrl.队伍[1]
-    if roleData then
-        pcall(persistRoleToRepositories, account, roleId, roleData, newMapId, newX, newY)
-    end
+    _setDialogState(nil)
+    _mapTransferRuntime.executeMapTransfer(ctrl)
 end
 
-local function shrinkValidationBattle(service, packetList)
+function love_game_entry.shrinkValidationBattle(service, packetList)
     if not validationMode or type(service) ~= "table" or type(packetList) ~= "table" then
         return packetList
     end
@@ -2578,7 +2153,7 @@ local function shrinkValidationBattle(service, packetList)
     return trimmedPackets
 end
 
-local function submitAutoBattleCommand(ctrl)
+function love_game_entry.submitAutoBattleCommand(ctrl)
     if not _battleState or _battleState.mode ~= "real" then
         return false
     end
@@ -2651,7 +2226,7 @@ local function submitAutoBattleCommand(ctrl)
     return true
 end
 
-local function installSendDataBridge()
+function love_game_entry.installSendDataBridge()
     if love_game_entry._sendDataInstalled then
         return
     end
@@ -2700,7 +2275,7 @@ local function installSendDataBridge()
     love_game_entry._sendDataInstalled = true
 end
 
-local function ensureBattleRuntime(ctrl)
+function love_game_entry.ensureBattleRuntime(ctrl)
     if love_game_entry._realBattle then
         return love_game_entry._realBattle
     end
@@ -2716,13 +2291,17 @@ local function ensureBattleRuntime(ctrl)
     return battle
 end
 
-local function startRealBattle(ctrl, source)
-    if _battleState then
+function love_game_entry.startRealBattle(ctrl, source)
+    local battleState = _stateRuntime.getBattleState()
+    local mapState = _stateRuntime.getMapState()
+    _battleState = battleState
+    _mapState = mapState
+    if battleState then
         return true
     end
     local ok, result = pcall(function()
-        installSendDataBridge()
-        local battle = ensureBattleRuntime(ctrl)
+        love_game_entry.installSendDataBridge()
+        local battle = love_game_entry.ensureBattleRuntime(ctrl)
         battle:清空残留数据()
         local service = getSinglePlayerService()
         if type(service) ~= "table" or type(service.分发器) ~= "table" or type(service.分发器.战斗服务) ~= "table" then
@@ -2747,15 +2326,15 @@ local function startRealBattle(ctrl, source)
             end
         end
         local packets = nil
-        if source == "encounter" and _mapState and type(_mapState) == "table" and _mapState.mapId then
-            packets = service.分发器.战斗服务:创建地图遇怪回包(_mapState.mapId)
+        if source == "encounter" and mapState and type(mapState) == "table" and mapState.mapId then
+            packets = service.分发器.战斗服务:创建地图遇怪回包(mapState.mapId)
         else
             packets = service.分发器.战斗服务:创建试炼战斗回包()
         end
         if validationMode then
-            packets = shrinkValidationBattle(service, packets)
+            packets = love_game_entry.shrinkValidationBattle(service, packets)
         end
-        local dispatched, dispatchErr = dispatchBattlePackets(service, packets)
+        local dispatched, dispatchErr = love_game_entry.dispatchBattlePackets(service, packets)
         if not dispatched then
             error(dispatchErr)
         end
@@ -2766,7 +2345,7 @@ local function startRealBattle(ctrl, source)
         return false, tostring(result)
     end
 
-    _battleState = {
+    _setBattleState({
         mode = "real",
         source = source or "manual",
         timer = 0,
@@ -2774,7 +2353,7 @@ local function startRealBattle(ctrl, source)
         autoCommandCount = 0,
         lastCommandRound = 0,
         autoMode = false,
-    }
+    })
     writeProbe("[battle-real] entered source=" .. tostring(source or "manual")
         .. " map=" .. tostring(type(ctrl) == "table" and ctrl.当前地图 or nil)
         .. " mapMusic=" .. tostring(type(ctrl) == "table" and type(ctrl.音乐) == "table" and ctrl.音乐.文件 or nil))
@@ -2785,11 +2364,11 @@ local function startRealBattle(ctrl, source)
     return true
 end
 
-local function updateRealBattle(dt, ctrl)
+function love_game_entry.updateRealBattle(dt, ctrl)
     if not _battleState or _battleState.mode ~= "real" or not love_game_entry._realBattle then
         return
     end
-    local mx, my = battleMousePosition()
+    local mx, my = love_game_entry.battleMousePosition()
     local ok, err = pcall(love_game_entry._realBattle.更新, love_game_entry._realBattle, dt, mx, my)
     if not ok and not love_game_entry._realBattleUpdateLogged then
         love_game_entry._realBattleUpdateLogged = true
@@ -2801,8 +2380,8 @@ local function updateRealBattle(dt, ctrl)
         if type(love_game_entry._realBattle) == "table"
             and love_game_entry._realBattle.进程 == "命令"
             and (_battleState.lastCommandRound or -1) < (tonumber(love_game_entry._realBattle.回合数 or 0) or 0) then
-            if useLoveBattleOverlay() and _battleState.autoMode ~= false then
-                submitAutoBattleCommand(ctrl)
+            if love_game_entry.useLoveBattleOverlay() and _battleState.autoMode ~= false then
+                love_game_entry.submitAutoBattleCommand(ctrl)
             end
         end
         if ctrl and ctrl.战斗中 == false then
@@ -2815,34 +2394,34 @@ local function updateRealBattle(dt, ctrl)
             if type(battleCtx) == "table" and battleCtx.待处理结果 == "失败" then
                 reason = "defeat"
             end
-            finishBattleSession(ctrl, reason)
+            love_game_entry.finishBattleSession(ctrl, reason)
             return
         end
         if _battleState.timer >= 180.0 then
-            finishBattleSession(ctrl, "timeout")
+            love_game_entry.finishBattleSession(ctrl, "timeout")
         end
     end
     if validationMode then
         if type(love_game_entry._realBattle) == "table"
             and love_game_entry._realBattle.进程 == "命令"
             and (_battleState.lastCommandRound or -1) < (tonumber(love_game_entry._realBattle.回合数 or 0) or 0) then
-            submitAutoBattleCommand(ctrl)
+            love_game_entry.submitAutoBattleCommand(ctrl)
         end
         if ctrl and ctrl.战斗中 == false then
-            finishBattleSession(ctrl, "validation-service")
+            love_game_entry.finishBattleSession(ctrl, "validation-service")
             return
         end
         if _battleState.timer >= 45.0 then
-            finishBattleSession(ctrl, "validation-timeout")
+            love_game_entry.finishBattleSession(ctrl, "validation-timeout")
         end
     end
 end
 
-local function drawRealBattle(dt)
+function love_game_entry.drawRealBattle(dt)
     if not _battleState or _battleState.mode ~= "real" or not love_game_entry._realBattle then
         return false
     end
-    local mx, my = battleMousePosition()
+    local mx, my = love_game_entry.battleMousePosition()
     local ok, err = pcall(love_game_entry._realBattle.显示, love_game_entry._realBattle, dt or 0, mx, my)
     if not ok and not love_game_entry._realBattleDrawLogged then
         love_game_entry._realBattleDrawLogged = true
@@ -2854,7 +2433,7 @@ local function drawRealBattle(dt)
     return ok
 end
 
-local function drawRealBattleFailurePanel()
+function love_game_entry.drawRealBattleFailurePanel()
     local font = love_game_entry._fallbackFont
     if not font then
         return
@@ -2896,7 +2475,7 @@ local _battlePhaseMap = {
     ["结算"] = "settlement",
 }
 
-local function getBattlePhase()
+function love_game_entry.getBattlePhase()
     if not _battleState then return nil end
     if _battleSettlement then return "settlement" end
     if _battleState.mode ~= "real" then return _battleState.phase or "idle" end
@@ -2935,10 +2514,12 @@ end
 
 -- Sprint 5: 导出战斗状态
 function love_game_entry.getBattleState()
+    _battleState = _stateRuntime.getBattleState()
+    _battleSettlement = _stateRuntime.getBattleSettlement()
     if not _battleState then return nil end
     local battle = love_game_entry._realBattle
     return {
-        phase = getBattlePhase(),
+        phase = love_game_entry.getBattlePhase(),
         mode = _battleState.mode,
         round = type(battle) == "table" and tonumber(battle.回合数 or 0) or 0,
         autoMode = _battleState.autoMode ~= false,
@@ -2949,8 +2530,8 @@ end
 
 function love_game_entry.playQuickRecoverFx(kind)
     local effectKind = kind == "加蓝" and "加蓝" or "加血"
-    local spawned = _spawnQuickRecoverEffect(effectKind)
-    _playQuickRecoverSfx()
+    local spawned = love_game_entry._spawnQuickRecoverEffect(effectKind)
+    love_game_entry._playQuickRecoverSfx()
     writeProbe("[recover] 触发补给表现 kind=" .. tostring(effectKind) .. " spawned=" .. tostring(spawned))
     return spawned
 end
@@ -2958,15 +2539,15 @@ love_game_entry.播放补给表现 = love_game_entry.playQuickRecoverFx
 
 love_game_entry._battleCommandAPI = _battleCommandAPI
 
-local function useLoveBattleOverlay()
+function love_game_entry.useLoveBattleOverlay()
     return love_game_entry._useBattleOverlay == true
 end
 
-local function useClassicBattleAssist()
+function love_game_entry.useClassicBattleAssist()
     return love_game_entry._useClassicBattleAssist ~= false
 end
 
-local function drawAssistBox(x, y, w, h, title, accent)
+function love_game_entry.drawAssistBox(x, y, w, h, title, accent)
     local r = accent and accent[1] or 0.92
     local g = accent and accent[2] or 0.82
     local b = accent and accent[3] or 0.48
@@ -2980,7 +2561,7 @@ local function drawAssistBox(x, y, w, h, title, accent)
     end
 end
 
-local function drawAssistButton(x, y, w, h, label, active, accent)
+function love_game_entry.drawAssistButton(x, y, w, h, label, active, accent)
     local fill = active and {0.16, 0.34, 0.64, 0.82} or {0.08, 0.12, 0.2, 0.72}
     local edge = accent or (active and {0.98, 0.9, 0.48} or {0.72, 0.78, 0.9})
     love.graphics.setColor(fill)
@@ -3009,7 +2590,7 @@ local function drawAssistButton(x, y, w, h, label, active, accent)
     end
 end
 
-local function drawAssistTag(x, y, text, accent)
+function love_game_entry.drawAssistTag(x, y, text, accent)
     local font = love.graphics.getFont()
     local tw = font and font:getWidth(text) or 32
     love.graphics.setColor(0.05, 0.08, 0.13, 0.72)
@@ -3020,7 +2601,7 @@ local function drawAssistTag(x, y, text, accent)
     love.graphics.print(text, x + 6, y + 1)
 end
 
-local function drawBattleCommandAssist(battle)
+function love_game_entry.drawBattleCommandAssist(battle)
     local command = battle and battle.战斗指令
     if type(command) ~= "table" or command.命令版面 ~= true then
         return
@@ -3038,8 +2619,8 @@ local function drawBattleCommandAssist(battle)
     end
     local labels = currentType == "召唤兽" and petLabels or roleLabels
     local panelX, panelY = 战斗界面布局.取命令面板坐标()
-    --drawAssistBox(panelX - 42, panelY - 18, 114, 32 + #labels * 25, "战斗指令", {0.98, 0.88, 0.45})
-    --drawAssistTag(panelX - 34, panelY - 12, currentType, {0.72, 0.92, 1})
+    --love_game_entry.drawAssistBox(panelX - 42, panelY - 18, 114, 32 + #labels * 25, "战斗指令", {0.98, 0.88, 0.45})
+    --love_game_entry.drawAssistTag(panelX - 34, panelY - 12, currentType, {0.72, 0.92, 1})
     for i = 1, #labels do
         local bx, by = 战斗界面布局.取命令按钮坐标(currentType, i)
         local label = labels[i]
@@ -3047,18 +2628,18 @@ local function drawBattleCommandAssist(battle)
             or (label == "法术" and command.法术开关)
             or (label == "道具" and command.道具开关)
             or (label == "召唤" and command.召唤开关)
-        drawAssistButton(bx, by, 60, 26, label, active, active and {1, 0.9, 0.48} or nil)
+        love_game_entry.drawAssistButton(bx, by, 60, 26, label, active, active and {1, 0.9, 0.48} or nil)
     end
 end
 
-local function drawBattleAutoAssist(battle)
+function love_game_entry.drawBattleAutoAssist(battle)
     local autoBar = battle and battle.自动栏
     if type(autoBar) ~= "table" or autoBar.可视化 ~= true then
         return
     end
     local x = tonumber(autoBar.x) or 350
     local y = tonumber(autoBar.y) or 230
-    drawAssistBox(x, y, 155, 100, "自动战斗", {0.72, 0.94, 0.62})
+    love_game_entry.drawAssistBox(x, y, 155, 100, "自动战斗", {0.72, 0.94, 0.62})
     local turnX, turnY = 战斗界面布局.取自动栏显示坐标("剩余回合标题")
     local roleX, roleY = 战斗界面布局.取自动栏显示坐标("人物标题")
     local petX, petY = 战斗界面布局.取自动栏显示坐标("召唤兽标题")
@@ -3073,11 +2654,11 @@ local function drawBattleAutoAssist(battle)
     love.graphics.print(tostring(autoBar:取自动语句(2) or "攻击"), x + petActionX, y + petActionY)
     local cancelX, cancelY = 战斗界面布局.取自动栏控件坐标("取消按钮")
     local settingX, settingY = 战斗界面布局.取自动栏控件坐标("设置按钮")
-    drawAssistButton(x + cancelX, y + cancelY, 28, 20, "关", false, {0.96, 0.72, 0.52})
-    drawAssistButton(x + settingX, y + settingY, 28, 20, "设", false, {0.72, 0.9, 1})
+    love_game_entry.drawAssistButton(x + cancelX, y + cancelY, 28, 20, "关", false, {0.96, 0.72, 0.52})
+    love_game_entry.drawAssistButton(x + settingX, y + settingY, 28, 20, "设", false, {0.72, 0.9, 1})
 end
 
-local function adaptBattleAssistPosition(x, y)
+function love_game_entry.adaptBattleAssistPosition(x, y)
     local targetW = tonumber(rawget(_G, "全局游戏宽度")) or (love.graphics and love.graphics.getWidth and love.graphics.getWidth()) or 840
     local targetH = tonumber(rawget(_G, "全局游戏高度")) or (love.graphics and love.graphics.getHeight and love.graphics.getHeight()) or 620
     local sx = targetW / 840
@@ -3085,7 +2666,7 @@ local function adaptBattleAssistPosition(x, y)
     return math.floor((tonumber(x) or 0) * sx), math.floor((tonumber(y) or 0) * sy)
 end
 
-local function drawBattleSkillAssist(command)
+function love_game_entry.drawBattleSkillAssist(command)
     local skillBar = command and command.法术界面
     if type(skillBar) ~= "table" or skillBar.可视 ~= true then
         return
@@ -3098,10 +2679,10 @@ local function drawBattleSkillAssist(command)
     local sh = tonumber(rawget(_G, "全局游戏高度")) or (love.graphics and love.graphics.getHeight and love.graphics.getHeight()) or 620
     local x = math.floor((sw - boxW) / 2)
     local y = math.floor((sh - boxH) / 2)
-    drawAssistBox(x, y, boxW, boxH, "法术栏", {0.7, 0.9, 1})
+    love_game_entry.drawAssistBox(x, y, boxW, boxH, "法术栏", {0.7, 0.9, 1})
     local categories = {"法门", "天赋", "其他"}
     for i = 1, #categories do
-        drawAssistButton(x + 16 + (i - 1) * 58, y + 40, 50, 24, categories[i], i == 1, {0.72, 0.92, 1})
+        love_game_entry.drawAssistButton(x + 16 + (i - 1) * 58, y + 40, 50, 24, categories[i], i == 1, {0.72, 0.92, 1})
     end
     if type(skillBar.技能) == "table" then
         local shown = 0
@@ -3111,7 +2692,7 @@ local function drawBattleSkillAssist(command)
             if name ~= "" then
                 local row = math.floor(shown / 3)
                 local col = shown % 3
-                drawAssistButton(x + 22 + col * 126, y + 84 + row * 42, 112, 30, name, false)
+                love_game_entry.drawAssistButton(x + 22 + col * 126, y + 84 + row * 42, 112, 30, name, false)
                 shown = shown + 1
                 if shown >= 9 then
                     break
@@ -3121,14 +2702,14 @@ local function drawBattleSkillAssist(command)
     end
 end
 
-local function drawBattleItemAssist(command)
+function love_game_entry.drawBattleItemAssist(command)
     local itemBar = command and command.道具栏
     if type(itemBar) ~= "table" or itemBar.可视 ~= true then
         return
     end
     local x = tonumber(itemBar.x) or 158
     local y = tonumber(itemBar.y) or 50
-    drawAssistBox(x, y, 420, 292, "道具栏", {0.98, 0.82, 0.52})
+    love_game_entry.drawAssistBox(x, y, 420, 292, "道具栏", {0.98, 0.82, 0.52})
     local buttonNames = {
         {"整理按钮", "整理"},
         {"存款按钮", "存款"},
@@ -3141,43 +2722,43 @@ local function drawBattleItemAssist(command)
         local posName = buttonNames[i][1]
         local label = buttonNames[i][2]
         local bx, by = 战斗界面布局.取道具栏控件坐标(posName)
-        drawAssistButton(x + bx - 24, y + by - 10, 52, 22, label, false)
+        love_game_entry.drawAssistButton(x + bx - 24, y + by - 10, 52, 22, label, false)
     end
 end
 
-local function drawBattleSummonAssist(command)
+function love_game_entry.drawBattleSummonAssist(command)
     local summonBar = command and command.召唤界面
     if type(summonBar) ~= "table" or summonBar.可视 ~= true then
         return
     end
     local x = tonumber(summonBar.x) or 207
     local y = tonumber(summonBar.y) or 30
-    drawAssistBox(x, y, 452, 470, "召唤栏", {0.84, 0.88, 1})
+    love_game_entry.drawAssistBox(x, y, 452, 470, "召唤栏", {0.84, 0.88, 1})
     local buttonNames = {
         {"抗性按钮", "抗性"},
         {"召唤按钮", "召唤"},
     }
     for i = 1, #buttonNames do
         local bx, by = 战斗界面布局.取召唤栏控件坐标(buttonNames[i][1])
-        drawAssistButton(x + bx - 28, y + by - 10, 58, 24, buttonNames[i][2], false)
+        love_game_entry.drawAssistButton(x + bx - 28, y + by - 10, 58, 24, buttonNames[i][2], false)
     end
     if type(summonBar.人物) == "table" and type(summonBar.人物.宝宝列表) == "table" then
         for i = 1, math.min(#summonBar.人物.宝宝列表, 8) do
             local pet = summonBar.人物.宝宝列表[i]
             local nameX, nameY = 战斗界面布局.取召唤栏显示坐标("列表名称", i)
-            drawAssistTag(x + nameX - 4, y + nameY - 2, tostring(type(pet) == "table" and pet.名称 or ("召唤兽" .. i)), {0.72, 0.92, 1})
+            love_game_entry.drawAssistTag(x + nameX - 4, y + nameY - 2, tostring(type(pet) == "table" and pet.名称 or ("召唤兽" .. i)), {0.72, 0.92, 1})
         end
     end
 end
 
-local function drawBattleCharacterAssist(battle)
+function love_game_entry.drawBattleCharacterAssist(battle)
     local panel = battle and battle.人物界面
     if type(panel) ~= "table" or panel.可视 ~= true then
         return
     end
     local x = tonumber(panel.x) or 436
     local y = tonumber(panel.y) or 64
-    drawAssistBox(x, y, 350, 430, "人物栏", {0.98, 0.82, 0.56})
+    love_game_entry.drawAssistBox(x, y, 350, 430, "人物栏", {0.98, 0.82, 0.56})
     local buttonNames = {
         {"抗性按钮", "抗性"},
         {"法宝按钮", "法宝"},
@@ -3188,22 +2769,22 @@ local function drawBattleCharacterAssist(battle)
     }
     for i = 1, #buttonNames do
         local bx, by = 战斗界面布局.取人物栏控件坐标(buttonNames[i][1])
-        drawAssistButton(x + bx - 18, y + by - 8, 76, 24, buttonNames[i][2], false)
+        love_game_entry.drawAssistButton(x + bx - 18, y + by - 8, 76, 24, buttonNames[i][2], false)
     end
 end
 
-local function drawBattleResistAssist(battle)
+function love_game_entry.drawBattleResistAssist(battle)
     local panel = battle and battle.人物抗性
     if type(panel) ~= "table" or panel.可视 ~= true then
         return
     end
     local x = tonumber(panel.x) or 89
     local y = tonumber(panel.y) or 222
-    drawAssistBox(x, y, 320, 220, "人物抗性栏", {0.82, 0.92, 1})
+    love_game_entry.drawAssistBox(x, y, 320, 220, "人物抗性栏", {0.82, 0.92, 1})
 end
 
-local function drawClassicBattleAssist()
-    if validationMode or not _battleState or _battleState.mode ~= "real" or not useClassicBattleAssist() then
+function love_game_entry.drawClassicBattleAssist()
+    if validationMode or not _battleState or _battleState.mode ~= "real" or not love_game_entry.useClassicBattleAssist() then
         return
     end
     local battle = love_game_entry._realBattle
@@ -3214,15 +2795,15 @@ local function drawClassicBattleAssist()
     if font then
         love.graphics.setFont(font)
     end
-    drawBattleCommandAssist(battle) -- M25: 只绘制文字提示，按钮交由原始界面
-    drawBattleAutoAssist(battle)
+    love_game_entry.drawBattleCommandAssist(battle) -- M25: 只绘制文字提示，按钮交由原始界面
+    love_game_entry.drawBattleAutoAssist(battle)
     if type(battle.战斗指令) == "table" then
-        --drawBattleSkillAssist(battle.战斗指令)
-        drawBattleItemAssist(battle.战斗指令)
-        drawBattleSummonAssist(battle.战斗指令)
+        --love_game_entry.drawBattleSkillAssist(battle.战斗指令)
+        love_game_entry.drawBattleItemAssist(battle.战斗指令)
+        love_game_entry.drawBattleSummonAssist(battle.战斗指令)
     end
-    drawBattleCharacterAssist(battle)
-    drawBattleResistAssist(battle)
+    love_game_entry.drawBattleCharacterAssist(battle)
+    love_game_entry.drawBattleResistAssist(battle)
     love.graphics.setColor(1, 1, 1, 1)
 end
 
@@ -3237,8 +2818,8 @@ local _battleActionButtons = {
     {label = "自动", action = "auto",   key = "t"},
 }
 
-local function drawBattleOverlay()
-    if not _battleState or _battleState.mode ~= "real" or not useLoveBattleOverlay() then return end
+function love_game_entry.drawBattleOverlay()
+    if not _battleState or _battleState.mode ~= "real" or not love_game_entry.useLoveBattleOverlay() then return end
     local sw, sh = love.graphics.getDimensions()
     local barH = 52
     local barY = sh - barH
@@ -3254,7 +2835,7 @@ local function drawBattleOverlay()
 
     -- 按钮绘制
     local battle = love_game_entry._realBattle
-    local currentPhase = getBattlePhase()
+    local currentPhase = love_game_entry.getBattlePhase()
     local isCommandPhase = currentPhase == "select_command"
     local isAuto = _battleState.autoMode ~= false
 
@@ -3292,7 +2873,7 @@ local function drawBattleOverlay()
 end
 
 -- M25: 战斗结算画面
-local function drawBattleSettlement()
+function love_game_entry.drawBattleSettlement()
     if not _battleSettlement then return end
     local sw, sh = love.graphics.getDimensions()
     local s = _battleSettlement
@@ -3344,8 +2925,10 @@ local function drawBattleSettlement()
 end
 
 -- M25: 战斗操作按钮点击处理 (Sprint 5: 使用状态机和命令API)
-local function handleBattleActionClick(x, y, ctrl)
-    if not _battleState or _battleState.mode ~= "real" or not useLoveBattleOverlay() then return false end
+function love_game_entry.handleBattleActionClick(x, y, ctrl)
+    local battleState = _stateRuntime.getBattleState()
+    _battleState = battleState
+    if not battleState or battleState.mode ~= "real" or not love_game_entry.useLoveBattleOverlay() then return false end
     local sw, sh = love.graphics.getDimensions()
     local barH = 52
     local barY = sh - barH
@@ -3361,18 +2944,18 @@ local function handleBattleActionClick(x, y, ctrl)
     for i, btn in ipairs(_battleActionButtons) do
         local bx = startX + (i - 1) * (btnW + gap)
         if x >= bx and x <= bx + btnW and y >= by and y <= by + btnH then
-            local currentPhase = getBattlePhase()
+            local currentPhase = love_game_entry.getBattlePhase()
 
             if btn.action == "auto" then
-                _battleState.autoMode = not (_battleState.autoMode ~= false)
-                writeProbe("[battle-ui] auto toggle=" .. tostring(_battleState.autoMode))
+                battleState.autoMode = not (battleState.autoMode ~= false)
+                writeProbe("[battle-ui] auto toggle=" .. tostring(battleState.autoMode))
                 return true
             end
 
             if currentPhase ~= "select_command" then return true end
 
             if btn.action == "attack" then
-                submitAutoBattleCommand(ctrl)
+                love_game_entry.submitAutoBattleCommand(ctrl)
                 writeProbe("[battle-ui] manual attack via command API")
             elseif btn.action == "flee" then
                 local cmd = _battleCommandAPI.createFleeCommand()
@@ -3391,7 +2974,7 @@ local function handleBattleActionClick(x, y, ctrl)
                 pcall(function() rawget(_G, "发送数据")(5505, {}) end)
                 writeProbe("[battle-ui] open summon")
             elseif btn.action == "protect" then
-                submitAutoBattleCommand(ctrl)
+                love_game_entry.submitAutoBattleCommand(ctrl)
                 writeProbe("[battle-ui] protect (fallback to attack)")
             end
             return true
@@ -3400,8 +2983,10 @@ local function handleBattleActionClick(x, y, ctrl)
     return false
 end
 
-local function startMinimalBattle(ctrl, source)
-    if _battleState then
+function love_game_entry.startMinimalBattle(ctrl, source)
+    local battleState = _stateRuntime.getBattleState()
+    _battleState = battleState
+    if battleState then
         return
     end
     local role = type(ctrl.队伍) == "table" and ctrl.队伍[1] or {}
@@ -3421,7 +3006,7 @@ local function startMinimalBattle(ctrl, source)
     if heroMaxHp == nil or heroMaxHp <= 0 then
         heroMaxHp = heroHp > 0 and heroHp or 520
     end
-    _battleState = {
+    _setBattleState({
         timer = 0,
         phase = "intro",
         round = 1,
@@ -3437,7 +3022,7 @@ local function startMinimalBattle(ctrl, source)
             maxHp = 360,
         },
         log = {},
-    }
+    })
     ctrl.战斗中 = true
     -- M27: 暂停BGM, 播放战斗音乐
     writeProbe("[battle-minimal] entered source=" .. tostring(source or "manual")
@@ -3446,26 +3031,26 @@ local function startMinimalBattle(ctrl, source)
     if stopCurrentMapBgm then stopCurrentMapBgm() end
     pauseBGM()
     playBattleBGM()
-    appendBattleLog(_battleState, "进入战斗 source=" .. tostring(source or "manual"))
+    love_game_entry.appendBattleLog(_battleState, "进入战斗 source=" .. tostring(source or "manual"))
 end
 
 startBattle = function(ctrl, source)
-    local ok, err = startRealBattle(ctrl, source)
+    local ok, err = love_game_entry.startRealBattle(ctrl, source)
     if ok then
         return
     end
     writeProbe("[battle] fallback to minimal battle because real battle failed: " .. tostring(err))
-    startMinimalBattle(ctrl, source)
+    love_game_entry.startMinimalBattle(ctrl, source)
 end
 
-local function finishMinimalBattle(ctrl)
+function love_game_entry.finishMinimalBattle(ctrl)
     if not _battleState then
         return
     end
-    finishBattleSession(ctrl, "minimal")
+    love_game_entry.finishBattleSession(ctrl, "minimal")
 end
 
-local function updateMinimalBattle(dt, ctrl)
+function love_game_entry.updateMinimalBattle(dt, ctrl)
     if not _battleState then
         return
     end
@@ -3473,22 +3058,22 @@ local function updateMinimalBattle(dt, ctrl)
     state.timer = state.timer + dt
     if state.phase == "intro" and state.timer >= 1.0 then
         state.enemy.hp = math.max(0, state.enemy.hp - 140)
-        appendBattleLog(state, state.hero.name .. " 施放横扫, 对 " .. state.enemy.name .. " 造成 140 伤害")
+        love_game_entry.appendBattleLog(state, state.hero.name .. " 施放横扫, 对 " .. state.enemy.name .. " 造成 140 伤害")
         state.phase = "counter"
         state.timer = 0
         state.round = 2
     elseif state.phase == "counter" and state.timer >= 1.0 then
         state.hero.hp = math.max(0, state.hero.hp - 60)
-        appendBattleLog(state, state.enemy.name .. " 反击, 对 " .. state.hero.name .. " 造成 60 伤害")
+        love_game_entry.appendBattleLog(state, state.enemy.name .. " 反击, 对 " .. state.hero.name .. " 造成 60 伤害")
         state.phase = "finish"
         state.timer = 0
     elseif state.phase == "finish" and state.timer >= 1.0 then
         state.enemy.hp = 0
-        appendBattleLog(state, state.hero.name .. " 完成收尾攻击, 战斗胜利")
+        love_game_entry.appendBattleLog(state, state.hero.name .. " 完成收尾攻击, 战斗胜利")
         state.phase = "return"
         state.timer = 0
     elseif state.phase == "return" and state.timer >= 1.2 then
-        finishMinimalBattle(ctrl)
+        love_game_entry.finishMinimalBattle(ctrl)
     end
 end
 
@@ -3502,163 +3087,35 @@ end
 -- M27: BGM / 战斗音乐管理
 -- 使用显式赋值绑定到第20行的 local 前置声明, 同时暴露为全局以防外部引用
 playBGM = function(bgmPathOverride)
-    if validationMode then return end
-    local bgmPath = type(bgmPathOverride) == "string" and bgmPathOverride ~= "" and bgmPathOverride or _resolveMapBgmPath()
-    if _bgmSource then
-        if _bgmPath == bgmPath then
-            local status = nil
-            if type(_bgmSource.getStatus) == "function" then
-                pcall(function()
-                    status = _bgmSource:getStatus()
-                end)
-            end
-            if status == nil or tostring(status) ~= "playing" then
-                pcall(function() _bgmSource:play() end)
-            end
-            return
-        end
-        pcall(function() _bgmSource:stop() end)
-        _bgmSource = nil
-    end
-    local ok, src = pcall(function()
-        return love.audio.newSource(bgmPath, "stream")
-    end)
-    if ok and src then
-        src:setLooping(true)
-        src:setVolume(0.5)
-        src:play()
-        _bgmSource = src
-        _bgmPath = bgmPath
-        writeProbe("[audio] BGM 开始播放: " .. tostring(bgmPath))
-    else
-        writeProbe("[audio] BGM 加载失败: " .. tostring(bgmPath) .. " / " .. tostring(src))
-    end
+    _audioRuntime.playBGM(bgmPathOverride)
 end
 
 stopBGM = function()
-    if _bgmSource then
-        pcall(function() _bgmSource:stop() end)
-        _bgmSource = nil
-        _bgmPath = nil
-        writeProbe("[audio] BGM 停止")
-    end
+    _audioRuntime.stopBGM()
 end
 
 pauseBGM = function()
-    if _bgmSource then
-        pcall(function() _bgmSource:pause() end)
-    end
+    _audioRuntime.pauseBGM()
 end
 
 resumeBGM = function()
-    if _bgmSource then
-        pcall(function() _bgmSource:play() end)
-    end
+    _audioRuntime.resumeBGM()
 end
 
 playBattleBGM = function()
-    if validationMode then return end
-    if _battleBgmSource then return end
-    local ok, src = pcall(function()
-        return love.audio.newSource("wdf/audio/战斗音乐1.mp3", "stream")
-    end)
-    if ok and src then
-        src:setLooping(true)
-        src:setVolume(0.5)
-        src:play()
-        _battleBgmSource = src
-        writeProbe("[audio] 战斗BGM 开始播放")
-    end
+    _audioRuntime.playBattleBGM()
 end
 
 stopBattleBGM = function()
-    if _battleBgmSource then
-        pcall(function() _battleBgmSource:stop() end)
-        _battleBgmSource = nil
-    end
+    _audioRuntime.stopBattleBGM()
 end
 
 stopCurrentMapBgm = function()
-    local ctrlObj = rawget(_G, "tp")
-    if type(ctrlObj) ~= "table" or type(ctrlObj.音乐) ~= "table" then
-        return false
-    end
-    if type(ctrlObj.音乐.停止) == "function" then
-        pcall(ctrlObj.音乐.停止, ctrlObj.音乐)
-    elseif type(ctrlObj.音乐.stop) == "function" then
-        pcall(ctrlObj.音乐.stop, ctrlObj.音乐)
-    end
-    return true
+    return _audioRuntime.stopCurrentMapBgm()
 end
 
 restartCurrentMapBgm = function()
-    local ctrlObj = rawget(_G, "tp")
-    if type(ctrlObj) ~= "table" then
-        writeProbe("[audio] map bgm restart skipped: tp missing")
-        return false
-    end
-    local musicPath = nil
-    if type(_bgmPath) == "string" and _bgmPath ~= "" then
-        musicPath = _bgmPath
-    else
-        local musicName = nil
-        if type(BGM) == "function" then
-            local ok, result = pcall(BGM, ctrlObj.当前地图)
-            if ok and type(result) == "string" and result ~= "" then
-                musicName = result
-            end
-        end
-        if not musicName then
-            musicName = "主题"
-        end
-        musicPath = wdf配置 .. "/Audio/" .. musicName .. ".mp3"
-    end
-    if type(ctrlObj.音乐) == "table" then
-        if type(ctrlObj.音乐.停止) == "function" then
-            pcall(ctrlObj.音乐.停止, ctrlObj.音乐)
-        elseif type(ctrlObj.音乐.stop) == "function" then
-            pcall(ctrlObj.音乐.stop, ctrlObj.音乐)
-        end
-        ctrlObj.音乐 = nil
-    end
-    writeProbe("[audio] map bgm restart begin: map=" .. tostring(ctrlObj.当前地图)
-        .. " musicPath=" .. tostring(musicPath)
-        .. " hasMusic=" .. tostring(type(ctrlObj.音乐) == "table")
-        .. " musicOn=" .. tostring(ctrlObj.音乐开启)
-        .. " volume=" .. tostring(游戏音量))
-    if type(playBGM) == "function" then
-        local ok, err = pcall(playBGM, musicPath)
-        if not ok then
-            writeProbe("[audio] map bgm restart via playBGM failed: " .. tostring(err))
-            return false
-        end
-        writeProbe("[audio] map bgm restarted: " .. tostring(musicPath))
-        return true
-    end
-    if type(ctrlObj.资源) ~= "table" or type(ctrlObj.资源.载入) ~= "function" then
-        writeProbe("[audio] map bgm restart skipped: resource loader missing")
-        return false
-    end
-    local ok, source = pcall(ctrlObj.资源.载入, ctrlObj.资源, musicPath, "音乐", nil, ctrlObj.音量)
-    if not ok or source == nil then
-        writeProbe("[audio] map bgm reload failed: " .. tostring(musicPath))
-        return false
-    end
-    ctrlObj.音乐 = source
-    if type(ctrlObj.音乐.置音量) == "function" then
-        pcall(ctrlObj.音乐.置音量, ctrlObj.音乐, 游戏音量)
-    elseif type(ctrlObj.音乐.setVolume) == "function" then
-        pcall(ctrlObj.音乐.setVolume, ctrlObj.音乐, 游戏音量)
-    end
-    if ctrlObj.音乐开启 and 游戏音量 > 0 then
-        if type(ctrlObj.音乐.播放) == "function" then
-            pcall(ctrlObj.音乐.播放, ctrlObj.音乐, true)
-        elseif type(ctrlObj.音乐.play) == "function" then
-            pcall(ctrlObj.音乐.play, ctrlObj.音乐, true)
-        end
-    end
-    writeProbe("[audio] map bgm restarted: " .. tostring(musicPath))
-    return true
+    return _audioRuntime.restartCurrentMapBgm()
 end
 
 -- 同时暴露为全局, 确保跨模块调用和闭包捕获均可达
@@ -3673,10 +3130,8 @@ rawset(_G, "restartCurrentMapBgm", restartCurrentMapBgm)
 
 function love_game_entry.load()
     writeProbe("[love_game_entry] load 开始 validationMode=" .. tostring(validationMode))
-    _enforceSoftwareCursorOnly()
-    _mapTransition = nil
-    love_game_entry._pendingMapTransfer = nil
-    rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", 0)
+    love_game_entry._enforceSoftwareCursorOnly()
+    _mapTransferRuntime.reset()
 
     -- 1. 加载全局配置 (全局变量、颜色常量、系统参数等)
     require("script/global/global_config")
@@ -3741,7 +3196,7 @@ function love_game_entry.load()
     local mainControllerClass = require("script/global/main_controller")
 
     -- 7. 创建窗口 (必须在主控初始化前创建, 因为主控依赖引擎尺寸)
-    引擎.创建(LOVE_WINDOW_BASE_TITLE, 1024, 720, 60, true)
+    引擎.创建(C.LOVE_WINDOW_BASE_TITLE, 1024, 720, 60, true)
 
     -- 8. 注入单机流程适配器 (客户端 stub 等)
     local flow_adapter = require("script.bootstrap.love_flow_adapter")
@@ -3846,7 +3301,7 @@ function love_game_entry.load()
         return saved
     end)
 
-    refreshLoveWindowTitle(controller)
+    love_game_entry.refreshLoveWindowTitle(controller)
     writeProbe("[love_game_entry] load 完成, 进程=" .. tostring(controller.进程))
 end
 
@@ -3913,7 +3368,7 @@ function love_game_entry._pushLiveChatBubble(text)
     end
 end
 
-local function _ensureProc4Shout(ctrl)
+function love_game_entry._ensureProc4Shout(ctrl)
     if type(ctrl.喊话) == "table" and rawget(ctrl.喊话, "_isLove2dShout") then
         return
     end
@@ -3944,7 +3399,7 @@ local function _ensureProc4Shout(ctrl)
     end
 end
 
-local function _ensureProc4MessageBox(ctrl)
+function love_game_entry._ensureProc4MessageBox(ctrl)
     if type(ctrl) ~= "table" or tonumber(ctrl.进程 or 0) ~= 4 then
         return
     end
@@ -3990,7 +3445,7 @@ local function _ensureProc4MessageBox(ctrl)
     end
 end
 
-local function _isChatInputAreaHit(x, y)
+function love_game_entry._isChatInputAreaHit(x, y)
     local gy = tonumber(rawget(_G, "全局游戏y差") or 0) or 0
     local top = 575 + 20 + gy
     local bottom = top + 26
@@ -4007,7 +3462,7 @@ function love_game_entry._isProc4ChatHit(ctrl, x, y)
             end
         end
     end
-    return _isChatInputAreaHit(x, y)
+    return love_game_entry._isChatInputAreaHit(x, y)
 end
 
 function love_game_entry._clearProc4ChatFocus(ctrl)
@@ -4033,11 +3488,16 @@ function love_game_entry._clearProc4ChatFocus(ctrl)
 end
 
 function love_game_entry.update(dt)
-    _enforceSoftwareCursorOnly()
+    love_game_entry._enforceSoftwareCursorOnly()
+    _mapState = _stateRuntime.getMapState()
+    _battleState = _stateRuntime.getBattleState()
+    _dialogState = _stateRuntime.getDialogState()
+    _battleSettlement = _stateRuntime.getBattleSettlement()
+    _mapTransition = _stateRuntime.getMapTransition()
     rawset(_G, "全局dt", dt)
     local ctrl = rawget(_G, "tp")
     if not ctrl then return end
-    refreshLoveWindowTitle(ctrl)
+    love_game_entry.refreshLoveWindowTitle(ctrl)
 
     local proc = ctrl.进程
 
@@ -4111,7 +3571,7 @@ function love_game_entry.update(dt)
             local MAP = require("script/resources/MAP")
             local SpriteClass = require("script/resources/love_sprite_class")
             local mapId = normalizeMapId(ctrl.当前地图)
-            local sceneFileMapId = resolveSceneFileMapId(mapId)
+            local sceneFileMapId = love_game_entry.resolveSceneFileMapId(mapId)
             -- 检查文件是否存在, 不存在则用 1208
             local sceneFile = "wdf/scene/" .. sceneFileMapId .. ".map"
             if not love.filesystem.getInfo(sceneFile) then
@@ -4133,7 +3593,7 @@ function love_game_entry.update(dt)
             else
                 writeProbe("[map-collision] path file astar active for sceneFileMapId=" .. tostring(sceneFileMapId))
             end
-            _mapState = {
+            _setMapState({
                 map    = m,
                 sprite = SpriteClass(),
                 cols   = m.MapColNum,
@@ -4149,7 +3609,9 @@ function love_game_entry.update(dt)
                 currentPlayerAction = "静立",
                 playerDirection = 0,
                 clickEffects = {},
-            }
+            })
+            local loadedMapState = _stateRuntime.getMapState()
+            _mapState = loadedMapState
             writeProbe("[map] loaded " .. sceneFile
                 .. " logicalMapId=" .. tostring(mapId)
                 .. " sceneFileMapId=" .. tostring(sceneFileMapId)
@@ -4179,53 +3641,58 @@ function love_game_entry.update(dt)
                 .. " tiles, valid=" .. validCount)
 
             -- M24: 加载 NPC
-            _mapState.npcs = loadMapNPCs(mapId)
-            writeProbe("[map] NPCs loaded: " .. #_mapState.npcs)
+            loadedMapState.npcs = loadMapNPCs(mapId)
+            writeProbe("[map] NPCs loaded: " .. #loadedMapState.npcs)
 
-            _mapState.teleports = loadMapTeleports(mapId)
-            writeProbe("[map] teleports loaded: " .. #_mapState.teleports)
+            loadedMapState.teleports = loadMapTeleports(mapId)
+            writeProbe("[map] teleports loaded: " .. #loadedMapState.teleports)
 
             -- M24: 加载遮罩 (延迟到渲染时, 避免阻塞地图加载)
             local rawMaskCount = tonumber(m.MaskNum) or 0
             if rawMaskCount < 0 or rawMaskCount > 500 then rawMaskCount = 0 end
-            _mapState.maskCount = rawMaskCount
-            _mapState.masks = {}
-            writeProbe("[map] maskCount=" .. _mapState.maskCount .. " (lazy load)")
+            loadedMapState.maskCount = rawMaskCount
+            loadedMapState.masks = {}
+            writeProbe("[map] maskCount=" .. loadedMapState.maskCount .. " (lazy load)")
 
             -- M27: 进入地图后启动 BGM
             playBGM()
         end)
         if not ok then
-            _mapState = false  -- 防止重复尝试
+            _setMapState(false)  -- 防止重复尝试
             writeProbe("[map] load FAILED: " .. tostring(err))
         end
     end
 
+    local proc4MapState = proc == 4 and _stateRuntime.getMapState() or _mapState
+    local proc4BattleState = proc == 4 and _stateRuntime.getBattleState() or _battleState
+    local proc4DialogState = proc == 4 and _stateRuntime.getDialogState() or _dialogState
+    local proc4BattleSettlement = proc == 4 and _stateRuntime.getBattleSettlement() or _battleSettlement
+
     if proc == 4 then
         _updateMapTransition(dt, ctrl)
-        _ensureProc4MessageBox(ctrl)
-        _ensureProc4Shout(ctrl)
-        if type(_mapState) == "table" and type(_mapState.npcs) == "table" then
+        love_game_entry._ensureProc4MessageBox(ctrl)
+        love_game_entry._ensureProc4Shout(ctrl)
+        if type(proc4MapState) == "table" and type(proc4MapState.npcs) == "table" then
             local now = love.timer.getTime() or 0
-            for i = 1, #_mapState.npcs do
-                local npc = _mapState.npcs[i]
+            for i = 1, #proc4MapState.npcs do
+                local npc = proc4MapState.npcs[i]
                 if type(npc) == "table" and npc.自主游走 == true then
-                    updateTurtleWanderNpc(npc, _mapState, now)
+                    love_game_entry.updateTurtleWanderNpc(npc, proc4MapState, now)
                 end
             end
         end
     end
 
     -- M24: 坐标同步 → 遇怪
-    if proc == 4 and _useLegacyProc4Flow() and _mapState and type(_mapState) == "table" and not _battleState and not _dialogState then
+    if proc == 4 and love_game_entry._useLegacyProc4Flow() and proc4MapState and type(proc4MapState) == "table" and not proc4BattleState and not proc4DialogState then
         love_game_entry._encounterSyncTimer = (love_game_entry._encounterSyncTimer or 0) + dt
         if love_game_entry._encounterSyncTimer >= 0.5 then
             love_game_entry._encounterSyncTimer = 0
             local service = getSinglePlayerService()
             if service and type(service.分发器) == "table" and type(service.分发器.处理客户端请求) == "function" then
                 local syncOk, syncResult = pcall(service.分发器.处理客户端请求, service.分发器, 1001, {
-                    x = math.floor(_mapState.camX),
-                    y = math.floor(_mapState.camY),
+                    x = math.floor(proc4MapState.camX),
+                    y = math.floor(proc4MapState.camY),
                 })
                 if syncOk and type(syncResult) == "table" then
                     -- 检查回包中是否包含战斗触发 (序号 5501 = 战斗开始)
@@ -4247,19 +3714,19 @@ function love_game_entry.update(dt)
         end
     end
 
-    if proc == 4 and _battleState then
-        if _battleState.mode == "real" then
-            updateRealBattle(dt, ctrl)
+    if proc == 4 and proc4BattleState then
+        if proc4BattleState.mode == "real" then
+            love_game_entry.updateRealBattle(dt, ctrl)
         else
-            updateMinimalBattle(dt, ctrl)
+            love_game_entry.updateMinimalBattle(dt, ctrl)
         end
-    elseif proc == 4 and _battleSettlement then
+    elseif proc == 4 and proc4BattleSettlement then
         -- M25: 结算画面自动消失
-        _battleSettlement.timer = (_battleSettlement.timer or 0) + dt
-        if _battleSettlement.timer >= 8.0 then
-            _battleSettlement = nil
+        proc4BattleSettlement.timer = (proc4BattleSettlement.timer or 0) + dt
+        if proc4BattleSettlement.timer >= 8.0 then
+            _setBattleSettlement(nil)
         end
-    elseif proc == 4 and validationMode and _mapState and type(_mapState) == "table" then
+    elseif proc == 4 and validationMode and proc4MapState and type(proc4MapState) == "table" then
         love_game_entry._validationBattleClock = (love_game_entry._validationBattleClock or 0) + dt
         if love_game_entry._validationBattleClock >= 2.0 and not love_game_entry._validationBattleStarted then
             love_game_entry._validationBattleStarted = true
@@ -4267,19 +3734,19 @@ function love_game_entry.update(dt)
         end
     end
 
-    if proc == 4 and _mapState and type(_mapState) == "table" then
-        local activeAction = _resolvePlayerAction()
-        local activeAnim = _mapState.playerAnims and _mapState.playerAnims[activeAction]
+    if proc == 4 and proc4MapState and type(proc4MapState) == "table" then
+        local activeAction = love_game_entry._resolvePlayerAction()
+        local activeAnim = proc4MapState.playerAnims and proc4MapState.playerAnims[activeAction]
         if activeAnim and type(activeAnim.更新) == "function" then
             pcall(activeAnim.更新, activeAnim, dt)
         end
-        _updateMapClickEffects(_mapState, dt)
-        _updateQuickRecoverEffects(dt)
-        _updateQuickRecoverAudio()
-        _updateDonghaiFishingVillageRandomBattle(ctrl, dt)
-        if type(_mapState.npcs) == "table" then
-            for i = 1, #_mapState.npcs do
-                local npc = _mapState.npcs[i]
+        love_game_entry._updateMapClickEffects(proc4MapState, dt)
+        love_game_entry._updateQuickRecoverEffects(dt)
+        love_game_entry._updateQuickRecoverAudio()
+        love_game_entry._updateDonghaiFishingVillageRandomBattle(ctrl, dt)
+        if type(proc4MapState.npcs) == "table" then
+            for i = 1, #proc4MapState.npcs do
+                local npc = proc4MapState.npcs[i]
                 if type(npc) == "table" and npc.anim and type(npc.anim.更新) == "function" then
                     pcall(npc.anim.更新, npc.anim, dt)
                 end
@@ -4291,17 +3758,17 @@ function love_game_entry.update(dt)
             end
         end
         local cooldownUntil = tonumber(rawget(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL") or love_game_entry._teleportCooldownUntil or 0) or 0
-        if not _battleState and not _dialogState and type(_mapState.teleports) == "table" and (love.timer.getTime() or 0) >= cooldownUntil then
-            for i = 1, #_mapState.teleports do
-                local tpPoint = _mapState.teleports[i]
+        if not proc4BattleState and not proc4DialogState and type(proc4MapState.teleports) == "table" and (love.timer.getTime() or 0) >= cooldownUntil then
+            for i = 1, #proc4MapState.teleports do
+                local tpPoint = proc4MapState.teleports[i]
                 if type(tpPoint) == "table" and tpPoint.visible ~= false then
-                    local dx = (_mapState.camX or 0) - (tpPoint.x or 0)
-                    local dy = (_mapState.camY or 0) - (tpPoint.y or 0)
+                    local dx = (proc4MapState.camX or 0) - (tpPoint.x or 0)
+                    local dy = (proc4MapState.camY or 0) - (tpPoint.y or 0)
                     if dx * dx + dy * dy < 800 * 800 then
-                        local insideX = (_mapState.camX or 0) >= (tpPoint.x or 0) - 26 and (_mapState.camX or 0) <= (tpPoint.x or 0) + 44
-                        local insideY = (_mapState.camY or 0) >= (tpPoint.y or 0) - 9 and (_mapState.camY or 0) <= (tpPoint.y or 0) + 45
+                        local insideX = (proc4MapState.camX or 0) >= (tpPoint.x or 0) - 26 and (proc4MapState.camX or 0) <= (tpPoint.x or 0) + 44
+                        local insideY = (proc4MapState.camY or 0) >= (tpPoint.y or 0) - 9 and (proc4MapState.camY or 0) <= (tpPoint.y or 0) + 45
                         if insideX and insideY and _requestTeleportByPoint(tpPoint) then
-                            _clearMapMoveState(_mapState)
+                            love_game_entry._clearMapMoveState(proc4MapState)
                             break
                         end
                     end
@@ -4320,45 +3787,45 @@ function love_game_entry.update(dt)
     end
 
     -- Phase 9: 鼠标点击移动
-    if proc == 4 and _mapState and type(_mapState) == "table" and not _battleState then
+    if proc == 4 and proc4MapState and type(proc4MapState) == "table" and not proc4BattleState then
         -- 鼠标点击移动: 角色平滑移动到目标位置
-        if _hasMoveTarget(_mapState) then
-            local dx = _mapState.moveTargetX - _mapState.camX
-            local dy = _mapState.moveTargetY - _mapState.camY
+        if love_game_entry._hasMoveTarget(proc4MapState) then
+            local dx = proc4MapState.moveTargetX - proc4MapState.camX
+            local dy = proc4MapState.moveTargetY - proc4MapState.camY
             local dist = math.sqrt(dx * dx + dy * dy)
             if dist < 4 then
-                _mapState.camX = _mapState.moveTargetX
-                _mapState.camY = _mapState.moveTargetY
-                if type(_mapState.movePath) == "table" and #_mapState.movePath > 0 then
-                    table.remove(_mapState.movePath, 1)
-                    if not _primeMapMoveTarget(_mapState) then
-                        _clearMapMoveState(_mapState)
+                proc4MapState.camX = proc4MapState.moveTargetX
+                proc4MapState.camY = proc4MapState.moveTargetY
+                if type(proc4MapState.movePath) == "table" and #proc4MapState.movePath > 0 then
+                    table.remove(proc4MapState.movePath, 1)
+                    if not love_game_entry._primeMapMoveTarget(proc4MapState) then
+                        love_game_entry._clearMapMoveState(proc4MapState)
                     end
                 else
-                    _clearMapMoveState(_mapState)
+                    love_game_entry._clearMapMoveState(proc4MapState)
                 end
             else
-                local direction = _resolvePlayerDirection(dx, dy)
-                if direction ~= _mapState.playerDirection then
-                    _mapState.playerDirection = direction
-                    _setPlayerAnimationDirection(_mapState.playerAnims, direction)
+                local direction = love_game_entry._resolvePlayerDirection(dx, dy)
+                if direction ~= proc4MapState.playerDirection then
+                    proc4MapState.playerDirection = direction
+                    love_game_entry._setPlayerAnimationDirection(proc4MapState.playerAnims, direction)
                 end
-                local targetSpeed = tonumber(_mapState.moveTargetSpeed or 220) or 220
+                local targetSpeed = tonumber(proc4MapState.moveTargetSpeed or 220) or 220
                 local moveSpeed = math.min(targetSpeed * dt, dist)
-                _mapState.camX = _mapState.camX + dx / dist * moveSpeed
-                _mapState.camY = _mapState.camY + dy / dist * moveSpeed
+                proc4MapState.camX = proc4MapState.camX + dx / dist * moveSpeed
+                proc4MapState.camY = proc4MapState.camY + dy / dist * moveSpeed
             end
         end
         -- 边界约束
-        if _mapState.camX < 0 then _mapState.camX = 0 end
-        if _mapState.camY < 0 then _mapState.camY = 0 end
-        if _mapState.camX > _mapState.width  then _mapState.camX = _mapState.width end
-        if _mapState.camY > _mapState.height then _mapState.camY = _mapState.height end
-        _syncControlledRolePosition(ctrl, _mapState)
+        if proc4MapState.camX < 0 then proc4MapState.camX = 0 end
+        if proc4MapState.camY < 0 then proc4MapState.camY = 0 end
+        if proc4MapState.camX > proc4MapState.width  then proc4MapState.camX = proc4MapState.width end
+        if proc4MapState.camY > proc4MapState.height then proc4MapState.camY = proc4MapState.height end
+        love_game_entry._syncControlledRolePosition(ctrl, proc4MapState)
     end
 
     -- M26: 自动保存 (每 120 秒, 仅在主场景且无战斗时)
-    if proc == 4 and not _battleState and not validationMode then
+    if proc == 4 and not proc4BattleState and not validationMode then
         love_game_entry._autoSaveTimer = (love_game_entry._autoSaveTimer or 0) + dt
         if love_game_entry._autoSaveTimer >= 120.0 then
             love_game_entry._autoSaveTimer = 0
@@ -4383,13 +3850,13 @@ function love_game_entry.update(dt)
                 end
             end
             -- 同步坐标
-            if _mapState and type(_mapState) == "table" then
+            if proc4MapState and type(proc4MapState) == "table" then
                 if type(ctrl.队伍) == "table" and type(ctrl.队伍[1]) == "table" then
                     local role = ctrl.队伍[1]
                     role.地图数据 = type(role.地图数据) == "table" and role.地图数据 or {}
-                    role.地图数据.编号 = _mapState.mapId or ctrl.当前地图
-                    role.地图数据.x = math.floor(_mapState.camX)
-                    role.地图数据.y = math.floor(_mapState.camY)
+                    role.地图数据.编号 = proc4MapState.mapId or ctrl.当前地图
+                    role.地图数据.x = math.floor(proc4MapState.camX)
+                    role.地图数据.y = math.floor(proc4MapState.camY)
                 end
             end
             -- 执行保存 (重置 flag 以允许再次保存)
@@ -4409,7 +3876,12 @@ function love_game_entry.update(dt)
 end
 
 function love_game_entry.draw()
-    _enforceSoftwareCursorOnly()
+    love_game_entry._enforceSoftwareCursorOnly()
+    _mapState = _stateRuntime.getMapState()
+    _battleState = _stateRuntime.getBattleState()
+    _dialogState = _stateRuntime.getDialogState()
+    _battleSettlement = _stateRuntime.getBattleSettlement()
+    _mapTransition = _stateRuntime.getMapTransition()
     local ctrl = rawget(_G, "tp")
     if not ctrl then return end
 
@@ -4422,13 +3894,17 @@ function love_game_entry.draw()
     end
 
     local proc = ctrl.进程 or 0
+    local drawMapState = proc == 4 and _stateRuntime.getMapState() or _mapState
+    local drawBattleState = proc == 4 and _stateRuntime.getBattleState() or _battleState
+    local drawDialogState = proc == 4 and _stateRuntime.getDialogState() or _dialogState
+    local drawBattleSettlement = proc == 4 and _stateRuntime.getBattleSettlement() or _battleSettlement
 
     if proc == 1 then
         love_game_entry._drawTitleSplashImage()
     end
 
     -- 进程4始终先画地图底层，避免 GGE UI 渲染成功但未输出场景底图导致黑屏
-    if proc == 4 and not _battleState and not _battleSettlement and _mapState and type(_mapState) == "table" then
+    if proc == 4 and not drawBattleState and not drawBattleSettlement and drawMapState and type(drawMapState) == "table" then
         local mapOk, mapErr = pcall(love_game_entry._drawMap, ctrl)
         if not mapOk and not love_game_entry._mapDrawErrLogged then
             love_game_entry._mapDrawErrLogged = true
@@ -4441,12 +3917,12 @@ function love_game_entry.draw()
         love_game_entry._drawFallback(ctrl)
     end
 
-    local skipProc4LegacySceneDraw = proc == 4 and love_game_entry._proc4GgeReady and not _battleState and not _battleSettlement and _mapState and type(_mapState) == "table"
+    local skipProc4LegacySceneDraw = proc == 4 and love_game_entry._proc4GgeReady and not drawBattleState and not drawBattleSettlement and drawMapState and type(drawMapState) == "table"
 
     -- 尝试 ctrl.显示 渲染真实 bootstrap 模块
     local drawOk = false
     if type(ctrl.显示) == "function" and not skipProc4LegacySceneDraw then
-        _enforceSceneNormalCursor(ctrl)
+        love_game_entry._enforceSceneNormalCursor(ctrl)
         local mx, my = 0, 0
         if 引擎 and 引擎.取鼠标坐标 then
             mx, my = 引擎.取鼠标坐标()
@@ -4473,22 +3949,22 @@ function love_game_entry.draw()
         -- 进程4必须有可见渲染，避免 ctrl.显示 成功但场景为空时黑屏
         if not love_game_entry._proc4DrawLogged then
             love_game_entry._proc4DrawLogged = true
-            writeProbe("[draw] 进程4 可见渲染路径, ctrl显示=" .. tostring(drawOk) .. " _mapState=" .. type(_mapState))
+            writeProbe("[draw] 进程4 可见渲染路径, ctrl显示=" .. tostring(drawOk) .. " _mapState=" .. type(drawMapState))
         end
-        if drawOk and love_game_entry._proc4GgeReady and not _battleState and not _battleSettlement then
-            if _mapState and type(_mapState) == "table" then
+        if drawOk and love_game_entry._proc4GgeReady and not drawBattleState and not drawBattleSettlement then
+            if drawMapState and type(drawMapState) == "table" then
                 local sw = love.graphics.getWidth()
-                _drawTopBattleEntryButton(sw)
+                love_game_entry._drawTopBattleEntryButton(sw)
             end
-        elseif _battleState then
+        elseif drawBattleState then
             love_game_entry._drawBattle(ctrl)
-        elseif _battleSettlement then
+        elseif drawBattleSettlement then
             -- M25: 战斗结束后显示结算画面 (在地图背景上)
-            if _mapState and type(_mapState) == "table" then
+            if drawMapState and type(drawMapState) == "table" then
                 pcall(love_game_entry._drawMap, ctrl)
             end
-            drawBattleSettlement()
-        elseif _mapState and type(_mapState) == "table" then
+            love_game_entry.drawBattleSettlement()
+        elseif drawMapState and type(drawMapState) == "table" then
             local mapOk, mapErr = pcall(love_game_entry._drawMap, ctrl)
             if not mapOk and not love_game_entry._mapDrawErrLogged then
                 love_game_entry._mapDrawErrLogged = true
@@ -4498,7 +3974,7 @@ function love_game_entry.draw()
             -- 地图尚未加载: 显示等待文字
             love_game_entry._drawFallback(ctrl)
         end
-        if _dialogState then
+        if drawDialogState then
             pcall(love_game_entry._drawDialog, ctrl)
         end
         love_game_entry._drawMapHud(ctrl)
@@ -4552,7 +4028,7 @@ function love_game_entry.draw()
         pcall(ctrl.鼠标.显示, ctrl.鼠标, rawget(_G, "全局dt") or 0, mx, my)
     end
 
-    _enforceSoftwareCursorOnly()
+    love_game_entry._enforceSoftwareCursorOnly()
 end
 
 function love_game_entry._drawNoticePanel(ctrl)
@@ -4597,7 +4073,7 @@ end
 
 function love_game_entry._drawTitleSplashImage()
     if love_game_entry._titleSplashImage == nil then
-        local splashPath = _pickRandomTitleSplashPath()
+        local splashPath = love_game_entry._pickRandomTitleSplashPath()
         if love.filesystem.getInfo(splashPath) then
             local ok, image = pcall(love.graphics.newImage, splashPath)
             if ok then
@@ -4867,7 +4343,7 @@ _calcCamera = function(m)
 end
 
 -- Sprint 4: 视口瓦片范围
-local function _calcTileRange(offsetX, offsetY, sw, sh, cols, rows)
+function love_game_entry._calcTileRange(offsetX, offsetY, sw, sh, cols, rows)
     local startCol = math.max(0, math.floor(-offsetX / 320))
     local endCol   = math.min(cols - 1, math.floor((-offsetX + sw) / 320))
     local startRow = math.max(0, math.floor(-offsetY / 240))
@@ -4876,8 +4352,8 @@ local function _calcTileRange(offsetX, offsetY, sw, sh, cols, rows)
 end
 
 -- Sprint 4 Layer 1: 地表瓦片
-local function _drawLayerGround(m, offsetX, offsetY, sw, sh)
-    local startCol, endCol, startRow, endRow = _calcTileRange(offsetX, offsetY, sw, sh, m.cols, m.rows)
+function love_game_entry._drawLayerGround(m, offsetX, offsetY, sw, sh)
+    local startCol, endCol, startRow, endRow = love_game_entry._calcTileRange(offsetX, offsetY, sw, sh, m.cols, m.rows)
     love.graphics.setColor(1, 1, 1, 1)
     local tilesRendered = 0
     for row = startRow, endRow do
@@ -5052,14 +4528,14 @@ local function _drawLayerGround(m, offsetX, offsetY, sw, sh)
 end
 
 -- Sprint 4 Layer 2: 角色渲染 (统一锚点: 脚底中心)
-local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
+function love_game_entry._drawLayerCharacter(ctrl, m, offsetX, offsetY)
     local charScreenX = math.floor(m.camX + offsetX)
     local charScreenY = math.floor(m.camY + offsetY)
-    _drawMapClickEffects(m, offsetX, offsetY)
+    love_game_entry._drawMapClickEffects(m, offsetX, offsetY)
     if not m.playerAnims then
         local modelName = ctrl and ctrl.队伍 and ctrl.队伍[1]
             and (ctrl.队伍[1].模型 or ctrl.队伍[1].造型 or ctrl.队伍[1].model_name)
-        m.playerAnims = _createPlayerAnimationSet(modelName, m.playerDirection or 0)
+        m.playerAnims = love_game_entry._createPlayerAnimationSet(modelName, m.playerDirection or 0)
         m.currentPlayerAction = m.currentPlayerAction or "静立"
     end
     local drawnByAnim = false
@@ -5084,9 +4560,9 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
         love.graphics.setColor(1, 1, 1, 1)
         love.graphics.circle("line", charScreenX, charScreenY - 14, 8)
     end
-    _drawQuickRecoverEffects(offsetX, offsetY)
+    love_game_entry._drawQuickRecoverEffects(offsetX, offsetY)
     -- 名称
-    local font = _getSceneOverlayFont()
+    local font = love_game_entry._getSceneOverlayFont()
     if font then
         love.graphics.setFont(font)
         local roleName = "测试玩家"
@@ -5094,7 +4570,7 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
             roleName = tostring(ctrl.队伍[1].名称)
         end
         local nameW = font:getWidth(roleName)
-        local offsetY = _getActorNameOffsetY()
+        local offsetY = love_game_entry._getActorNameOffsetY()
         local nameY = charScreenY + offsetY
         love.graphics.setColor(1, 1, 0.6, 1)
         love.graphics.print(roleName, charScreenX - nameW / 2, nameY)
@@ -5192,22 +4668,24 @@ local function _drawLayerCharacter(ctrl, m, offsetX, offsetY)
 end
 
 -- Sprint 4 Layer 3: 遮罩层
-local function _drawLayerMask(m, offsetX, offsetY, sw, sh)
-    if not _mapState.maskCount or _mapState.maskCount <= 0 or not _mapState.map then return end
+function love_game_entry._drawLayerMask(m, offsetX, offsetY, sw, sh)
+    local drawMapState = _stateRuntime.getMapState()
+    _mapState = drawMapState
+    if not drawMapState or not drawMapState.maskCount or drawMapState.maskCount <= 0 or not drawMapState.map then return end
     love.graphics.setColor(1, 1, 1, 1)
-    local maxVisibleMasks = math.min(_mapState.maskCount, 100)
+    local maxVisibleMasks = math.min(drawMapState.maskCount, 100)
     for i = 0, maxVisibleMasks - 1 do
-        if not _mapState.masks[i] then
+        if not drawMapState.masks[i] then
             local mOk, spr, mx, my = pcall(function()
-                return _mapState.map:取遮罩(i)
+                return drawMapState.map:取遮罩(i)
             end)
             if mOk and spr then
-                _mapState.masks[i] = {sprite = spr, x = mx or 0, y = my or 0}
+                drawMapState.masks[i] = {sprite = spr, x = mx or 0, y = my or 0}
             else
-                _mapState.masks[i] = false
+                drawMapState.masks[i] = false
             end
         end
-        local mask = _mapState.masks[i]
+        local mask = drawMapState.masks[i]
         if mask and mask.sprite and type(mask.sprite) == "table" and mask.sprite.显示 then
             local maskSX = mask.x + offsetX
             local maskSY = mask.y + offsetY
@@ -5219,10 +4697,12 @@ local function _drawLayerMask(m, offsetX, offsetY, sw, sh)
 end
 
 -- Sprint 4 Layer 4: NPC渲染 (统一锚点: 脚底中心)
-_drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
+function love_game_entry._drawLayerNPC(m, offsetX, offsetY, sw, sh, useAnimations)
+    local drawMapState = _stateRuntime.getMapState()
+    _mapState = drawMapState
     love_game_entry._npcScreenPositions = {}
-    local font = _getSceneOverlayFont()
-    if not _mapState.npcs or not font then return end
+    local font = love_game_entry._getSceneOverlayFont()
+    if not drawMapState or not drawMapState.npcs or not font then return end
     if useAnimations == nil then
         useAnimations = true
     end
@@ -5232,12 +4712,12 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
     end
     local npcBubbleStates = love_game_entry._npcBubbleStates or {}
     love_game_entry._npcBubbleStates = npcBubbleStates
-    for i, npc in ipairs(_mapState.npcs) do
+    for i, npc in ipairs(drawMapState.npcs) do
         local npcSX = math.floor(npc.x + offsetX)
         local npcSY = math.floor(npc.y + offsetY)
         if npcSX > -40 and npcSX < sw + 40 and npcSY > -40 and npcSY < sh + 40 then
             local hitRadius = 18
-            if tostring(npc.名称 or "") == FISHERMAN_NPC_NAME then
+            if tostring(npc.名称 or "") == C.FISHERMAN_NPC_NAME then
                 hitRadius = 30
             end
             local drawnByAnim = false
@@ -5245,14 +4725,14 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
                 local anim = nil
                 if npc.自主游走 == true then
                     if type(npc.animSet) ~= "table" then
-                        npc.animSet = loadTurtleNpcAnimationSet(npc.模型, npc.方向)
+                        npc.animSet = love_game_entry.loadTurtleNpcAnimationSet(npc.模型, npc.方向)
                     end
                     if type(npc.animSet) == "table" then
                         anim = npc._activeAnim or npc.animSet[npc._wanderAction or "静立"] or npc.animSet["静立"] or npc.animSet["行走"]
                     end
                 else
                     if not npc.anim then
-                        npc.anim = _createModelStandAnim(npc.模型, npc.方向)
+                        npc.anim = love_game_entry._createModelStandAnim(npc.模型, npc.方向)
                     end
                     anim = npc.anim
                 end
@@ -5262,14 +4742,14 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
                 end
             end
             if not drawnByAnim then
-                _drawNpcOverlayMarker(npc, i, npcSX, npcSY, font)
+                love_game_entry._drawNpcOverlayMarker(npc, i, npcSX, npcSY, font)
             else
-                local r, g, b = _getNpcOverlayColor(npc.分类)
-                _drawOverlayLabel(font, tostring(npc.名称 or ("NPC" .. tostring(i))), npcSX, npcSY + _getActorNameOffsetY(), r, g, b)
+                local r, g, b = love_game_entry._getNpcOverlayColor(npc.分类)
+                love_game_entry._drawOverlayLabel(font, tostring(npc.名称 or ("NPC" .. tostring(i))), npcSX, npcSY + love_game_entry._getActorNameOffsetY(), r, g, b)
             end
             local playerX = tonumber(m.camX) or 0
             local playerY = tonumber(m.camY) or 0
-            local bubbleProfile = getNpcBubbleProfile(npc.名称, m.mapId)
+            local bubbleProfile = love_game_entry.getNpcBubbleProfile(npc.名称, m.mapId)
             if bubbleProfile then
                 local bubbleState = npcBubbleStates[npc.名称]
                 if type(bubbleState) ~= "table" then
@@ -5278,13 +4758,13 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
                 end
                 local dx = playerX - (tonumber(npc.x) or 0)
                 local dy = playerY - (tonumber(npc.y) or 0)
-                local triggerRadius = tonumber(bubbleProfile.triggerRadius) or TURTLE_BUBBLE_TRIGGER_RADIUS
+                local triggerRadius = tonumber(bubbleProfile.triggerRadius) or C.TURTLE_BUBBLE_TRIGGER_RADIUS
                 local isNear = dx * dx + dy * dy <= triggerRadius * triggerRadius
                 local now = love.timer.getTime()
-                if updateBubbleState(bubbleState, isNear, now, bubbleProfile.visibleSeconds, bubbleProfile.hiddenSeconds, bubbleProfile.sticky) then
-                    local bubbleAlpha, bubbleLift, shouldDraw = getBubbleRenderState(bubbleState, now)
+                if love_game_entry.updateBubbleState(bubbleState, isNear, now, bubbleProfile.visibleSeconds, bubbleProfile.hiddenSeconds, bubbleProfile.sticky) then
+                    local bubbleAlpha, bubbleLift, shouldDraw = love_game_entry.getBubbleRenderState(bubbleState, now)
                     if shouldDraw then
-                        local bubbleFont = getTurtleBubbleFont()
+                        local bubbleFont = love_game_entry.getTurtleBubbleFont()
                         local bubbleLines = wrapUtf8ByCount(bubbleProfile.text, 10)
                         local maxLineWidth = 0
                         for _, line in ipairs(bubbleLines) do
@@ -5292,19 +4772,19 @@ _drawLayerNPC = function(m, offsetX, offsetY, sw, sh, useAnimations)
                         end
                         local bubbleW = math.min(math.max(maxLineWidth + 24, 120), 260)
                         local bubbleH = math.max(#bubbleLines * math.max(14, bubbleFont:getHeight()) + 16, 34)
-                        drawNpcBubble(bubbleFont, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, bubbleAlpha, bubbleLift)
+                        love_game_entry.drawNpcBubble(bubbleFont, bubbleLines, bubbleW, bubbleH, npcSX, npcSY, bubbleAlpha, bubbleLift)
                     end
                 end
             end
             love_game_entry._npcScreenPositions[i] = {x = npcSX, y = npcSY, radius = hitRadius, data = npc}
-            if tostring(npc.名称 or "") == FISHERMAN_NPC_NAME then
+            if tostring(npc.名称 or "") == C.FISHERMAN_NPC_NAME then
                 love_game_entry._npcScreenPositions[i].y = npcSY - 18
             end
         end
     end
     if not love_game_entry._npcRenderLogged then
         love_game_entry._npcRenderLogged = true
-        writeProbe("[npc] rendered " .. #_mapState.npcs .. " NPCs on map " .. m.mapId)
+        writeProbe("[npc] rendered " .. #drawMapState.npcs .. " NPCs on map " .. m.mapId)
     end
 end
 
@@ -5317,9 +4797,9 @@ _shortTeleportName = function(name)
     return text
 end
 
-local function _drawLayerTeleports(m, offsetX, offsetY, sw, sh)
+function love_game_entry._drawLayerTeleports(m, offsetX, offsetY, sw, sh)
     love_game_entry._teleportScreenPositions = {}
-    local font = _getSceneOverlayFont()
+    local font = love_game_entry._getSceneOverlayFont()
     if not m.teleports or not font then return end
 
     for index, tpPoint in ipairs(m.teleports) do
@@ -5332,7 +4812,7 @@ local function _drawLayerTeleports(m, offsetX, offsetY, sw, sh)
             local tpSX = math.floor(tpPoint.x + offsetX)
             local tpSY = math.floor(tpPoint.y + offsetY)
             if tpSX > -80 and tpSX < sw + 80 and tpSY > -80 and tpSY < sh + 80 then
-                local hitRadius = _drawTeleportOverlayMarker(tpPoint, index, tpSX, tpSY, font)
+                local hitRadius = love_game_entry._drawTeleportOverlayMarker(tpPoint, index, tpSX, tpSY, font)
 
                 love_game_entry._teleportScreenPositions[index] = {
                     x = tpSX,
@@ -5347,7 +4827,7 @@ local function _drawLayerTeleports(m, offsetX, offsetY, sw, sh)
 end
 
 -- Sprint 4 Layer 5: HUD叠加
-local function _drawLayerHUD(ctrl, m, offsetX, sw, sh)
+function love_game_entry._drawLayerHUD(ctrl, m, offsetX, sw, sh)
     love_game_entry._battleButton = nil
     if not _mapLayerState.调试面板 then
         return
@@ -5384,7 +4864,7 @@ local function _drawLayerHUD(ctrl, m, offsetX, sw, sh)
     love_game_entry._battleButton = {x = buttonX, y = buttonY, w = buttonW, h = buttonH}
 end
 
-local function _hitLegacyButton(btn, x, y, drawX, drawY)
+function love_game_entry._hitLegacyButton(btn, x, y, drawX, drawY)
     if type(btn) ~= "table" then
         return false
     end
@@ -5402,22 +4882,24 @@ local function _hitLegacyButton(btn, x, y, drawX, drawY)
     return false
 end
 
-_drawTopBattleEntryButton = function(sw)
+function love_game_entry._drawTopBattleEntryButton(sw)
     love_game_entry._battleButton = nil
 end
 
 function love_game_entry._drawMap(ctrl)
-    if not _mapState or not _mapState.map then return end
-    local m = _mapState
+    local drawMapState = _stateRuntime.getMapState()
+    _mapState = drawMapState
+    if not drawMapState or not drawMapState.map then return end
+    local m = drawMapState
     local offsetX, offsetY, sw, sh = _calcCamera(m)
 
     -- Sprint 4: 分层渲染
-    if _mapLayerState.显示地表 then _drawLayerGround(m, offsetX, offsetY, sw, sh) end
-    _drawLayerTeleports(m, offsetX, offsetY, sw, sh)
-    if _mapLayerState.显示角色 then _drawLayerCharacter(ctrl, m, offsetX, offsetY) end
-    if _mapLayerState.显示遮罩 then _drawLayerMask(m, offsetX, offsetY, sw, sh) end
-    if _mapLayerState.显示NPC then _drawLayerNPC(m, offsetX, offsetY, sw, sh, true) end
-    if _mapLayerState.显示HUD then _drawLayerHUD(ctrl, m, offsetX, sw, sh) end
+    if _mapLayerState.显示地表 then love_game_entry._drawLayerGround(m, offsetX, offsetY, sw, sh) end
+    love_game_entry._drawLayerTeleports(m, offsetX, offsetY, sw, sh)
+    if _mapLayerState.显示角色 then love_game_entry._drawLayerCharacter(ctrl, m, offsetX, offsetY) end
+    if _mapLayerState.显示遮罩 then love_game_entry._drawLayerMask(m, offsetX, offsetY, sw, sh) end
+    if _mapLayerState.显示NPC then love_game_entry._drawLayerNPC(m, offsetX, offsetY, sw, sh, true) end
+    if _mapLayerState.显示HUD then love_game_entry._drawLayerHUD(ctrl, m, offsetX, sw, sh) end
 
     -- M23: 渲染主场景窗口群
     love_game_entry._drawMainWindows(ctrl)
@@ -5530,16 +5012,20 @@ function love_game_entry._isProc4UiHit(ctrl, x, y)
 end
 
 function love_game_entry._drawMapHud(ctrl)
-    if not ctrl or ctrl.进程 ~= 4 or _battleState or _battleSettlement then
+    local drawBattleState = _stateRuntime.getBattleState()
+    local drawBattleSettlement = _stateRuntime.getBattleSettlement()
+    _battleState = drawBattleState
+    _battleSettlement = drawBattleSettlement
+    if not ctrl or ctrl.进程 ~= 4 or drawBattleState or drawBattleSettlement then
         love_game_entry._playerNameOffsetButtons = nil
         return
     end
-    local font = _getMapHudFont() or love_game_entry._fallbackFont
+    local font = love_game_entry._getMapHudFont() or love_game_entry._fallbackFont
     if not font then
         love_game_entry._playerNameOffsetButtons = nil
         return
     end
-    local mapId, coordX, coordY = resolveHudMapInfo(ctrl)
+    local mapId, coordX, coordY = love_game_entry.resolveHudMapInfo(ctrl)
     local mapName = "未知地图"
     if type(取地图名称) == "function" then
         local ok, name = pcall(取地图名称, mapId)
@@ -5558,15 +5044,17 @@ function love_game_entry._drawMapHud(ctrl)
 end
 
 _drawMapTransitionOverlay = function()
-    if type(_mapTransition) ~= "table" then
+    local drawMapTransition = _stateRuntime.getMapTransition()
+    _mapTransition = drawMapTransition
+    if type(drawMapTransition) ~= "table" then
         return
     end
-    local phase = _mapTransition.phase
-    local duration = tonumber(_mapTransition.duration) or 0.2
+    local phase = drawMapTransition.phase
+    local duration = tonumber(drawMapTransition.duration) or 0.2
     if duration <= 0 then
         duration = 0.2
     end
-    local timer = math.max(0, tonumber(_mapTransition.timer) or 0)
+    local timer = math.max(0, tonumber(drawMapTransition.timer) or 0)
     local alpha = nil
     if phase == "fade_out" then
         alpha = math.min(1, timer / duration)
@@ -5591,10 +5079,12 @@ end
 
 -- M24: NPC 对话 UI 渲染
 function love_game_entry._drawDialog(ctrl)
-    if not _dialogState then return end
-    if tostring(_dialogState.npcName or "") == TURTLE_NPC_NAME
-        or tostring(_dialogState.npcName or "") == FISHERMAN_NPC_NAME then
-        drawTurtleDialog(_dialogState)
+    local drawDialogState = _stateRuntime.getDialogState()
+    _dialogState = drawDialogState
+    if not drawDialogState then return end
+    if tostring(drawDialogState.npcName or "") == C.TURTLE_NPC_NAME
+        or tostring(drawDialogState.npcName or "") == C.FISHERMAN_NPC_NAME then
+        love_game_entry.drawTurtleDialog(drawDialogState)
         return
     end
     local font = love_game_entry._fallbackFont
@@ -5614,7 +5104,7 @@ function love_game_entry._drawDialog(ctrl)
     local panelY = math.floor(sh / 2 - panelH / 2)
 
     -- 根据选项数量动态调整高度
-    local optionCount = _dialogState.options and #_dialogState.options or 0
+    local optionCount = drawDialogState.options and #drawDialogState.options or 0
     panelH = 120 + optionCount * 32
     panelY = math.floor(sh / 2 - panelH / 2)
 
@@ -5626,12 +5116,12 @@ function love_game_entry._drawDialog(ctrl)
 
     -- NPC 名称
     love.graphics.setColor(1, 0.85, 0.2, 1)
-    local npcName = _dialogState.npcName or "NPC"
+    local npcName = drawDialogState.npcName or "NPC"
     love.graphics.print(npcName, panelX + 20, panelY + 12)
 
     -- 对话内容
     love.graphics.setColor(1, 1, 1, 0.95)
-    local text = _dialogState.text or ""
+    local text = drawDialogState.text or ""
     -- 自动换行
     local maxTextW = panelW - 40
     love.graphics.printf(text, panelX + 20, panelY + 42, maxTextW, "left")
@@ -5640,8 +5130,8 @@ function love_game_entry._drawDialog(ctrl)
     love_game_entry._dialogButtons = {}
     local optY = panelY + 90
     local mx, my = love.mouse.getPosition()
-    if _dialogState.options then
-        for i, opt in ipairs(_dialogState.options) do
+    if drawDialogState.options then
+        for i, opt in ipairs(drawDialogState.options) do
             local optW = panelW - 60
             local optH = 26
             local optX = panelX + 30
@@ -5666,34 +5156,38 @@ function love_game_entry._drawDialog(ctrl)
 end
 
 function love_game_entry._drawBattle(ctrl)
-    if _battleState and _battleState.mode == "real" then
-        if drawRealBattle(rawget(_G, "全局dt") or 0) then
-            drawClassicBattleAssist()
+    local drawBattleState = _stateRuntime.getBattleState()
+    local drawBattleSettlement = _stateRuntime.getBattleSettlement()
+    _battleState = drawBattleState
+    _battleSettlement = drawBattleSettlement
+    if drawBattleState and drawBattleState.mode == "real" then
+        if love_game_entry.drawRealBattle(rawget(_G, "全局dt") or 0) then
+            love_game_entry.drawClassicBattleAssist()
             -- M25: 绘制战斗操作栏叠加层
-            if not validationMode and useLoveBattleOverlay() then
-                drawBattleOverlay()
+            if not validationMode and love_game_entry.useLoveBattleOverlay() then
+                love_game_entry.drawBattleOverlay()
             end
             love_game_entry._drawMainWindows(ctrl)
-            _drawSoftwareCursorOverlay(ctrl)
+            love_game_entry._drawSoftwareCursorOverlay(ctrl)
         else
-            drawRealBattleFailurePanel()
-            _drawSoftwareCursorOverlay(ctrl)
+            love_game_entry.drawRealBattleFailurePanel()
+            love_game_entry._drawSoftwareCursorOverlay(ctrl)
         end
         return
     end
     -- M25: 如果有结算画面，绘制结算
-    if _battleSettlement then
-        drawBattleSettlement()
-        _drawSoftwareCursorOverlay(ctrl)
+    if drawBattleSettlement then
+        love_game_entry.drawBattleSettlement()
+        love_game_entry._drawSoftwareCursorOverlay(ctrl)
         return
     end
     local font = love_game_entry._fallbackFont
-    if not font or not _battleState then
+    if not font or not drawBattleState then
         return
     end
     local sw = love.graphics.getWidth()
     local sh = love.graphics.getHeight()
-    local state = _battleState
+    local state = drawBattleState
 
     love.graphics.setColor(0.08, 0.07, 0.12, 1)
     love.graphics.rectangle("fill", 0, 0, sw, sh)
@@ -5734,7 +5228,7 @@ function love_game_entry._drawBattle(ctrl)
     love.graphics.setColor(1, 0.85, 0.2, 1)
     love.graphics.print(hint, sw / 2 - font:getWidth(hint) / 2, sh - 82)
     love.graphics.setColor(1, 1, 1, 1)
-    _drawSoftwareCursorOverlay(ctrl)
+    love_game_entry._drawSoftwareCursorOverlay(ctrl)
 end
 
 -- 角色选择叠加层 (在WDF标题背景上方显示)
@@ -5774,19 +5268,24 @@ function love_game_entry._drawRoleSelect(ctrl)
 end
 
 function love_game_entry.onMousePressed(x, y, button)
-    if button ~= 1 and not _isRightClickButton(button) then return end
+    if button ~= 1 and not love_game_entry._isRightClickButton(button) then return end
+    _mapState = _stateRuntime.getMapState()
+    _battleState = _stateRuntime.getBattleState()
+    _dialogState = _stateRuntime.getDialogState()
+    _battleSettlement = _stateRuntime.getBattleSettlement()
+    _mapTransition = _stateRuntime.getMapTransition()
     local ctrl = rawget(_G, "tp")
     if not ctrl then return end
 
     -- M25: 结算画面点击关闭
     if _battleSettlement then
-        _battleSettlement = nil
+        _setBattleSettlement(nil)
         return
     end
 
     -- M25: 战斗操作栏点击
-    if _battleState and _battleState.mode == "real" and not validationMode and useLoveBattleOverlay() then
-        if handleBattleActionClick(x, y, ctrl) then
+    if _battleState and _battleState.mode == "real" and not validationMode and love_game_entry.useLoveBattleOverlay() then
+        if love_game_entry.handleBattleActionClick(x, y, ctrl) then
             return
         end
     end
@@ -5827,7 +5326,7 @@ function love_game_entry.onMousePressed(x, y, button)
         -- 兼容路径：某些启动链上旧按钮事件边沿丢失，直接做命中处理兜底
             local region = ctrl.分区
 
-            if _hitLegacyButton(region.回主画面, x, y, 0, 690) then
+            if love_game_entry._hitLegacyButton(region.回主画面, x, y, 0, 690) then
                 ctrl.进程 = 1
                 if ctrl.缓冲 and type(ctrl.缓冲.取随机背景) == "function" then
                     pcall(ctrl.缓冲.取随机背景, ctrl.缓冲)
@@ -5836,7 +5335,7 @@ function love_game_entry.onMousePressed(x, y, button)
                 return
             end
 
-            if _hitLegacyButton(region.进入, x, y, 489, 572) then
+            if love_game_entry._hitLegacyButton(region.进入, x, y, 489, 572) then
                 local 大区 = tonumber(region.默认状态 or 1) or 1
                 local 分区 = tonumber(region.默认选区 or 3) or 3
                 local server = region.服务器数据 and region.服务器数据[大区] and region.服务器数据[大区][分区] or nil
@@ -5869,7 +5368,7 @@ function love_game_entry.onMousePressed(x, y, button)
         local selectRole = ctrl.读取
 
         -- 返回
-        if _hitLegacyButton(selectRole.返回, x, y, 22, 680) then
+        if love_game_entry._hitLegacyButton(selectRole.返回, x, y, 22, 680) then
             ctrl.进程 = 3
             writeProbe("[click] 选角返回 hit! → 进程 6→3")
             return
@@ -5881,7 +5380,7 @@ function love_game_entry.onMousePressed(x, y, button)
             for i = 1, #selectRole.角色数据 do
                 local item = selectRole.角色数据[i]
                 local headBtn = item and item.选择人物头像 or nil
-                if _hitLegacyButton(headBtn, x, y, 730, 95 + (i - 1) * 76) then
+                if love_game_entry._hitLegacyButton(headBtn, x, y, 730, 95 + (i - 1) * 76) then
                     selectRole.角色选中号码 = i
                     selectRole.角色选中 = i
                     local role = selectRole.角色信息[i]
@@ -5904,10 +5403,12 @@ function love_game_entry.onMousePressed(x, y, button)
             end
         end
     elseif 进程 == 4 and not _battleState then
+        local clickMapState = _stateRuntime.getMapState()
+        _mapState = clickMapState
         if _dialogState then
             local closeButton = love_game_entry._dialogCloseButton
             if closeButton and x >= closeButton.x and x <= closeButton.x + closeButton.w and y >= closeButton.y and y <= closeButton.y + closeButton.h then
-                _dialogState = nil
+                _setDialogState(nil)
                 love_game_entry._dialogButtons = nil
                 love_game_entry._dialogCloseButton = nil
                 return
@@ -5916,7 +5417,7 @@ function love_game_entry.onMousePressed(x, y, button)
             if dialogButtons then
                 for _, dialogButton in ipairs(dialogButtons) do
                     if x >= dialogButton.x and x <= dialogButton.x + dialogButton.w and y >= dialogButton.y and y <= dialogButton.y + dialogButton.h then
-                        selectDialogOption(dialogButton.text)
+                        love_game_entry.selectDialogOption(dialogButton.text)
                         return
                     end
                 end
@@ -5960,7 +5461,7 @@ function love_game_entry.onMousePressed(x, y, button)
             return
         end
 
-        if love_game_entry._teleportScreenPositions and _mapState and y > 68 and not _isRightClickButton(button) then
+        if love_game_entry._teleportScreenPositions and clickMapState and y > 68 and not love_game_entry._isRightClickButton(button) then
             for _, tpPos in pairs(love_game_entry._teleportScreenPositions) do
                 local dx = x - tpPos.x
                 local dy = y - tpPos.y
@@ -5969,8 +5470,8 @@ function love_game_entry.onMousePressed(x, y, button)
                     if _requestTeleportByPoint(tpPos.data) then
                         return
                     end
-                    if _requestMapMove(_mapState, tpPos.data.x, tpPos.data.y, 180, "行走") then
-                        _spawnMapClickEffect(_mapState, tpPos.data.x, tpPos.data.y)
+                    if love_game_entry._requestMapMove(clickMapState, tpPos.data.x, tpPos.data.y, 180, "行走") then
+                        love_game_entry._spawnMapClickEffect(clickMapState, tpPos.data.x, tpPos.data.y)
                     end
                     return
                 end
@@ -5978,23 +5479,23 @@ function love_game_entry.onMousePressed(x, y, button)
         end
 
         -- M24: NPC 点击检测
-        if love_game_entry._npcScreenPositions and _mapState and y > 68 and not _isRightClickButton(button) then
+        if love_game_entry._npcScreenPositions and clickMapState and y > 68 and not love_game_entry._isRightClickButton(button) then
             for _, npcPos in pairs(love_game_entry._npcScreenPositions) do
                 local dx = x - npcPos.x
                 local dy = y - npcPos.y
                 local radius = tonumber(npcPos.radius or 18) or 18
                 if dx * dx + dy * dy <= radius * radius then
-                    openNPCDialog(npcPos.data, _mapState.mapId)
+                    love_game_entry.openNPCDialog(npcPos.data, clickMapState.mapId)
                     return
                 end
             end
         end
 
         -- 地图点击移动: 将屏幕坐标转换为地图坐标
-        if _mapState and type(_mapState) == "table" and y > 68 then
+        if clickMapState and type(clickMapState) == "table" and y > 68 then
             local sw = love.graphics.getWidth()
             local sh = love.graphics.getHeight()
-            local m = _mapState
+            local m = clickMapState
             local offsetX = math.floor(sw / 2 - m.camX)
             local offsetY = math.floor(sh / 2 - m.camY)
             if offsetX > 0 then offsetX = 0 end
@@ -6005,34 +5506,39 @@ function love_game_entry.onMousePressed(x, y, button)
             local mapY = y - offsetY
             mapX = math.max(0, math.min(mapX, m.width))
             mapY = math.max(0, math.min(mapY, m.height))
-            local rightClick = _isRightClickButton(button)
+            local rightClick = love_game_entry._isRightClickButton(button)
             local moveSpeed = rightClick and 320 or 180
             local moveAction = rightClick and "奔跑" or "行走"
-            if _requestMapMove(_mapState, mapX, mapY, moveSpeed, moveAction) then
-                _spawnMapClickEffect(_mapState, mapX, mapY)
+            if love_game_entry._requestMapMove(clickMapState, mapX, mapY, moveSpeed, moveAction) then
+                love_game_entry._spawnMapClickEffect(clickMapState, mapX, mapY)
             end
-            if not love_game_entry._moveProbeLogged and _hasMoveTarget(_mapState) then
+            if not love_game_entry._moveProbeLogged and love_game_entry._hasMoveTarget(clickMapState) then
                 love_game_entry._moveProbeLogged = true
                 writeProbe("[map] click-move target=(" .. math.floor(mapX) .. "," .. math.floor(mapY) .. ") speed=" .. tostring(moveSpeed)
                     .. " action=" .. tostring(moveAction)
-                    .. " path=" .. tostring(type(_mapState.movePath) == "table" and #_mapState.movePath or 0))
+                    .. " path=" .. tostring(type(clickMapState.movePath) == "table" and #clickMapState.movePath or 0))
             end
         end
     end
 end
 
 function love_game_entry.onKeyPressed(key)
+    _mapState = _stateRuntime.getMapState()
+    _battleState = _stateRuntime.getBattleState()
+    _dialogState = _stateRuntime.getDialogState()
+    _battleSettlement = _stateRuntime.getBattleSettlement()
+    _mapTransition = _stateRuntime.getMapTransition()
     local ctrl = rawget(_G, "tp")
     if not ctrl then
         return
     end
     -- M25: 结算画面关闭
     if _battleSettlement then
-        _battleSettlement = nil
+        _setBattleSettlement(nil)
         return
     end
     -- M25: 战斗中按键
-    if _battleState and _battleState.mode == "real" and not validationMode and useLoveBattleOverlay() then
+    if _battleState and _battleState.mode == "real" and not validationMode and love_game_entry.useLoveBattleOverlay() then
         if key == "t" then
             _battleState.autoMode = not (_battleState.autoMode ~= false)
             writeProbe("[battle-key] auto toggle=" .. tostring(_battleState.autoMode))
@@ -6056,14 +5562,14 @@ function love_game_entry.onKeyPressed(key)
         end
         love.event.quit()
     end
-    if key == "f6" and ctrl.进程 == 4 and not _battleState and _useLegacyProc4Flow() then
+    if key == "f6" and ctrl.进程 == 4 and not _battleState and love_game_entry._useLegacyProc4Flow() then
         startBattle(ctrl, "keyboard")
     end
     -- Sprint 4: F7 切换分层调试面板, 1-5 切换各层
-    if key == "f7" and ctrl.进程 == 4 and _useLegacyProc4Flow() then
+    if key == "f7" and ctrl.进程 == 4 and love_game_entry._useLegacyProc4Flow() then
         _mapLayerState.调试面板 = not _mapLayerState.调试面板
     end
-    if _mapLayerState.调试面板 and ctrl.进程 == 4 and _useLegacyProc4Flow() then
+    if _mapLayerState.调试面板 and ctrl.进程 == 4 and love_game_entry._useLegacyProc4Flow() then
         if key == "1" then _mapLayerState.显示地表 = not _mapLayerState.显示地表 end
         if key == "2" then _mapLayerState.显示遮罩 = not _mapLayerState.显示遮罩 end
         if key == "3" then _mapLayerState.显示角色 = not _mapLayerState.显示角色 end
@@ -6081,6 +5587,7 @@ end
 
 -- Sprint 4: 导出地图渲染状态
 function love_game_entry.getMapRenderState()
+    _mapState = _stateRuntime.getMapState()
     if not _mapState then return nil end
     return {
         mapId = _mapState.mapId,
@@ -6100,16 +5607,18 @@ end
 
 -- 小地图自动寻路接口: 接受地图像素坐标, 发起A*寻路并移动
 function love_game_entry.requestMinimapMove(targetPixelX, targetPixelY)
+    _mapState = _stateRuntime.getMapState()
     if not _mapState then return false end
-    local ok = _requestMapMove(_mapState, targetPixelX, targetPixelY, 320, "奔跑")
+    local ok = love_game_entry._requestMapMove(_mapState, targetPixelX, targetPixelY, 320, "奔跑")
     if ok then
-        _spawnMapClickEffect(_mapState, targetPixelX, targetPixelY)
+        love_game_entry._spawnMapClickEffect(_mapState, targetPixelX, targetPixelY)
     end
     return ok
 end
 
 -- 获取当前移动路径 (格式: {{x=px,y=py}, ...})
 function love_game_entry.getMovePath()
+    _mapState = _stateRuntime.getMapState()
     if not _mapState or type(_mapState.movePath) ~= "table" then
         return nil
     end
@@ -6118,6 +5627,7 @@ end
 
 -- 获取当前移动终点像素坐标
 function love_game_entry.getMoveTarget()
+    _mapState = _stateRuntime.getMapState()
     if not _mapState then return nil, nil end
     if type(_mapState.movePath) == "table" and #_mapState.movePath > 0 then
         local last = _mapState.movePath[#_mapState.movePath]
@@ -6130,9 +5640,7 @@ end
 
 function love_game_entry.onQuit()
     writeProbe("[love_game_entry] onQuit 触发")
-    _mapTransition = nil
-    love_game_entry._pendingMapTransfer = nil
-    rawset(_G, "_LOVE_TELEPORT_COOLDOWN_UNTIL", 0)
+    _mapTransferRuntime.reset()
     -- M27: 停止所有音乐
     stopBGM()
     stopBattleBGM()

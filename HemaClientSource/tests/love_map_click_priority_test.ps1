@@ -1,11 +1,11 @@
 $loveEntryPath = Join-Path $PSScriptRoot "..\script\bootstrap\love_game_entry.lua"
 $loveEntryText = Get-Content $loveEntryPath -Raw
 
-if ($loveEntryText -notmatch 'if love_game_entry\._teleportScreenPositions and _mapState and y > 68 and not _isRightClickButton\(button\) then') {
+if ($loveEntryText -notmatch 'if love_game_entry\._teleportScreenPositions and (?:_mapState|clickMapState) and y > 68 and not (?:_isRightClickButton|love_game_entry\._isRightClickButton)\(button\) then') {
     throw "love_game_entry.lua teleport hit testing still blocks right-click movement"
 }
 
-if ($loveEntryText -notmatch 'if love_game_entry\._npcScreenPositions and _mapState and y > 68 and not _isRightClickButton\(button\) then') {
+if ($loveEntryText -notmatch 'if love_game_entry\._npcScreenPositions and (?:_mapState|clickMapState) and y > 68 and not (?:_isRightClickButton|love_game_entry\._isRightClickButton)\(button\) then') {
     throw "love_game_entry.lua NPC hit testing still blocks right-click movement"
 }
 

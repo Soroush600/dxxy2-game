@@ -1,4 +1,5 @@
-$entry = Get-Content "script\bootstrap\love_game_entry.lua" -Raw
+$path = Join-Path $PSScriptRoot "..\script\bootstrap\love_game_entry.lua"
+$entry = Get-Content $path -Raw
 
 if ($entry -match '(?m)^\s*love_game_entry\._drawDialog\(ctrl\)\s*$') {
     throw "love_game_entry still draws the duplicate NPC dialog overlay"

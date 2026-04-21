@@ -1,0 +1,35 @@
+local C = {
+    LOVE_WINDOW_BASE_TITLE = "大话西游Ⅱ powered by love2d",
+
+    TURTLE_NPC_NAME = "大海龟",
+    PHOENIX_NPC_NAME = "凤凰",
+    BEGGAR_NPC_NAME = "乞丐",
+    VILLAGE_CHIEF_NPC_NAME = "渔村村长",
+    MEDIC_NPC_NAME = "江湖郎中",
+    FISHERMAN_NPC_NAME = "渔夫",
+    FLOWER_FAIRY_NPC_NAME = "情花仙子",
+    SKY_STAR_NPC_NAME = "天赎星君",
+    WOODCUTTER_NPC_NAME = "樵夫",
+
+    TURTLE_BUBBLE_TEXT = "我是一只大海龟，生活在这片海域",
+    PHOENIX_BUBBLE_TEXT = "凤凰于飞，翙翙其羽~",
+    BEGGAR_BUBBLE_TEXT = "行行好吧，给点钱吧~",
+    VILLAGE_CHIEF_BUBBLE_TEXT = "这是一片人杰地灵的地方",
+    MEDIC_BUBBLE_TEXT = "少侠，需要治疗吗？",
+    FISHERMAN_BUBBLE_TEXT = "孩子，总有一天你会离开这里",
+    FLOWER_FAIRY_BUBBLE_TEXT = "这里的风景真美啊~",
+    SKY_STAR_BUBBLE_TEXT = "要好好锻炼身体哦~",
+    WOODCUTTER_BUBBLE_TEXT = "从这里上山打柴要走很远呢~",
+
+    TURTLE_BUBBLE_VISIBLE_SECONDS = 5,
+    TURTLE_BUBBLE_HIDDEN_SECONDS = 5,
+    TURTLE_BUBBLE_TRIGGER_RADIUS = 150,
+    BEGGAR_BUBBLE_VISIBLE_SECONDS = 9999,
+    BEGGAR_BUBBLE_HIDDEN_SECONDS = 0,
+    BUBBLE_FADE_OUT_SECONDS = 0.9,
+    BUBBLE_RISE_DISTANCE = 22,
+    BUBBLE_ENTER_SECONDS = 0.22,
+    BUBBLE_ENTER_DROP_DISTANCE = 14,
+}
+
+return C
