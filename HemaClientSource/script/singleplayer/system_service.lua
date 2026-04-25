@@ -114,7 +114,13 @@ end
 
 local function 确保商店数据()
   if 商店数据 == nil then
-    pcall(require, "script/game_data_center/商店数据库")
+    local 成功, 返回值 = pcall(require, "script/game_data_center/商店数据库")
+    if not 成功 then
+      成功, 返回值 = pcall(require, "script/game_data_center/shop_database")
+    end
+    if 商店数据 == nil and type(返回值) == "table" then
+      商店数据 = 返回值
+    end
   end
   return 商店数据
 end

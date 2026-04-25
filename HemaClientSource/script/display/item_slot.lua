@@ -9,6 +9,16 @@ local mouse = 引擎.鼠标弹起
 local 套装图标 = Q_套装资源数据
 local 套装技能 = Q_套装属性库
 local wps = 引擎.取大话物品
+
+local function 确保根对象()
+	if tp == nil then
+		tp = rawget(_G, "tp")
+	end
+	if zt == nil and tp ~= nil and tp.字体表 ~= nil then
+		zt = tp.字体表.道具数量
+	end
+	return tp ~= nil
+end
 function 系统类_物品格子:初始化(x,y,ID,注释,遮挡)
 	self.ID = ID
 	self.注释 = 注释
@@ -26,6 +36,10 @@ function 系统类_物品格子:置根(根)
 end
 
 function 系统类_物品格子:置物品(物品)
+	if not 确保根对象() then
+		self.物品 = nil
+		return
+	end
 	self.选中=nil
 	if 物品 ~= nil then
 		if type(物品) == "table" and 物品.名称~=nil and 物品.名称~=0 then
@@ -158,6 +172,12 @@ function 系统类_物品格子:置灰色()
 end
 
 function 系统类_物品格子:显示(dt,x,y,条件,数量显示,xx,yy,abs,战斗)
+	if not 确保根对象() then
+		self.事件 = false
+		self.焦点 = false
+		self.右键 = false
+		return
+	end
 	self.事件 = false
 	self.焦点 = false
 	self.右键 = false
@@ -193,7 +213,9 @@ function 系统类_物品格子:显示(dt,x,y,条件,数量显示,xx,yy,abs,战�
 					end
 					if abs == nil then
 						if self.物品~=nil then
-						   tp.物品格子焦点_:显示(self.x+1,self.y+1)
+						   if tp.物品格子焦点_ and tp.物品格子焦点_.显示 then
+							   tp.物品格子焦点_:显示(self.x+1,self.y+1)
+						   end
 						   tp.按钮焦点 = true
 						end
 					end
@@ -215,7 +237,9 @@ function 系统类_物品格子:显示(dt,x,y,条件,数量显示,xx,yy,abs,战�
 					end
 					if abs == nil then
 						if self.物品~=nil then
-						   tp.物品格子焦点_:显示(self.x+1,self.y+1)
+						   if tp.物品格子焦点_ and tp.物品格子焦点_.显示 then
+							   tp.物品格子焦点_:显示(self.x+1,self.y+1)
+						   end
 						   tp.按钮焦点 = true
 						end
 					end
@@ -239,7 +263,9 @@ function 系统类_物品格子:显示(dt,x,y,条件,数量显示,xx,yy,abs,战�
 					end
 					if abs == nil then
 						if self.物品~=nil then
-						   tp.物品格子焦点_:显示(self.x+1,self.y+1)
+						   if tp.物品格子焦点_ and tp.物品格子焦点_.显示 then
+							   tp.物品格子焦点_:显示(self.x+1,self.y+1)
+						   end
 						   --tp.按钮焦点 = true
 						end
 					end

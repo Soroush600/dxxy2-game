@@ -2083,6 +2083,21 @@ executeMapTransfer = function(ctrl)
     _mapTransferRuntime.executeMapTransfer(ctrl)
 end
 
+function love_game_entry.openPacketDialog(dialogContent)
+    if type(dialogContent) ~= "table" then
+        return false
+    end
+    _setDialogState({
+        npcName = dialogContent.名称 or "系统",
+        npcModel = dialogContent.模型 or "",
+        text = dialogContent.对话 or "……",
+        options = dialogContent.选项 or {"关闭"},
+        npcIndex = dialogContent.NPC编号,
+        mapId = type(tp) == "table" and tp.当前地图 or nil,
+    })
+    return true
+end
+
 function love_game_entry.shrinkValidationBattle(service, packetList)
     if not validationMode or type(service) ~= "table" or type(packetList) ~= "table" then
         return packetList

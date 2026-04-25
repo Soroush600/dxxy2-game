@@ -150,7 +150,11 @@ function 修改名称:显示(dt,x,y)
     elseif self.资源组[5]:事件判断()then
 
 		if tp.窗口.商店.可视 then
-		   tp.窗口.商店:打开()
+		   if tp.窗口.商店.关闭 then
+			   tp.窗口.商店:关闭("rename_settings")
+		   else
+			   tp.窗口.商店:打开()
+		   end
 		else
 			发送数据(14)
 		end

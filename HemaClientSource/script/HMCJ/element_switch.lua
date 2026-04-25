@@ -1,6 +1,7 @@
 local 切换元素进行中 = false
 local function makeDialogStub()
 	return {
+		__单机桩 = true,
 		可视 = false,
 		显示 = function() end,
 		打开 = function() end,

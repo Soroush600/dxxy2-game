@@ -4,6 +4,32 @@ return function(本地系统服务, 共享)
   local 构造单机天梯数据 = 共享.构造单机天梯数据
   local 构造单机月卡刷新数据 = 共享.构造单机月卡刷新数据
 
+local function 取可用商店名称(数据, 原名称)
+  if type(数据) ~= "table" then
+    return nil
+  end
+  if type(数据[原名称]) == "table" then
+    return 原名称
+  end
+  local 兼容映射 = {
+    ["长安杂货店"] = {"东海渔村杂货店", "杂货店"},
+    ["长安药店"] = {"东海渔村药店"},
+    ["东海渔村杂货店"] = {"长安杂货店", "杂货店"},
+    ["东海渔村药店"] = {"长安药店"}
+  }
+  local 候选列表 = 兼容映射[原名称]
+  if type(候选列表) ~= "table" then
+    return nil
+  end
+  for i = 1, #候选列表 do
+    local 名称 = 候选列表[i]
+    if type(数据[名称]) == "table" then
+      return 名称
+    end
+  end
+  return nil
+end
+
 function 本地系统服务:处理打开排行榜(内容)
   local 角色 = self:取当前角色()
   if type(角色) ~= "table" then
@@ -25,11 +51,12 @@ function 本地系统服务:处理打开便捷商店(商店名称)
     return {}
   end
   local 数据 = 确保商店数据()
-  if type(数据) ~= "table" or type(数据[名称]) ~= "table" then
+  local 可用名称 = 取可用商店名称(数据, 名称)
+  if 可用名称 == nil then
     return {{序号 = 7, 内容 = "#Y/当前商店暂未开放：" .. 名称}}
   end
   return {
-    {序号 = 120, 内容 = {事件 = 名称}}
+    {序号 = 120, 内容 = {事件 = 可用名称}}
   }
 end
 

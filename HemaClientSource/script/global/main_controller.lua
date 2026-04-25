@@ -463,9 +463,20 @@ function 场景类_场景:初始化()
 				end
 				local okShow, errShow = pcall(rawShow, selfWin, dt, x, y)
 				if not okShow then
-					selfWin.__love_runtime_disabled = true
-					selfWin.可视 = false
-					_writeProbe("[game-window] runtime disabled: " .. tostring(winName) .. " err=" .. tostring(errShow))
+					local _msg = "[game-window] runtime error: " .. tostring(winName) .. " err=" .. tostring(errShow)
+					_writeProbe(_msg)
+					pcall(function()
+						local f = io.open("codex_runtime_probe.txt", "a")
+						if f then
+							f:write(os.date("[%Y-%m-%d %H:%M:%S] ") .. _msg .. "\r\n")
+							f:close()
+						end
+					end)
+					if tostring(winName) ~= "商店" then
+						selfWin.__love_runtime_disabled = true
+						selfWin.可视 = false
+						_writeProbe("[game-window] runtime disabled: " .. tostring(winName))
+					end
 				end
 			end
 			return instance
@@ -1491,6 +1502,17 @@ function 场景类_场景:窗口显示2(dt,x,y)
 				self.窗口_[n].鼠标 = true
 				if mouseb(1) and self.窗口_[n].右键关闭==nil and self.抓取物品 == nil and not self.禁止关闭 and not self.消息栏焦点 and not self.窗口_[n].焦点1 then
 					if 右键快捷关闭窗口==1 and not self.窗口_[n].焦点 then
+						if self.窗口_[n].ID == 35 then
+							local probe = rawget(_G, "writeProbe")
+							local _line = os.date("[%Y-%m-%d %H:%M:%S] ") .. string.format("[main] right-close hit shop id=35 focus=%s forbidClose=%s msgFocus=%s", tostring(self.窗口_[n].焦点), tostring(self.禁止关闭), tostring(self.消息栏焦点)) .. "\r\n"
+							if type(probe) == "function" then
+								pcall(probe, string.format("[main] right-close hit shop id=35 focus=%s forbidClose=%s msgFocus=%s", tostring(self.窗口_[n].焦点), tostring(self.禁止关闭), tostring(self.消息栏焦点)))
+							end
+							pcall(function()
+								local f = io.open("codex_runtime_probe.txt", "a")
+								if f then f:write(_line) f:close() end
+							end)
+						end
 					    self.窗口_[n]:打开()
 					end
 				end
@@ -1545,6 +1567,17 @@ function 场景类_场景:窗口显示(dt,x,y)
 					end
 					--print(...)
 					if 右键快捷关闭窗口==1 and not self.窗口_[n].焦点 and self.窗口_[n].ID~=501 then
+						if self.窗口_[n].ID == 35 then
+							local probe = rawget(_G, "writeProbe")
+							local _line = os.date("[%Y-%m-%d %H:%M:%S] ") .. string.format("[main] right-close hit shop id=35 focus=%s forbidClose=%s msgFocus=%s", tostring(self.窗口_[n].焦点), tostring(self.禁止关闭), tostring(self.消息栏焦点)) .. "\r\n"
+							if type(probe) == "function" then
+								pcall(probe, string.format("[main] right-close hit shop id=35 focus=%s forbidClose=%s msgFocus=%s", tostring(self.窗口_[n].焦点), tostring(self.禁止关闭), tostring(self.消息栏焦点)))
+							end
+							pcall(function()
+								local f = io.open("codex_runtime_probe.txt", "a")
+								if f then f:write(_line) f:close() end
+							end)
+						end
 					    self.窗口_[n]:打开()
 					end
 					--

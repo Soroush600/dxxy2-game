@@ -184,6 +184,11 @@ function 本地服务入口:发送数据(序号, 内容, 数组转换)
       self:派发回包(回包列表[i].序号, 回包列表[i].内容)
     end)
     if not 派发成功 then
+      记录单机服务探针(
+        "service_entry 派发失败 请求=" .. tostring(序号)
+          .. " 回包=" .. tostring(回包列表[i].序号)
+          .. " 错误=" .. tostring(派发结果)
+      )
       if 序号 == 5502 then
         local 恢复回包 = 创建战斗异常回包(self.分发器, "派发回包失败:" .. tostring(派发结果))
         for j = 1, #恢复回包 do

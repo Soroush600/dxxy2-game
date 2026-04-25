@@ -11,6 +11,36 @@ local tp
 local zts
 local 延时 = 0
 local 商品库 = 商店数据
+
+local function 写商店日志(文本)
+	local msg = "[shop] " .. tostring(文本)
+	local probe = rawget(_G, "writeProbe")
+	if type(probe) == "function" then
+		pcall(probe, msg)
+	end
+	local line = os.date("[%Y-%m-%d %H:%M:%S] ") .. msg .. "\r\n"
+	pcall(function()
+		local f = io.open("codex_runtime_probe.txt", "a")
+		if f then
+			f:write(line)
+			f:close()
+		end
+	end)
+	pcall(function()
+		if love and love.filesystem then
+			love.filesystem.append("codex_runtime_probe.txt", line)
+		end
+	end)
+end
+
+local function 取调用点()
+	local info = debug.getinfo(3, "Sl")
+	if info then
+		return tostring(info.short_src) .. ":" .. tostring(info.currentline)
+	end
+	return "unknown"
+end
+
 function 商店:初始化(根)
 	self.ID = 35
 	self.x = 235
@@ -23,6 +53,7 @@ function 商店:初始化(根)
 	self.可视 = false
 	self.鼠标 = true
 	self.焦点 = false
+	self.右键关闭 = false
 	self.可移动 = true
 	self.窗口时间 = 0
 	tp = 根
@@ -40,15 +71,45 @@ function 商店:初始化(根)
 
 end
 
+function 商店:关闭(原因)
+	if not self.可视 then
+		写商店日志("close ignored: already hidden, reason=" .. tostring(原因 or "unknown"))
+		return
+	end
+	写商店日志("close reason=" .. tostring(原因 or "unknown") .. " event=" .. tostring(self.事件) .. " from=" .. 取调用点())
+	self.窗口时间 = 0
+	self.事件=nil
+	self.可视 = false
+	self.输入框:置可视(false,false)
+	窗口音效(self.可视)
+	self.资源组 = nil
+end
+
 function 商店:打开(事件)
+	写商店日志("open call event=" .. tostring(事件) .. " visible=" .. tostring(self.可视) .. " from=" .. 取调用点())
 	if self.可视 then
-		self.窗口时间 = 0
-		self.事件=nil
-		--窗口音效(false)
-		self.可视 = false
-		self.输入框:置可视(false,false)
-		窗口音效(self.可视)
-		self.资源组 = nil
+		if 事件 ~= nil and 事件 ~= "" then
+			if self.事件 == 事件 then
+				self.窗口时间 = tp.运行时间
+				写商店日志("refresh same event=" .. tostring(事件))
+				return
+			end
+			self.事件 = 事件
+			self.选中商品 = 0
+			if self.资源组 == nil then
+				self:加载数据()
+			end
+			if type(商品库) == "table" and type(商品库[self.事件]) == "table" then
+				for q=1,#商品库[self.事件] do
+					self.物品[q]:置物品(商品库[self.事件][q])
+				end
+			end
+			self.输入框:置可视(true,true)
+			self.输入框:置文本(1)
+			写商店日志("switch event to=" .. tostring(事件))
+			return
+		end
+		写商店日志("open ignored: empty event while visible")
 		return
 	else
 		self.输入框:置可视(true,true)
@@ -57,14 +118,17 @@ function 商店:打开(事件)
 		self.事件=事件
 		self.选中商品=0
 		self:加载数据()
-		for q=1,#商品库[self.事件] do
-			self.物品[q]:置物品(商品库[self.事件][q])
+		if type(商品库) == "table" and type(商品库[self.事件]) == "table" then
+			for q=1,#商品库[self.事件] do
+				self.物品[q]:置物品(商品库[self.事件][q])
+			end
 		end
 		tp.运行时间 = tp.运行时间 + 1
 	    self.窗口时间 = tp.运行时间
 	    --窗口音效(true)
 	    self.可视 = true
 	    窗口音效(self.可视)
+		写商店日志("open success event=" .. tostring(self.事件))
 	end
 end
 
@@ -122,7 +186,12 @@ function 商店:显示(dt,x,y)
 			self.物品[o]:显示(dt,x,y,self.鼠标)
 			if self.物品[o].焦点 and not tp.消息栏焦点 then
 				if self.物品[o].物品 ~= nil then
-					tp.提示:道具行囊(x,y,self.物品[o].物品)
+					local ok = pcall(function()
+						tp.提示:道具行囊(x,y,self.物品[o].物品)
+					end)
+					if not ok and tp.提示 and tp.提示.自定义 then
+						tp.提示:自定义(x+8,y+24,"#Y/该物品提示暂不可用")
+					end
 				end
 
 				 self.焦点 = true
@@ -188,7 +257,7 @@ function 商店:显示(dt,x,y)
 		    end
 		end
 	elseif self.资源组[2]:事件判断() then
-	    self:打开()
+	    self:关闭("close_button")
 	    return
 	end
 

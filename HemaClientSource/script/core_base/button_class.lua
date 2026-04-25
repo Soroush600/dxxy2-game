@@ -1,6 +1,27 @@
 
 按钮类=class()
 
+local function 取左键码()
+	if type(KEY) == "table" and KEY.LBUTTON ~= nil then
+		return KEY.LBUTTON
+	end
+	return 左键
+end
+
+local function 鼠标左键按住中()
+	local 键码 = 取左键码()
+	local ok, ret = pcall(function()
+		return 引擎.鼠标按下(键码)
+	end)
+	if ok and ret then
+		return true
+	end
+	ok, ret = pcall(function()
+		return 引擎.鼠标按住(键码)
+	end)
+	return ok and ret == true
+end
+
 
 
 function 按钮类:销毁()
@@ -122,6 +143,7 @@ function 按钮类:初始化(纹理,类型,文字,四层,附加高度,颜色,大
 	end
 			self.按键事件=false
 			self.按键时间=0
+			self._左键已按下=false
 end
 function 按钮类:文字点击动态()
 	if 引擎.鼠标按下(左键) then
@@ -174,6 +196,7 @@ function 按钮类:更新(条件,限制,条件2限制)
 
 
 	if(self.包围盒:检查点(鼠标.x,鼠标.y))then
+		local 左键按住中 = 鼠标左键按住中()
 		if self.绑定窗口 ~= nil and  tp.选中窗口 ~= 0 then
 		    if tp.窗口_[tp.选中窗口].ID ~= self.绑定窗口 then
 		        return
@@ -193,8 +216,11 @@ function 按钮类:更新(条件,限制,条件2限制)
 
 
 		elseif(self.获取焦点 and self.显示进程~=3)then
-			if(引擎.鼠标弹起(KEY.LBUTTON))then
+			if 左键按住中 then
+				self._左键已按下=true
+			elseif self._左键已按下 then
 			self.显示进程=3
+			self._左键已按下=false
 				if self.类型==3 then
 				self.字体:置颜色(self.字体颜色[3])
 				else
@@ -213,6 +239,9 @@ function 按钮类:更新(条件,限制,条件2限制)
 		self.包围盒坐标.x=0
 		end
 	else
+		if not 鼠标左键按住中() then
+			self._左键已按下=false
+		end
 		if(self.获取焦点)then
 		self.获取焦点=false
 		self.显示进程=1

@@ -85,6 +85,7 @@ function 累充界面:加载数据()
 	for n=3,16 do
 	 	self.资源组[n]:绑定窗口_(74)
 	end
+	self.资源组[2]:绑定窗口_(74)
 	累充字体1=tp.字体表.普通字体14号
 end
 function 累充界面:刷新(数据)
@@ -93,6 +94,7 @@ function 累充界面:刷新(数据)
 end
 function 累充界面:显示(dt,x,y)
 	self.焦点 = false
+	self.资源组[2]:更新(x,y)
 	self.资源组[3]:更新(x,y)
 	self.资源组[4]:更新(x,y)
 	self.资源组[5]:更新(x,y)
@@ -108,6 +110,7 @@ function 累充界面:显示(dt,x,y)
 	self.资源组[15]:更新(x,y)
 	self.资源组[16]:更新(x,y)
 	self.资源组[1]:显示(self.x,self.y)
+	self.资源组[2]:显示(self.x+670,self.y+8)
 	self.资源组[3]:显示(self.x+251,self.y+121,nil,9)
     self.资源组[4]:显示(self.x+251,self.y+121+30,nil,9)
     self.资源组[5]:显示(self.x+251,self.y+121+30*2,nil,9)
@@ -182,6 +185,8 @@ function 累充界面:显示(dt,x,y)
 		发送数据(3808)
 	elseif self.资源组[16]:事件判断() then
 	    发送数据(3809)
+	elseif self.资源组[2]:事件判断() then
+		self:打开()
 	end
     --print(x-self.x,y-self.y)
 end

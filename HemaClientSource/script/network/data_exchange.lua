@@ -32,6 +32,69 @@ local function ensurePrimaryTeamInitialized()
   return tp.队伍[1]
 end
 
+local function ensureWindowTable()
+  if tp == nil then
+    return nil
+  end
+  tp.窗口 = tp.窗口 or {}
+  return tp.窗口
+end
+
+local function ensureShopWindow()
+  local 窗口 = ensureWindowTable()
+  if 窗口 == nil then
+    return nil
+  end
+  if type(窗口.商店) ~= "table" then
+    local ok, 模块 = pcall(require, "script/HMUI/shop")
+    if ok and type(模块) == "table" and type(模块.创建) == "function" then
+      local okCreate, 实例 = pcall(模块.创建, tp)
+      if okCreate then
+        窗口.商店 = 实例
+      end
+    end
+  end
+  return 窗口.商店
+end
+
+local function ensurePawnShopWindow()
+  local 窗口 = ensureWindowTable()
+  if 窗口 == nil then
+    return nil
+  end
+  if type(窗口.当铺) ~= "table" then
+    local ok, 模块 = pcall(require, "script/HMUI/pawn_shop")
+    if ok and type(模块) == "table" and type(模块.创建) == "function" then
+      local okCreate, 实例 = pcall(模块.创建, tp)
+      if okCreate then
+        窗口.当铺 = 实例
+      end
+    end
+  end
+  return 窗口.当铺
+end
+
+local function ensureDialogWindow()
+  local 窗口 = ensureWindowTable()
+  if 窗口 == nil then
+    return nil
+  end
+  local 对话栏 = 窗口.对话栏
+  local 需要重建 = type(对话栏) ~= "table"
+    or 对话栏.__单机桩 == true
+    or type(对话栏.文本) ~= "function"
+  if 需要重建 then
+    local ok, 模块 = pcall(require, "script/HMCJ/dialog_bar")
+    if ok and type(模块) == "table" and type(模块.创建) == "function" then
+      local okCreate, 实例 = pcall(模块.创建, tp)
+      if okCreate then
+        窗口.对话栏 = 实例
+      end
+    end
+  end
+  return 窗口.对话栏
+end
+
 local 解析表数据 = 表文件工具.解析表数据
 
 local function 取统一场景编号(地图编号)
@@ -454,6 +517,7 @@ end
 function 回调:道具处理(序号,内容,原内容)
 
   if 序号==3501 then--刷新道具栏包裹
+    tp.道具列表 = tp.道具列表 or {}
     tp.金钱=内容.银子
     tp.师贡=内容.师贡
     tp.储备=内容.储备
@@ -464,7 +528,9 @@ function 回调:道具处理(序号,内容,原内容)
     for i=1,120 do
     tp.道具列表[i]=内容.道具[i]
     end
-    刷新道具(内容.限制)
+    if type(刷新道具) == "function" then
+      刷新道具(内容.限制)
+    end
 
   elseif 序号==3502 then--刷新道具栏任务包裹
 
@@ -530,18 +596,30 @@ elseif 序号==3521 then
    tp.金钱=内容+0
 
   elseif 序号==3523 then
-    if tp.窗口.当铺 and tp.窗口.当铺.可视==false then
-        tp.窗口.当铺:打开(内容.总数)
-        tp.窗口.当铺:刷新仓库道具(内容.道具.道具)
+    local 当铺窗口 = ensurePawnShopWindow()
+    if 当铺窗口 and 当铺窗口.可视==false then
+        当铺窗口:打开(内容.总数)
+        当铺窗口:刷新仓库道具(内容.道具.道具)
     else
-      tp.窗口.当铺:打开()
+      if 当铺窗口 and type(当铺窗口.打开) == "function" then
+        当铺窗口:打开()
+      end
     end
   elseif 序号==3524 then
-   tp.窗口.当铺:刷新仓库道具(内容.道具.道具,内容.页数)
+   local 当铺窗口 = ensurePawnShopWindow()
+   if 当铺窗口 and type(当铺窗口.刷新仓库道具) == "function" then
+     当铺窗口:刷新仓库道具(内容.道具.道具,内容.页数)
+   end
   elseif 序号==3525 then
-    tp.窗口.当铺:存入事件(内容.道具)
+    local 当铺窗口 = ensurePawnShopWindow()
+    if 当铺窗口 and type(当铺窗口.存入事件) == "function" then
+      当铺窗口:存入事件(内容.道具)
+    end
   elseif 序号==3526 then
-    tp.窗口.当铺:取出事件(内容.道具)
+    local 当铺窗口 = ensurePawnShopWindow()
+    if 当铺窗口 and type(当铺窗口.取出事件) == "function" then
+      当铺窗口:取出事件(内容.道具)
+    end
 
   elseif 序号==3699 then --刷新道具数据
     if tp.场景.抓取物品 ~= nil then
@@ -589,7 +667,20 @@ end
 -- 3699 刷新所有跟道具有关的界面
 function 回调:对话处理(序号,内容)
   if 序号==1501 then
-    tp.窗口.对话栏:文本(内容.模型,内容.名称,内容.对话,内容.选项,内容.NPC编号,内容.剧情)
+    if love ~= nil and love.graphics ~= nil then
+      local ok, love入口 = pcall(require, "script/bootstrap/love_game_entry")
+      if ok and type(love入口) == "table" and type(love入口.openPacketDialog) == "function" then
+        if love入口.openPacketDialog(内容) then
+          return
+        end
+      end
+    end
+    local 对话栏窗口 = ensureDialogWindow()
+    if 对话栏窗口 and type(对话栏窗口.文本) == "function" then
+      对话栏窗口:文本(内容.模型,内容.名称,内容.对话,内容.选项,内容.NPC编号,内容.剧情)
+    elseif tp ~= nil and tp.提示 ~= nil and type(tp.提示.写入) == "function" then
+      tp.提示:写入("#Y/对话窗口初始化失败，无法显示双倍时间对话。")
+    end
   end
 end
 
@@ -1366,8 +1457,9 @@ function 回调:系统处理(序号,内容,数据)
       tp.窗口.七十二变:加载列表()
    end
   elseif 序号==120 then
-    if tp.窗口.商店.可视==false then
-      tp.窗口.商店:打开(内容.事件)
+    local 商店窗口 = ensureShopWindow()
+    if 商店窗口 and 商店窗口.可视==false and type(商店窗口.打开) == "function" then
+      商店窗口:打开(内容.事件)
     end
   elseif 序号==121 then--单人任我行
     if tp.窗口.世界大地图.可视 then

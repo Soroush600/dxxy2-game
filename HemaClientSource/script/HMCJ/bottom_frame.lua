@@ -205,6 +205,51 @@ local function 打开孩子界面()
 	return false
 end
 
+local function 取按钮尺寸(按钮对象, 默认宽, 默认高)
+	local 宽 = tonumber(默认宽 or 0) or 0
+	local 高 = tonumber(默认高 or 0) or 0
+	if type(按钮对象) == "table" then
+		宽 = tonumber(按钮对象.显示宽度 or 按钮对象.宽度 or 宽) or 宽
+		高 = tonumber(按钮对象.高度 or 高) or 高
+		if (宽 <= 0 or 高 <= 0) and 按钮对象.动画 ~= nil then
+			if 宽 <= 0 and type(按钮对象.动画.取宽度) == "function" then
+				宽 = tonumber(按钮对象.动画:取宽度()) or 宽
+			end
+			if 高 <= 0 and type(按钮对象.动画.取高度) == "function" then
+				高 = tonumber(按钮对象.动画:取高度()) or 高
+			end
+		end
+	end
+	if 宽 <= 0 then
+		宽 = 36
+	end
+	if 高 <= 0 then
+		高 = 36
+	end
+	return 宽, 高
+end
+
+local function 快捷按钮点击(按钮对象, 显示x, 显示y, 鼠标x, 鼠标y, 左键单击)
+	if not 左键单击 then
+		return false
+	end
+	local 宽, 高 = 取按钮尺寸(按钮对象, 36, 36)
+	return 鼠标x >= 显示x and 鼠标x <= 显示x + 宽 and 鼠标y >= 显示y and 鼠标y <= 显示y + 高
+end
+
+local function 可触发快捷协议(self, 协议号, 冷却秒)
+	if type(self._快捷协议冷却) ~= "table" then
+		self._快捷协议冷却 = {}
+	end
+	local 当前 = os.clock()
+	local 截止 = tonumber(self._快捷协议冷却[协议号] or 0) or 0
+	if 当前 < 截止 then
+		return false
+	end
+	self._快捷协议冷却[协议号] = 当前 + (冷却秒 or 0.25)
+	return true
+end
+
 function 系统类_底图框:初始化(根)
 	local 按钮 = 根._按钮
 	local 资源 = 根.资源
@@ -386,6 +431,23 @@ function 系统类_底图框:显示(dt,x,y)
 
 	if not tp.战斗中 then
         if self.快捷按键 then
+			local 左键按住中 = false
+			if 引擎.鼠标按下(左键) then
+				左键按住中 = true
+			elseif 引擎.鼠标按住(左键) then
+				左键按住中 = true
+			end
+			self._底栏左键已按下 = self._底栏左键已按下 == true
+			local 左键单击 = (not 左键按住中) and self._底栏左键已按下
+			self._底栏左键已按下 = 左键按住中
+
+			local 当铺x, 当铺y = 800-40*6+全局游戏x差,540+全局游戏y差
+			local 药店x, 药店y = 800-40*5+全局游戏x差,540+全局游戏y差
+			local 杂货x, 杂货y = 800-40*4+全局游戏x差,540+全局游戏y差
+			local 积分x, 积分y = 800-40*3+全局游戏x差,540+全局游戏y差
+			local 日常x, 日常y = 800-40*2+全局游戏x差,540+全局游戏y差
+			local 领双x, 领双y = 800-40+全局游戏x差,540+全局游戏y差
+			local 累充x, 累充y = 800+全局游戏x差,540+全局游戏y差
 		    self.当铺:更新(x,y,not tp.战斗中)
 			self.积分:更新(x,y,not tp.战斗中)
 			self.日常:更新(x,y,not tp.战斗中)
@@ -394,13 +456,13 @@ function 系统类_底图框:显示(dt,x,y)
 			self.累充:更新(x,y,not tp.战斗中)
 			self.领双:更新(x,y,not tp.战斗中)
 		    self.展开:显示(825-40*7+全局游戏x差,540+全局游戏y差)
-		    self.当铺:显示(800-40*6+全局游戏x差,540+全局游戏y差)
-		    self.药店:显示(800-40*5+全局游戏x差,540+全局游戏y差)
-		    self.杂货:显示(800-40*4+全局游戏x差,540+全局游戏y差)
-		    self.积分:显示(800-40*3+全局游戏x差,540+全局游戏y差)
-		    self.日常:显示(800-40*2+全局游戏x差,540+全局游戏y差)
-		    self.领双:显示(800-40+全局游戏x差,540+全局游戏y差)
-		    self.累充:显示(800+全局游戏x差,540+全局游戏y差)
+		    self.当铺:显示(当铺x,当铺y)
+		    self.药店:显示(药店x,药店y)
+		    self.杂货:显示(杂货x,杂货y)
+		    self.积分:显示(积分x,积分y)
+		    self.日常:显示(日常x,日常y)
+		    self.领双:显示(领双x,领双y)
+		    self.累充:显示(累充x,累充y)
 		    zt:置颜色(白色)
 		    zt:显示(800-40*6+全局游戏x差,540+全局游戏y差,"F1")
 		    zt:显示(800-40*5+全局游戏x差,540+全局游戏y差,"F2")
@@ -424,19 +486,20 @@ function 系统类_底图框:显示(dt,x,y)
 			elseif self.领双:是否选中(x,y) then
 				tp.提示:自定义(x-10,y+27,"#Y快捷领取双倍时间(F6)")
 			end
-		    if self.当铺:事件判断() or 引擎.按键按下(KEY.F1) and not tp.战斗中 and not tp.消息栏焦点 then
+		    local 可用快捷键 = (not tp.战斗中) and (not tp.消息栏焦点)
+		    if (快捷按钮点击(self.当铺, 当铺x, 当铺y, x, y, 左键单击) or (引擎.按键按下(KEY.F1) and 可用快捷键)) and 可触发快捷协议(self, 3756, 0.35) then
                    发送数据(3756)
-			elseif self.药店:事件判断() or 引擎.按键按下(KEY.F2) and not tp.战斗中 and not tp.消息栏焦点 then
+			elseif (快捷按钮点击(self.药店, 药店x, 药店y, x, y, 左键单击) or (引擎.按键按下(KEY.F2) and 可用快捷键)) and 可触发快捷协议(self, 3775, 0.35) then
                    发送数据(3775)
-			elseif self.杂货:事件判断() or 引擎.按键按下(KEY.F3) and not tp.战斗中 and not tp.消息栏焦点 then
+			elseif (快捷按钮点击(self.杂货, 杂货x, 杂货y, x, y, 左键单击) or (引擎.按键按下(KEY.F3) and 可用快捷键)) and 可触发快捷协议(self, 3776, 0.35) then
                    发送数据(3776)
-			elseif self.积分:事件判断() or 引擎.按键按下(KEY.F4) and not tp.战斗中 and not tp.消息栏焦点 then
+			elseif (快捷按钮点击(self.积分, 积分x, 积分y, x, y, 左键单击) or (引擎.按键按下(KEY.F4) and 可用快捷键)) and 可触发快捷协议(self, 3779, 0.2) then
                     tp.窗口.快捷积分商店:打开()
-			elseif self.日常:事件判断() or 引擎.按键按下(KEY.F5) and not tp.战斗中 and not tp.消息栏焦点  then
+			elseif (快捷按钮点击(self.日常, 日常x, 日常y, x, y, 左键单击) or (引擎.按键按下(KEY.F5) and 可用快捷键)) and 可触发快捷协议(self, 3811, 0.35)  then
                    发送数据(3811)
-			elseif self.领双:事件判断() or 引擎.按键按下(KEY.F6) and not tp.战斗中 and not tp.消息栏焦点 then
+			elseif (快捷按钮点击(self.领双, 领双x, 领双y, x, y, 左键单击) or (引擎.按键按下(KEY.F6) and 可用快捷键)) and 可触发快捷协议(self, 3812, 0.35) then
 	               发送数据(3812)
-			elseif self.累充:事件判断() or 引擎.按键按下(KEY.F7) and not tp.战斗中 and not tp.消息栏焦点 then
+			elseif (快捷按钮点击(self.累充, 累充x, 累充y, x, y, 左键单击) or (引擎.按键按下(KEY.F7) and 可用快捷键)) and 可触发快捷协议(self, 3795, 0.35) then
                    发送数据(3795)
 		    end
 

@@ -45,9 +45,28 @@ function 取受增益五行(五行)
 	local 克制表={金="土",木="水",水="金",火="木",土="火"}
 	return 克制表[五行]
 end
+
+local function 确保物品数据库()
+	if type(物品数据库) == "table" and type(物品数据库.数据) == "table" then
+		return true
+	end
+	local ok, 模块 = pcall(require, "script/game_data_center/item_database")
+	if ok and type(模块) == "table" and type(模块.创建) == "function" then
+		local okCreate, 实例 = pcall(模块.创建, 模块)
+		if okCreate and type(实例) == "table" and type(实例.数据) == "table" then
+			物品数据库 = 实例
+			return true
+		end
+	end
+	return false
+end
+
 function 取大话物品数据(wd)
 	if wd==nil then
 			print("要求取一个空的物品")
+		return
+	end
+	if not 确保物品数据库() then
 		return
 	end
 	if 物品数据库.数据[wd]~=nil then
