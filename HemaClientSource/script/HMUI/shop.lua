@@ -7,6 +7,7 @@ local 商店 = class()
 local insert = table.insert
 local mousea = 引擎.鼠标弹起
 local mouses = 引擎.鼠标按住
+local box = 引擎.画矩形
 local tp
 local zts
 local 延时 = 0
@@ -68,6 +69,13 @@ function 商店:初始化(根)
 	self.输入框:屏蔽快捷键(true)
 	self.输入框:置光标颜色(0xffffffff)
 	self.输入框:置文字颜色(0xffffffff)
+	self.预览小字体 = tp.字体表.普通字体_ or tp.字体表.普通字体
+	if tp._丰富文本 ~= nil then
+		self.预览文本 = tp._丰富文本(320,220,self.预览小字体)
+	end
+	self.悬停物品 = nil
+	self.悬停x = 0
+	self.悬停y = 0
 
 end
 
@@ -156,6 +164,7 @@ end
 function 商店:显示(dt,x,y)
 	local 单价 = 0
 	self.焦点 = false
+	self.悬停物品 = nil
 	self.资源组[1]:显示(self.x,self.y)
 	self.资源组[2]:更新(x,y)
 	self.资源组[3]:更新(x,y)
@@ -186,10 +195,14 @@ function 商店:显示(dt,x,y)
 			self.物品[o]:显示(dt,x,y,self.鼠标)
 			if self.物品[o].焦点 and not tp.消息栏焦点 then
 				if self.物品[o].物品 ~= nil then
-					local ok = pcall(function()
+					self.悬停物品 = self.物品[o].物品
+					self.悬停x = x
+					self.悬停y = y
+					local ok, err = pcall(function()
 						tp.提示:道具行囊(x,y,self.物品[o].物品)
 					end)
 					if not ok and tp.提示 and tp.提示.自定义 then
+						写商店日志("tooltip error=" .. tostring(err))
 						tp.提示:自定义(x+8,y+24,"#Y/该物品提示暂不可用")
 					end
 				end
@@ -214,6 +227,173 @@ function 商店:显示(dt,x,y)
 						self.数量=0
 					end
 				end
+			end
+		end
+	end
+
+	if self.悬停物品 ~= nil then
+		local function 取分类文本(物品)
+			if type(物品) ~= "table" then
+				return "未知"
+			end
+			local 总类 = tonumber(物品.总类 or -1)
+			local 分类 = tonumber(物品.分类 or -1)
+			local 总类映射 = {
+				[1] = "道具",
+				[2] = "装备",
+				[3] = "召唤兽",
+				[4] = "符石",
+				[5] = "灵饰",
+				[6] = "坐骑",
+				[7] = "宠物装备",
+				[8] = "家具",
+				[9] = "法宝",
+			}
+			local 道具分类映射 = {
+				[1] = "材料",
+				[2] = "消耗道具",
+				[3] = "任务道具",
+				[6] = "炼妖",
+				[98] = "坐标道具",
+				[99] = "飞行符",
+			}
+			if 总类 == 1 and 道具分类映射[分类] then
+				return 道具分类映射[分类]
+			end
+			if 总类映射[总类] then
+				return 总类映射[总类]
+			end
+			if 分类 >= 0 then
+				return "分类"..tostring(分类)
+			end
+			return "未知"
+		end
+		local function 取标题颜色(物品)
+			if type(物品) ~= "table" then
+				return 0xFFFEFF72
+			end
+			local 品质 = tonumber(物品.品质 or 0) or 0
+			local 等级 = tonumber(物品.等级 or 0) or 0
+			if 品质 >= 900 then return 0xFFFFA63D end -- 传世/高品质橙
+			if 品质 >= 700 then return 0xFF8FD3FF end -- 无价/珍藏蓝
+			if 等级 >= 18 then return 0xFFFF5CC8 end -- 仙器紫粉
+			if 等级 >= 17 then return 0xFFFFD24A end -- 神兵金
+			if 物品.总类 == 2 then return 0xFF8CFF8C end -- 装备绿
+			return 0xFFFEFF72
+		end
+		local function 取副标题(物品)
+			if type(物品) ~= "table" then
+				return ""
+			end
+			local 等级 = tonumber(物品.等级 or 0) or 0
+			local 品质 = tonumber(物品.品质 or 0) or 0
+			if 等级 > 0 and 品质 > 0 then
+				return string.format("等级:%d  品质:%d", 等级, 品质)
+			elseif 等级 > 0 then
+				return string.format("等级:%d", 等级)
+			elseif 品质 > 0 then
+				return string.format("品质:%d", 品质)
+			end
+			return ""
+		end
+		local 预览x = self.悬停x + 28
+		local 预览y = self.悬停y + 8
+		local 预览w = 340
+		local 预览h = 108
+		local 物品名 = tostring(self.悬停物品.名称 or "未知物品")
+		local 副标题 = 取副标题(self.悬停物品)
+		local 标题颜色 = 取标题颜色(self.悬停物品)
+		local 物品价 = tostring(tonumber(self.悬停物品.价格 or 0) or 0)
+		local 物品介绍 = tostring(self.悬停物品.介绍 or "暂无说明")
+		local 物品数量 = tonumber(self.悬停物品.数量 or 1) or 1
+		local 物品分类 = 取分类文本(self.悬停物品)
+		local 预览模型 = self.悬停物品.小模型
+		if (预览模型 == nil or type(预览模型.显示) ~= "function") and tp and tp.资源 and self.悬停物品.资源 and self.悬停物品.小模型资源 then
+			local okModel, model = pcall(function()
+				return tp.资源:载入(self.悬停物品.资源,"网易WDF动画",self.悬停物品.小模型资源)
+			end)
+			if okModel and model and type(model.显示) == "function" then
+				self.悬停物品.小模型 = model
+				预览模型 = model
+			end
+		end
+		local 文本起始x = 预览x + 6
+		local 名称宽度 = 180
+		if zts and zts.取宽度 then
+			local okW, w = pcall(function()
+				return zts:取宽度(物品名)
+			end)
+			if okW and tonumber(w) ~= nil then
+				名称宽度 = tonumber(w) or 180
+			end
+		end
+		if 预览模型 ~= nil and type(预览模型.显示) == "function" then
+			文本起始x = 预览x + 66
+		end
+		local 额外边距 = (文本起始x - 预览x) + 16
+		local 目标宽度 = math.floor((名称宽度 or 180) + 额外边距)
+		if 目标宽度 > 预览w then
+			预览w = 目标宽度
+		end
+		if 预览w < 340 then
+			预览w = 340
+		elseif 预览w > 420 then
+			预览w = 420
+		end
+		if self.预览文本 ~= nil then
+			local 文本可用宽 = 预览w - (文本起始x - 预览x) - 8
+			if 文本可用宽 < 180 then
+				文本可用宽 = 180
+			end
+			if self.预览文本.置宽高 then
+				self.预览文本:置宽高(文本可用宽,260)
+			end
+			self.预览文本:清空()
+			self.预览文本:添加文本("价格: "..物品价)
+			self.预览文本:添加文本("数量: "..tostring(物品数量).."  分类: "..物品分类)
+			if 副标题 ~= "" then
+				self.预览文本:添加文本(副标题)
+			end
+			self.预览文本:添加文本("")
+			self.预览文本:添加文本(物品介绍)
+			local 动态高 = (self.预览文本.显示表 and self.预览文本.显示表.高度 or 76) + 38
+			if 动态高 < 108 then
+				动态高 = 108
+			elseif 动态高 > 260 then
+				动态高 = 260
+			end
+			预览h = 动态高
+		end
+		if 预览x + 预览w > 全局游戏宽度 - 10 then
+			预览x = 全局游戏宽度 - 10 - 预览w
+		end
+		if 预览y + 预览h > 全局游戏高度 - 10 then
+			预览y = 全局游戏高度 - 10 - 预览h
+		end
+		box(预览x,预览y,预览x+预览w,预览y+预览h,0xD0222A33)
+		box(预览x+1,预览y+1,预览x+预览w-1,预览y+18,0xD04A8C82)
+		if 预览模型 ~= nil and type(预览模型.显示) == "function" then
+			box(预览x+6,预览y+24,预览x+58,预览y+76,0xD03A434D)
+			pcall(function()
+				预览模型:显示(预览x+14,预览y+32)
+			end)
+		end
+		zts:置颜色(标题颜色)
+		zts:显示(文本起始x,预览y+2,物品名)
+		local 描述字体 = self.预览小字体 or zts
+		if 描述字体 and 描述字体.置颜色 then
+			描述字体:置颜色(0xFFFFFFFF)
+		end
+		if self.预览文本 ~= nil then
+			self.预览文本:显示(文本起始x,预览y+24)
+		else
+			描述字体:显示(文本起始x,预览y+24,"价格: "..物品价)
+			描述字体:显示(文本起始x,预览y+42,"数量: "..tostring(物品数量).."  分类: "..物品分类)
+			if 副标题 ~= "" then
+				描述字体:显示(文本起始x,预览y+60,副标题)
+				描述字体:显示(文本起始x,预览y+78,物品介绍)
+			else
+				描述字体:显示(文本起始x,预览y+60,物品介绍)
 			end
 		end
 	end

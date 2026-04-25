@@ -1809,6 +1809,33 @@ function 系统类_提示框:道具行囊(x,y,item,jd,对比,item2,q)-------道�
   if item == nil then
     return
   end
+  local function 安全取预览模型(数据)
+    if type(数据) ~= "table" then
+      return nil
+    end
+    if 数据.大模型 ~= nil and type(数据.大模型.显示) == "function" then
+      return 数据.大模型
+    end
+    if tp and tp.资源 and 数据.资源 ~= nil and 数据.大模型资源 ~= nil then
+      local ok, mdl = pcall(function()
+        return tp.资源:载入(数据.资源,"网易WDF动画",数据.大模型资源)
+      end)
+      if ok and mdl and type(mdl.显示) == "function" then
+        数据.大模型 = mdl
+      end
+    end
+    if 数据.大模型 ~= nil and type(数据.大模型.显示) == "function" then
+      return 数据.大模型
+    end
+    if 数据.小模型 ~= nil and type(数据.小模型.显示) == "function" then
+      return 数据.小模型
+    end
+    return nil
+  end
+  item.名称 = tostring(item.名称 or "未知物品")
+  item.介绍 = tostring(item.介绍 or "暂无说明")
+  local 预览模型 = 安全取预览模型(item)
+  local 对比预览模型 = 安全取预览模型(item2)
   if item.名称=="撕天裂地爪" or item.名称=="撕天裂地灯" then
       item.名称="撕天裂地"
   elseif item.名称=="任我行单人" then
@@ -1838,6 +1865,7 @@ function 系统类_提示框:道具行囊(x,y,item,jd,对比,item2,q)-------道�
   end
   if q then
     item.大模型 = tp.资源:载入(item.资源,"网易WDF动画",item.大模型资源)
+    预览模型 = 安全取预览模型(item)
   end
   local zls = item.总类
   -- if zls==2 and item.新手装备~=nil then
@@ -3388,7 +3416,7 @@ function 系统类_提示框:道具行囊(x,y,item,jd,对比,item2,q)-------道�
   if 对比==nil then
     self.寄存内容 = {}
     self.寄存内容[1] = {}
-    self.寄存内容[1].内容 = item.大模型
+    self.寄存内容[1].内容 = 预览模型
     self.寄存内容[1].x = x-3
     self.寄存内容[1].y = y+5
     self.寄存内容[2] = {}
@@ -3420,7 +3448,7 @@ function 系统类_提示框:道具行囊(x,y,item,jd,对比,item2,q)-------道�
   else
     self.寄存内容 = {}
     self.寄存内容[1] = {}
-    self.寄存内容[1].内容 = item.大模型
+    self.寄存内容[1].内容 = 预览模型
     self.寄存内容[1].x = x-3
     self.寄存内容[1].y = y+5
     self.寄存内容[2] = {}
@@ -3442,7 +3470,7 @@ function 系统类_提示框:道具行囊(x,y,item,jd,对比,item2,q)-------道�
     end
     self.寄存内容2 = {}
     self.寄存内容2[1] = {}
-    self.寄存内容2[1].内容 = item2.大模型
+    self.寄存内容2[1].内容 = 对比预览模型
     self.寄存内容2[1].x = x-3+305
     self.寄存内容2[1].y = y+5
     self.寄存内容2[2] = {}

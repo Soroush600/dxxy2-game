@@ -508,7 +508,44 @@ function 场景类_场景:初始化()
 		end,
 	})
 	self.退出 = tryLoadBootstrap("script/bootstrap/exit", {更新 = _noop, 显示 = _noop})
-	self.提示 = makeStubUI({更新 = _noop, 显示 = _noop})
+	local function tryLoadPrompt()
+		local function _writeRuntimePrompt(line)
+			pcall(function()
+				local f = io.open("codex_runtime_probe.txt", "a")
+				if f then
+					f:write(os.date("[%Y-%m-%d %H:%M:%S] ") .. line .. "\r\n")
+					f:close()
+				end
+			end)
+		end
+		local fallback = makeStubUI({
+			更新 = _noop,
+			显示 = _noop,
+			道具行囊 = _noop,
+			自定义 = _noop,
+			写入 = _noop,
+			寄存内容 = {},
+			寄存内容2 = {},
+		})
+		local ok, mod = pcall(require, "script/display/prompt_class_1")
+		if ok and type(mod) == "table" and type(mod.创建) == "function" then
+			local okCreate, instance = pcall(mod.创建, self)
+			if okCreate and instance then
+				_writeProbe("[prompt] loaded: script/display/prompt_class_1")
+				_writeRuntimePrompt("[prompt] loaded: script/display/prompt_class_1")
+				if type(rawget(instance, "寄存内容")) ~= "table" then instance.寄存内容 = {} end
+				if type(rawget(instance, "寄存内容2")) ~= "table" then instance.寄存内容2 = {} end
+				return instance
+			end
+			_writeProbe("[prompt] 创建 failed: script/display/prompt_class_1 err=" .. tostring(instance))
+			_writeRuntimePrompt("[prompt] create failed: script/display/prompt_class_1 err=" .. tostring(instance))
+		else
+			_writeProbe("[prompt] require failed: script/display/prompt_class_1 err=" .. tostring(mod))
+			_writeRuntimePrompt("[prompt] require failed: script/display/prompt_class_1 err=" .. tostring(mod))
+		end
+		return fallback
+	end
+	self.提示 = tryLoadPrompt()
 	if type(rawget(self.提示, "寄存内容")) ~= "table" then self.提示.寄存内容 = {} end
 	if type(rawget(self.提示, "寄存内容2")) ~= "table" then self.提示.寄存内容2 = {} end
 
@@ -562,7 +599,10 @@ function 场景类_场景:初始化()
 	self.音效开启 = false
 
 	-- 物品格子焦点占位 (进程4显示时访问)
-	self.物品格子焦点_ = { 更新 = function() end }
+	self.物品格子焦点_ = {
+		更新 = function() end,
+		显示 = function() end,
+	}
 
 	-- 场景占位 (进程4时 self.场景:显示 被调用)
 	if not self.场景 then
